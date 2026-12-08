@@ -43,22 +43,18 @@ last_modified_at: 2026-11-24
 </head>
 <body>
 
-<div class="page-nav">
-  <a class="page-nav-back" href="/?view=normal">← Back to portfolio</a>
-  <span class="page-nav-title">💼 Services</span>
-  <button class="dark-toggle" style="margin-left:auto;" onclick="toggleDark()" id="dark-toggle">🌙</button>
-</div>
+{% include site-nav.html %}
 
 <main class="page-main">
   <div class="page-hero">
     <h1 class="page-hero-title">Work With Me</h1>
-    <div class="page-hero-sub">Freelance data &amp; AI engineering, Apache Airflow consulting, mentorship, and technical writing collaborations</div>
+    <div class="page-hero-sub">Freelance RAG, agent and Airflow engineering, LLM evals and guardrails, consulting, mentorship, speaking and writing collaborations</div>
   </div>
 
   <div class="n-scard feat" style="margin-top:0.5rem;padding:1.25rem 1.5rem;text-align:center;">
     <div class="n-sc-plat" style="font-size:1rem;">💼 Open for freelance &amp; collaboration work</div>
     <div class="n-sc-desc" style="font-size:0.8rem;margin-top:0.5rem;line-height:1.65;max-width:62ch;margin-left:auto;margin-right:auto;">
-      10+ years in data engineering, AI/ML, and Apache Airflow. Currently freelancing — available for project-based engineering work, consulting, mentorship, content collaborations, and new roles.
+      Applied AI, RAG and LLM pipelines, and Apache Airflow. Currently freelancing — available for project-based engineering work, consulting, mentorship, content collaborations, and new roles.
     </div>
     <div style="display:flex;gap:0.7rem;justify-content:center;flex-wrap:wrap;margin-top:0.9rem;">
       <a class="n-cta-primary" href="https://topmate.io/shrividya_hegde" target="_blank" rel="noopener noreferrer">📅 Book on Topmate</a>
@@ -70,9 +66,21 @@ last_modified_at: 2026-11-24
   <div class="wr-grid" style="margin-top:0.7rem;">
     <div class="wr-card">
       <span class="wr-tag">Freelance</span>
-      <div class="wr-title">💻 Data &amp; AI Engineering</div>
-      <div class="wr-desc">Design and build production-grade Apache Airflow pipelines, ETL/ELT systems, and RAG / GenAI applications. Available for project-based or ongoing freelance engagements.</div>
-      <a class="wr-link" href="mailto:{{ site.author.email }}?subject=Freelance%20Data%20%26%20AI%20Engineering%20project">Start a project →</a>
+      <div class="wr-title">🤖 RAG &amp; Agent Builds</div>
+      <div class="wr-desc">End-to-end RAG systems and agentic workflows (Claude Agent SDK, MCP, tool calling) with retrieval quality gates and monitoring. Project-based or ongoing.</div>
+      <a class="wr-link" href="mailto:{{ site.author.email }}?subject=RAG%20or%20agent%20project">Start a project →</a>
+    </div>
+    <div class="wr-card">
+      <span class="wr-tag">Freelance</span>
+      <div class="wr-title">🛡️ LLM Evals &amp; Guardrails</div>
+      <div class="wr-desc">Evaluation harnesses (RAGAS, MLflow), guardrails (NeMo Guardrails), PII masking and reliability reviews for LLM applications.</div>
+      <a class="wr-link" href="mailto:{{ site.author.email }}?subject=LLM%20evals%20and%20guardrails">Discuss a review →</a>
+    </div>
+    <div class="wr-card">
+      <span class="wr-tag">Freelance</span>
+      <div class="wr-title">⚙️ Airflow AI Pipelines</div>
+      <div class="wr-desc">Production Apache Airflow pipelines and ETL/ELT systems that orchestrate AI and data workloads.</div>
+      <a class="wr-link" href="mailto:{{ site.author.email }}?subject=Airflow%20pipeline%20project">Start a project →</a>
     </div>
     <div class="wr-card">
       <span class="wr-tag">Consulting</span>
@@ -83,13 +91,13 @@ last_modified_at: 2026-11-24
     <div class="wr-card">
       <span class="wr-tag">Mentorship</span>
       <div class="wr-title">🧑‍🏫 1:1 Career &amp; Technical Mentorship</div>
-      <div class="wr-desc">Career pivots into data, interview prep, and technical guidance on data engineering &amp; AI — 5.0★ across 10 ratings and 20 bookings on Topmate. Also an Expert Mentor at Ediso.</div>
+      <div class="wr-desc">Career pivots into data, interview prep, and technical guidance on data engineering &amp; AI — 5.0★ across 11 ratings and 20 bookings on Topmate. Also an Expert Mentor at Ediso.</div>
       <a class="wr-link" href="https://topmate.io/shrividya_hegde" target="_blank" rel="noopener noreferrer">Book a session →</a>
     </div>
     <div class="wr-card">
       <span class="wr-tag">Writing</span>
       <div class="wr-title">✍️ Technical Writing &amp; Collaboration</div>
-      <div class="wr-desc">Guest posts, sponsored articles, and co-authoring across the publications I write and edit for — including Apache Airflow, Data Engineering Things, Python in Plain English, AI in Plain English, and Data Engineering Byte.</div>
+      <div class="wr-desc">Guest posts, sponsored articles, and co-authoring across the publications I write and edit for — including Apache Airflow, Data Engineering Things, Python in Plain English, AI in Plain English, and Data Engineering Byte. Also an editor for the IIP Series (iipseries.org).</div>
       <a class="wr-link" href="mailto:{{ site.author.email }}?subject=Writing%20collaboration">Pitch a collaboration →</a>
     </div>
     <div class="wr-card">
@@ -143,9 +151,10 @@ last_modified_at: 2026-11-24
     </div>
   </div>
   {% include faq.html %}
+{% include explore-next.html %}
 </main>
 
-<footer class="n-footer">⭐ From <a href="https://github.com/{{ site.author.github }}">{{ site.author.name }}</a> with ❤️ &nbsp;·&nbsp; {{ site.url | remove: 'https://' }}</footer>
+<footer class="n-footer">⭐ From <a href="https://github.com/{{ site.author.github }}">{{ site.author.name }}</a> with ❤️ &nbsp;·&nbsp; {{ site.url | remove: 'https://' }} &nbsp;·&nbsp; {% include copyright.html %}</footer>
 
 <script>
 function toggleDark() {

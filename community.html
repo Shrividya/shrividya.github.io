@@ -12,11 +12,7 @@ last_modified_at: 2026-11-24
 </head>
 <body>
 
-<div class="page-nav">
-  <a class="page-nav-back" href="/?view=normal">← Back to portfolio</a>
-  <span class="page-nav-title">👩‍💼 Community</span>
-  <button class="dark-toggle" style="margin-left:auto;" onclick="toggleDark()" id="dark-toggle">🌙</button>
-</div>
+{% include site-nav.html %}
 
 <main class="page-main">
   <div class="page-hero">
@@ -109,9 +105,10 @@ last_modified_at: 2026-11-24
     <span class="n-badge nb-teal" style="border-radius:4px;">🧑‍🏫 Mentoring</span>
     <span class="n-badge nb-amber" style="border-radius:4px;">📝 Technical Writing</span>
   </div>
+{% include explore-next.html %}
 </main>
 
-<footer class="n-footer">⭐ From <a href="https://github.com/{{ site.author.github }}">{{ site.author.name }}</a> with ❤️ &nbsp;·&nbsp; {{ site.url | remove: 'https://' }}</footer>
+<footer class="n-footer">⭐ From <a href="https://github.com/{{ site.author.github }}">{{ site.author.name }}</a> with ❤️ &nbsp;·&nbsp; {{ site.url | remove: 'https://' }} &nbsp;·&nbsp; {% include copyright.html %}</footer>
 
 <script>
 function toggleDark() {

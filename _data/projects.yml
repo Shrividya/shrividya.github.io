@@ -2,6 +2,14 @@
 # Fields: title, tag, category, description, stack, link, link_label
 # Categories: "AI & RAG" | "Data Engineering & MLOps" | "Open Source"
 
+- title: "Agentic Pipeline Reliability"
+  tag: "Agentic · Guardrails · Airflow 3"
+  category: "AI & RAG"
+  description: "Self-healing Airflow pipeline: an LLM agent triages data-contract violations and proposes SQL fixes. Deterministic code verifies each fix, and a risk-based approval gate decides whether it is applied, sent to a human, or escalated. PII is redacted, the agent runs in a locked-down pod with read-only SQL, and a daily budget caps spend."
+  stack: "Airflow 3 · Kubernetes · Claude Haiku · MLflow on Databricks · Slack"
+  link: "https://github.com/Shrividya/Agentic-Pipeline-Reliability"
+  link_label: "GitHub →"
+
 - title: "DuckDB Data Analyst Agent"
   tag: "Agents · Claude API"
   category: "AI & RAG"

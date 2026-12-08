@@ -1,0 +1,18 @@
+{%- comment -%}
+Shared top navigation. Pass toggle=false where the page already has its own
+dark-mode button with id="dark-toggle" (the home page).
+{%- endcomment -%}
+<nav class="site-nav" id="site-nav" aria-label="Site">
+  <div class="site-nav-inner">
+    <a class="site-nav-brand" href="/" data-goatcounter-click="nav-home">{{ site.author.name }}</a>
+    <button class="site-nav-menu" type="button" aria-expanded="false" aria-controls="site-nav-links" onclick="var n=document.getElementById('site-nav');var o=n.classList.toggle('open');this.setAttribute('aria-expanded',o);">Menu</button>
+    <div class="site-nav-links" id="site-nav-links">
+      {%- for l in site.data.nav.links %}
+      <a href="{{ l.url }}" data-goatcounter-click="{{ l.track }}"{% if page.url == l.url %} aria-current="page"{% endif %}>{{ l.label }}</a>
+      {%- endfor %}
+      {%- unless include.toggle == false %}
+      <button class="dark-toggle" onclick="toggleDark()" id="dark-toggle" aria-label="Toggle light/dark mode">🌙</button>
+      {%- endunless %}
+    </div>
+  </div>
+</nav>

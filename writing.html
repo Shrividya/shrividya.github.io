@@ -61,11 +61,7 @@ last_modified_at: 2026-11-24
 </head>
 <body>
 
-<div class="page-nav">
-  <a class="page-nav-back" href="/?view=normal">← Back to portfolio</a>
-  <span class="page-nav-title">✍️ Technical Writing</span>
-  <button class="dark-toggle" style="margin-left:auto;" onclick="toggleDark()" id="dark-toggle">🌙</button>
-</div>
+{% include site-nav.html %}
 
 <main class="page-main">
   <div class="page-hero">
@@ -87,6 +83,12 @@ last_modified_at: 2026-11-24
         <span class="wr-tag">Stackademic</span>
         <span class="wr-tag">JavaScript in Plain English</span>
         <span class="wr-tag">dbt for Analytics</span>
+      </div>
+    </div>
+    <div class="wr-role-block" style="margin-top:1rem;">
+      <div class="wr-role-label">Editor for</div>
+      <div class="wr-role-tags">
+        <a class="wr-tag" href="https://iipseries.org/" target="_blank" rel="noopener noreferrer">IIP Series (iipseries.org)</a>
       </div>
     </div>
     <div class="wr-role-block" style="margin-top:1rem;">
@@ -174,9 +176,10 @@ last_modified_at: 2026-11-24
     &nbsp;
     <a class="n-social-btn" href="https://substack.com/{{ site.author.substack }}" target="_blank" rel="noopener noreferrer" style="display:inline-flex;">Subscribe on Substack</a>
   </div>
+{% include explore-next.html %}
 </main>
 
-<footer class="n-footer">⭐ From <a href="https://github.com/{{ site.author.github }}">{{ site.author.name }}</a> with ❤️ &nbsp;·&nbsp; {{ site.url | remove: 'https://' }}</footer>
+<footer class="n-footer">⭐ From <a href="https://github.com/{{ site.author.github }}">{{ site.author.name }}</a> with ❤️ &nbsp;·&nbsp; {{ site.url | remove: 'https://' }} &nbsp;·&nbsp; {% include copyright.html %}</footer>
 
 <script>
 function toggleDark() {

@@ -1,0 +1,22 @@
+{%- comment -%}
+"Explore next" teasers: the first 3 entries of site.data.nav.explore that are
+not the current page.
+{%- endcomment -%}
+<section class="explore-next" aria-label="Explore next">
+  <div class="explore-next-k">Explore next</div>
+  <div class="explore-next-grid">
+    {%- assign shown = 0 -%}
+    {%- for e in site.data.nav.explore -%}
+      {%- if shown < 3 and e.url != page.url -%}
+        {%- assign desc = e.desc -%}
+        {%- if e.count -%}{%- assign n = site.data[e.count] | size -%}{%- assign desc = desc | replace: "{n}", n -%}{%- endif -%}
+        <a class="explore-card" href="{{ e.url }}" data-goatcounter-click="explore-{{ e.url | remove: '/' }}">
+          <div class="explore-card-t">{{ e.title }}</div>
+          <div class="explore-card-d">{{ desc }}</div>
+          <span class="explore-card-a">{{ e.cta }} →</span>
+        </a>
+        {%- assign shown = shown | plus: 1 -%}
+      {%- endif -%}
+    {%- endfor %}
+  </div>
+</section>

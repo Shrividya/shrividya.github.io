@@ -1,0 +1,46 @@
+# Site navigation and "Explore next" teasers.
+# links: the shared top nav (_includes/site-nav.html).
+# explore: teaser cards (_includes/explore-next.html). Each page shows the
+#   first 3 entries that are not the page itself. "{n}" in desc is replaced by
+#   the size of the _data file named in count (if any).
+
+links:
+  - { label: "Home",      url: "/",            track: "nav-home-link" }
+  - { label: "Work",      url: "/experience/", track: "nav-work" }
+  - { label: "Projects",  url: "/projects/",   track: "nav-projects" }
+  - { label: "Services",  url: "/services/",   track: "nav-services" }
+  - { label: "Writing",   url: "/writing/",    track: "nav-writing" }
+  - { label: "Community", url: "/community/",  track: "nav-community" }
+  - { label: "Contact",   url: "/connect/",    track: "nav-contact" }
+
+explore:
+  - url: "/projects/"
+    title: "Agentic AI projects, with code"
+    desc: "{n} projects: self-healing Airflow agent, guardrails, RAG."
+    count: projects
+    cta: "See the projects"
+  - url: "/gallery/"
+    title: "Behind the scenes"
+    desc: "Photos from talks, meetups and Women in Data events."
+    cta: "Take a peek"
+  - url: "/services/"
+    title: "Work with me"
+    desc: "Freelance RAG and agent builds, LLM evals and guardrails, Airflow pipelines."
+    cta: "View services"
+  - url: "/experience/"
+    title: "Full experience"
+    desc: "Astronomer, Apache Airflow OSS and earlier roles, with results."
+    cta: "Read the timeline"
+  - url: "/writing/"
+    title: "Writing"
+    desc: "{n} articles on Airflow, RAG and AI engineering."
+    count: articles
+    cta: "Start reading"
+  - url: "/community/"
+    title: "Community"
+    desc: "Women in Data Atlanta, Women in Big Data, talks and mentoring."
+    cta: "See community work"
+  - url: "/certifications/"
+    title: "Credentials & awards"
+    desc: "Airflow Champion (#1 globally, Q3 2026) and certifications."
+    cta: "View credentials"

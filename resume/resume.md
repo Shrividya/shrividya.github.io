@@ -1,140 +1,114 @@
 # Shrividya Hegde
 
-Senior AI & Data Engineer | Apache Airflow Champion
-Alpharetta, GA (Atlanta metro), USA · shrividyahegde222@gmail.com
-linkedin.com/in/shrividya-hegde-shri-91562365 · github.com/Shrividya · medium.com/@shrihegde
+Senior Applied AI Engineer — Agentic Workflows, RAG, LLMs, Guardrails & Airflow
+Alpharetta, GA (Atlanta metro) | shrividyahegde222@gmail.com | linkedin.com/in/shrividya-hegde-shri-91562365
+github.com/Shrividya | shrividya.github.io | medium.com/@shrihegde | sessionize.com/shrividya-hegde
 
 ---
 
 ## Summary
 
-Senior AI & Data Engineer with 10+ years of experience across data engineering, AI/ML, Apache Airflow, and test automation. Apache Airflow Champion and OSS contributor building LLM and RAG pipelines. NJ Women in Data chapter lead.
+Senior Applied AI Engineer building agentic workflows, RAG systems and agent tool gateways, with evaluation, guardrails, and observability and monitoring for AI workloads, orchestrated on Apache Airflow. Authorized to work in the US (H4 EAD).
 
 ---
 
-## Experience
+## Key Achievements
 
-### Astronomer — Senior Software Engineer, Observability
-*Mar 2022 – Nov 2025 · Bengaluru → Parsippany, NJ*
-
-- Sole engineer owning quality & release reliability for Astro Observe; fully owned Airflow 3 regression testing end-to-end, partnering with the Astro Build and Run teams on Airflow 3 adoption
-- Developed Airflow DAGs to trigger the release-gating process; set up release gating & sign-off process for the Observability team, driving process improvements and transparency across teams
-- Rebuilt the QA automation framework into the Astro release pipeline and built an LLM-powered test log summarizer to speed up debugging
-- Designed cloud-native Airflow pipeline frameworks (throughput ↑ 30%, infra costs ↓ 60%) and RAG pipelines with LangChain + ChromaDB (developer productivity ↑ 40%)
-- 7 PRs merged to Apache Airflow OSS; awarded Airflow Champion by Astronomer (Jan 2026)
-
-### Commonwealth Bank of Australia — Senior Test Automation Engineer
-*May 2021 – Feb 2022 · Sydney, AU*
-
-- 95% automation coverage for Core Payments microservices; awarded Best Partner
-
-### KPMG India — Consultant, Automation Specialist
-*May 2020 – May 2021 · Bengaluru, India*
-
-- Built automation frameworks across 4+ delivery teams — manual QA effort ↓ 25%; delivered SAP S/4 HANA automation PoC using BrowserStack + Appium
-- Engaged on client account Shell India Pvt Ltd — developed cloud automation for Azure infrastructure using Terraform; managed multiple stakeholders and provided SME support for test automation across Shell
-- Assisted and took over Data Anonymization and ADF pipeline configuration for Power BI dashboards, and developed internal utilities as NuGet packages and JAR files with CI/CD on Azure DevOps
-
-### Tata Consultancy Services — IT Analyst / Software Engineer
-*Jun 2014 – Apr 2020 · Bengaluru & Sydney*
-
-- 6 years across Banking & Finance — 50% effort reduction via framework optimization; 5x awards
+- **Production RAG:** built and deployed a release-risk service answering in ~2 s end to end at ~$0.005 per query, cutting release decision time ~40%.
+- **Agentic reliability:** built a self-healing Airflow 3 pipeline in which an LLM agent proposes SQL fixes that deterministic code verifies, behind a risk-based approval gate with PII redaction and a sandboxed agent pod.
+- **Open source:** Apache Airflow Champion (#1 globally in Q3 2026, Top 5 in Q2 2026) with 7 merged pull requests.
+- **Speaking:** Airflow Summit 2026, Austin ("Orchestrating and Testing RAG Pipelines with Airflow"); Airflow Summit Online Reconnect, Nov 2026 ("Self-Healing Airflow: Pipelines That Fix Themselves"); Apache Airflow NYC Meetup (Jun 2026); dbt community session on Airflow + dbt with Cosmos.
+- **Recognition:** Top 21 finalist, WomenTech Network Global Awards 2026 (Community Contribution).
 
 ---
 
-## Skills
+## Technical Skills
 
-Apache Airflow · RAG · LangChain · Azure OpenAI · Amazon Bedrock · Python · Kubernetes · GCP / AWS / Azure · Terraform · Azure DevOps · dbt · Snowflake · DuckDB · Hex · Apache Superset · PySpark · Databricks · MLflow · Java · Selenium · SQL · T-SQL · Azure Blob Storage · Azure Data Factory (ADF) · CI/CD
+**LLM & RAG:** LLM applications, RAG, tool/function calling, AI agents (Claude Agent SDK, MCP), hybrid search, reranking, embeddings, vector search (ChromaDB, FAISS, Qdrant), LangChain, OpenAI API, Azure OpenAI, Amazon Bedrock, OCR (Amazon Textract), FastAPI
 
----
+**Evaluation & Reliability:** RAGAS, RAG quality gates, MLflow on Databricks (observability and evals), NeMo Guardrails, monitoring, CI/CD release gating, regression testing, data security, PII masking, data governance
 
-## Certifications
+**Platform & Data:** Apache Airflow 3.x/2.x (Dynamic Task Mapping, Assets, DAG Versioning), Astronomer, dbt and Cosmos, PySpark, Databricks, Delta Lake, DuckDB, PostgreSQL, ETL/ELT
 
-<!-- AUTO:CERTIFICATIONS:START -->
-**Apache Airflow & Astronomer**
-
-- AI Orchestration with Apache Airflow — Astronomer (2026)
-- DAG Authoring — Airflow 3 — Astronomer (Jun 2025)
-- Airflow 3 Fundamentals — Astronomer (Jun 2025)
-- DAG Authoring — Airflow 2 — Astronomer (May 2025)
-- Airflow 2 Fundamentals — Astronomer (Mar 2025)
-
-**Cloud & AI**
-
-- AWS Certified Cloud Practitioner — Amazon Web Services (Jun 2025)
-- Generative AI Fundamentals — Databricks (Mar 2025)
-- AI Fundamentals — DataCamp (2025)
-- AI Engineer for Developers Associate — DataCamp (Jul 2026)
-
-**Data Engineering & Python**
-
-- Data Engineer Associate — DataCamp (Apr 2026)
-- Python Data Associate — DataCamp (May 2026)
-- Python for Data Science — DataCamp
-
-**Testing & Quality**
-
-- Java Certified — HackerRank
-- Certified Selenium Professional — Vskills
-<!-- AUTO:CERTIFICATIONS:END -->
+**Cloud & Languages:** AWS, GCP, Azure, Kubernetes, Docker, Terraform, GitHub Actions; Python, SQL, Bash
 
 ---
 
-## Key Projects
+## Professional Experience
 
-<!-- AUTO:PROJECTS:START -->
-**Resume Analyser RAG** *(RAG · LangChain)*
+### Freelance AI & Data Engineer | Sep 2026 – Present
+*Self-employed | Remote, United States*
 
-- LangChain + FAISS RAG pipeline that answers natural language questions about uploaded resumes. Supports multi-document retrieval and prompt chaining for nuanced comparisons.
-- Stack: LangChain · FAISS · OpenAI · Python
+- Scope ambiguous client problems and deliver end-to-end RAG pipelines and orchestrated AI/data workflows via Topmate, with validation checks and failure handling for production reliability.
+- Mentor engineers on data and AI architectures and production debugging (Ediso.ai Founding Expert Spotlight; Topmate 5.0 rating across 11 reviews).
 
-**OpenAI Sample Chatbot** *(Gen AI · OpenAI)*
+### Apache Airflow Champion & Open Source Contributor | Jan 2026 – Present
+*The Apache Software Foundation | Remote*
 
-- Chatbot with advanced prompt engineering and OpenAI API integration patterns. Demonstrates system message design, context management, and streaming responses.
-- Stack: OpenAI API · Python · Prompt Engineering
+- Named Apache Airflow Champion (Jan 2026) for community contributions beyond code.
+- Merged pull requests into Apache Airflow (dynamic task mapping, scheduler, bug fixes, docs); review PRs for Apache Airflow and Apache Spark; contribute to Airflow 3 feature work and governance discussions.
 
-**Article Insights NLP Pipeline** *(NLP · Airflow 3)*
+### Career Break | Dec 2025 – Aug 2026
+*Work authorization renewal*
 
-- Production-grade Airflow 3 NLP pipeline — keyword extraction, summarization, sentiment analysis, named entity recognition, and readability scoring across article corpora.
-- Stack: Airflow 3 · NLTK · TextBlob · Python
+- Named Apache Airflow Champion (Jan 2026) and merged 7 pull requests into Apache Airflow; spoke at the Apache Airflow NYC Meetup (Jun 2026) on Airflow + AI; talk accepted for Airflow Summit 2026, Austin.
+- Volunteered as Chapter Lead for Women in Data New Jersey, running bootcamps on SQL, Python, PySpark and applied ML.
 
-**Stock Sentiment Analyzer** *(MLOps · Streamlit)*
+### Senior Software Engineer, Astro Observe (Data Platform) | Mar 2022 – Nov 2025
+*Astronomer | Bengaluru, India (Remote) and Parsippany, NJ*
 
-- Live stock + news sentiment dashboard with real-time price feeds, sentiment scoring, and trend visualization. Fully Dockerized with GitHub Actions CI/CD for automated deployments.
-- Stack: Streamlit · TextBlob · yFinance · Docker · GH Actions
+- Joined as an SDET, grew into data platform and AI engineering; sole engineer owning quality, release reliability and Airflow 3 regression testing for Astro Observe.
+- Built and deployed a RAG release-risk service (LangChain, ChromaDB, OpenAI) that matches failures from CI test logs (~3,000 tests, 500–700 per run, twice weekly) to a dynamically updated golden dataset (~150 hand-written seeds) with layered text and embedding matching, and answers CLI release-risk questions with citations to error logs.
+- Built enterprise-grade test automation pipelines for API and backend testing that served as release gates, running tests based on pytest markers configured for each use case.
+- Built Airflow DAGs for commit-level release gating and sign-off, and embedded data quality and observability checks in GitHub Actions CI/CD.
+- Automated cloud resource lifecycle management with GCP and AWS CLI tooling, cutting cloud bills ~40% (acknowledged in stakeholder feedback).
 
-**Apache Airflow Core Contributions** *(OSS · Apache Airflow)*
+### Senior Test Automation Engineer, Core Payments Data | May 2021 – Feb 2022
+*Commonwealth Bank of Australia | Bangalore, India (Full-time)*
 
-- 7 merged PRs to the Apache Airflow core repository — code quality improvements, bug fixes, documentation enhancements, and provider package contributions for Airflow 3.
-- Stack: Python · Apache Airflow · GitHub
-<!-- AUTO:PROJECTS:END -->
+- Led automation strategy across microservices (95% coverage, testing costs down 15%) and built reusable data validation frameworks for payment pipelines.
+- Implemented service virtualization with CA DevTest across multiple platforms in test automation frameworks, eliminating regression suite flakiness.
+
+### Consultant, Automation Specialist | May 2020 – May 2021
+*KPMG India (Center of Excellence) | Remote (Client: Shell India)*
+
+- Designed enterprise-standard frameworks for test automation, Terraform cloud automation and Azure Data Factory pipelines across 4+ delivery teams, cutting manual QA cycles 25%.
+- Built a Python/VBScript PII anonymization gateway ahead of data pipelines so dashboards showed statistics only, supporting data governance.
+- SME and day-to-day stakeholder contact for the client (Power BI management dashboards); owned multi-vendor tool proof-of-concept evaluations.
+
+### IT Analyst / Software Engineer | Jun 2014 – Apr 2020
+*Tata Consultancy Services | Bengaluru & Sydney (Clients: American Express, Commonwealth Bank of Australia)*
+
+- Built CI/CD automation frameworks for banking data platforms (manual testing effort down 50%) and Java tooling for SQL/PL/SQL operations (manual database intervention down 60%).
+- Initiated test log validation automation (Java, VBScript); at the Sydney client site, built enterprise automation frameworks for the Retail and Commerce platform with CA DevTest service virtualization to simulate dependent systems and reduce onboarding effort.
 
 ---
 
-## Achievements & Recognition
+## Projects
 
-<!-- AUTO:ACHIEVEMENTS:START -->
-- **Airflow Champion**, Astronomer — Jan 2026: Recognized by Astronomer as an Apache Airflow Champion — top-tier community contributor for OSS contributions and community education.
-- **On-the-Spot Award**, Astronomer — 2024: On-the-spot recognition award at Astronomer.
-- **Top 5 Champions of Q2**, Astronomer — 2026: Recognised as one of the top 5 Champions of Q2 at Astronomer.
-- **Top 5 Champions of Q3**, Astronomer — 2026: Recognised as one of the top 5 Champions of Q3 at Astronomer and champion of the quarter.
-- **Top Champions of Q3**, Astronomer — 2026: Recognised as Top Champion of the quarter.
-- **TCS Star Award**, Tata Consultancy Services — 2018: TCS Star Award for outstanding performance and contribution.
-<!-- AUTO:ACHIEVEMENTS:END -->
+- **Agentic Pipeline Reliability** (Airflow 3, Kubernetes, Claude Haiku, MLflow on Databricks): self-healing Airflow pipeline where an LLM agent triages data-contract violations and proposes SQL fixes that deterministic code verifies, behind a risk-based approval gate, with PII redaction and a sandboxed agent pod. github.com/Shrividya/Agentic-Pipeline-Reliability
+- **DuckDB Data Analyst Agent** (Claude API, DuckDB, MotherDuck): read-only SQL agent over the Olist e-commerce dataset. github.com/Shrividya/duckdbAgents
+- **Resume Analyser RAG** (LangChain, FAISS, OpenAI API): semantic search and Q&A over uploaded resumes. github.com/Shrividya/article-insights-pipeline/tree/main/rag_resume
+- **Article Insights NLP Pipeline** (Airflow 3, NLTK): parallel DAG tasks for keywords, summaries, sentiment, entities and readability, with JSON output. github.com/Shrividya/article-insights-pipeline
 
 ---
 
-## Education
+## Writing and Community
 
-WES-evaluated Canadian credentials
+- **Writing & Editing:** Writer for the Apache Airflow Medium publication, Data Engineer Things, Code to Deploy and Data Engineering Bytes (Packt); editor for Python in Plain English, Stackademic, AI in Plain English, dbt Analytics, AWS in Plain English and the IIP series (Volume 6S3, 2026). YouTube tutorials; "The DataFlow" podcast guest.
+- **Community:** Director, Women in Big Data, Atlanta (Oct 2026 – Present); Chapter Lead, Women in Data, Atlanta (Nov 2026 – Present) and New Jersey (Mar 2025 – Nov 2026), running bootcamps on SQL, Python, PySpark and applied ML.
+
+---
+
+## Education and Certifications
+
+**Education:** B.E. Computer Science and Engineering, Malnad College of Engineering, 2014 (CGPA 9.06 / 10)
+
+**Certifications:** Astronomer: AI Orchestration with Apache Airflow (2026), DAG Authoring for Airflow 3 (2025) and Airflow 2 (2025); DataCamp: AI Engineer for Developers Associate (2026); AWS Certified Cloud Practitioner (2025); Databricks Academy: Generative AI Fundamentals (2025)
 
 <!--
-This file is the source of truth for assets/resume.pdf.
-The sections between AUTO markers above are regenerated automatically by
-scripts/build_resume.py from _data/certifications.yml, _data/projects.yml,
-and _data/achievements.yml whenever those files change — do not hand-edit
-content inside the markers, it will be overwritten by CI.
-Everything else (Summary, Experience, Skills, Education) is hand-authored;
-edit it directly here when your background changes, since it isn't backed
-by any _data/*.yml file.
+This file is the source of truth for assets/resume.pdf and mirrors the 2-page
+resume. It is hand-authored: scripts/build_resume.py only rewrites sections
+wrapped in AUTO:NAME:START / AUTO:NAME:END marker comments, and none are used
+here, so edits to _data/*.yml no longer change the resume. Edit this file directly.
 -->

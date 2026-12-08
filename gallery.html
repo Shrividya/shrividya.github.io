@@ -229,10 +229,7 @@ last_modified_at: 2026-11-24
 </head>
 <body>
 
-<div class="pg-nav">
-  <a class="pg-nav-back" href="/?view=normal">← Portfolio</a>
-  <span class="pg-nav-title">🖼️ Gallery</span>
-</div>
+{% include site-nav.html toggle=false %}
 
 <div class="pg-main">
   <div class="pg-intro">
@@ -270,7 +267,9 @@ last_modified_at: 2026-11-24
     </div>
     {% endfor %}
   </div>
+  {% include explore-next.html %}
 </div>
+<footer class="n-footer">{% include copyright.html %}</footer>
 
 <div class="pg-modal" id="pgModal">
   <div class="pg-modal-backdrop" onclick="closeModal()"></div>

@@ -1,16 +1,19 @@
 title: "Shrividya Hegde"
-tagline: "Senior AI & Data Engineer | Generative AI & AI Platform | Apache Airflow Champion | RAG & LLM Pipelines"
+tagline: "Senior Applied AI Engineer | Agentic Workflows | RAG | LLMs | Guardrails & Security | Apache Airflow Champion"
 description: >
-  Senior AI & Data Engineer (generative AI, RAG, AI platforms and data engineering) with 10+ years
-  of experience in data engineering, AI/ML, Apache Airflow, and test automation. Apache Airflow Champion, OSS contributor,
-  building LLM & RAG pipelines. Women in Data Atlanta Chapter Lead. Available for
-  freelance projects, Airflow consulting, mentorship, and writing collaborations.
+  Senior Applied AI Engineer (agentic workflows, RAG, LLMs, guardrails and security, Airflow orchestration).
+  Apache Airflow Champion, OSS contributor,
+  building LLM & RAG pipelines. Women in Data Atlanta Chapter Lead. Open to full-time senior AI roles;
+  also available for freelance projects, Airflow consulting, mentorship, and writing collaborations.
 url: "https://shrividya.github.io"
+# Private, cookie-free analytics. Set to your GoatCounter code (the "xyz" in
+# xyz.goatcounter.com) to turn it on; leave empty to load no analytics at all.
+goatcounter: "shrividyahegde"
 baseurl: ""
 
 author:
   name: "Shrividya Hegde"
-  title: "Senior AI & Data Engineer"
+  title: "Senior Applied AI Engineer"
   company: "Self-employed"
   location: "Alpharetta, GA"
   email: "shrividyahegde222@gmail.com"

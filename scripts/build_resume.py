@@ -68,7 +68,9 @@ def replace_section(content, name, body):
     end = f"<!-- AUTO:{name}:END -->"
     pattern = re.compile(re.escape(start) + r".*?" + re.escape(end), re.DOTALL)
     if not pattern.search(content):
-        raise SystemExit(f"Marker pair for {name} not found in resume.md")
+        # resume.md is hand-authored; a section without markers is left alone.
+        print(f"No AUTO:{name} markers in resume.md; skipping")
+        return content
     replacement = f"{start}\n{body}\n{end}"
     return pattern.sub(replacement, content, count=1)
 
