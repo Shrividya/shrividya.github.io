@@ -1,7 +1,7 @@
 name: Resume auto-update
 
-# Watches the data files that feed the resume. On a matching push to main,
-# regenerates assets/resume.pdf from resume/resume.md and opens a PR. The
+# Watches the resume sources. On a matching push to main, regenerates
+# assets/resume.pdf from resume/resume.md and opens a PR. The
 # merge job targets the `resume-approval` GitHub Environment, so it pauses
 # for manual sign-off (configure required reviewers on that Environment in
 # Settings -> Environments) before the new resume replaces the old one.
@@ -10,11 +10,11 @@ on:
   push:
     branches: [main]
     paths:
-      - "_data/certifications.yml"
-      - "_data/projects.yml"
-      - "_data/achievements.yml"
-      - "index.html"
+      # resume.md is hand-authored and no longer pulls from _data/*.yml or
+      # index.html, so only changes to the resume sources trigger a rebuild.
       - "resume/resume.md"
+      - "resume/resume.css"
+      - "scripts/render_resume.py"
   workflow_dispatch: {}
 
 permissions:
@@ -63,7 +63,7 @@ jobs:
       - name: Open pull request
         if: steps.diff.outputs.changed == 'true'
         env:
-          GITHUB_TOKEN: ${{ github.token }}
+          GH_TOKEN: ${{ github.token }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
@@ -73,16 +73,10 @@ jobs:
           git fetch origin "${{ steps.diff.outputs.branch }}" 2>/dev/null || true
           git push origin "${{ steps.diff.outputs.branch }}" --force
 
-          # Authenticate gh CLI using the workflow token, then create the PR.
-          echo "${GITHUB_TOKEN}" | gh auth login --with-token
-
+          # gh reads GH_TOKEN from the environment; no login step needed.
           gh pr create \
             --title "Auto-update resume.pdf" \
-            --body "$(cat <<'EOF'
-Triggered by a change to resume-relevant site data (certifications, projects, achievements, or index.html).
-Generated from resume/resume.md via scripts/build_resume.py + scripts/render_resume.py
-EOF
-)" \
+            --body "Regenerated assets/resume.pdf from resume/resume.md (scripts/build_resume.py + scripts/render_resume.py). Check the PDF before approving the resume-approval environment." \
             --base main \
             --head "${{ steps.diff.outputs.branch }}"
 
