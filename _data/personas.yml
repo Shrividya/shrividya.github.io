@@ -1,0 +1,41 @@
+# Home page "doors" (_includes/persona-doors.html): one card per audience.
+# Each door has one primary action and up to two secondary links.
+# gate: <data file> hides a link while that file has draft: true.
+# url values starting with "site." are read from _config.yml (e.g. site.author.quick_chat).
+# A door with gate: <data file> uses desc_live instead of desc once that file has draft: false.
+# A link with live_only: true is shown only once the door's gate file has draft: false.
+
+- id: hire
+  kicker: "Recruiters"
+  icon: i-briefcase
+  title: "Hiring a Senior Applied AI Engineer?"
+  desc: "Agentic workflows, RAG and LLM evals on Apache Airflow. Available immediately for full-time roles."
+  primary: { label: "Download resume", url: "/assets/resume.pdf", icon: i-file, download: "Shrividya_Hegde_Resume.pdf" }
+  links:
+    - { label: "Experience & proof", url: "/experience/#recruiter" }
+    - { label: "Email me", url: "mailto", subject: "Role opportunity" }
+
+- id: collab
+  kicker: "Clients & collaborators"
+  icon: i-wrench
+  title: "Building with RAG, agents or Airflow?"
+  gate: learning_paths
+  desc: "Freelance builds, LLM evals and guardrails, plus corporate engagements on Ediso.ai."
+  desc_live: "Freelance builds, LLM evals and guardrails, plus curriculum with Packt's Expert Edge and corporate engagements on Ediso.ai."
+  primary: { label: "Work with me", url: "/services/", icon: i-briefcase }
+  links:
+    - { label: "15-min call", url: "site.author.quick_chat", external: true }
+    - { label: "Team training", url: "site.author.ediso", external: true }
+
+- id: learn
+  kicker: "Learners & curious"
+  icon: i-target
+  title: "Breaking into data or AI?"
+  gate: learning_paths
+  desc: "Learn 1:1 with me on Ediso.ai, book a mentoring session, or start with my articles."
+  desc_live: "Follow a learning path, learn 1:1 with me on Ediso.ai, or start with my articles."
+  primary: { label: "Learning paths", url: "/learning-paths/", icon: i-target, badge: "New", gate: learning_paths, fallback: { label: "Learn 1:1 on Ediso.ai", url: "site.author.ediso", icon: i-users, external: true } }
+  links:
+    - { label: "1:1 on Ediso.ai", url: "site.author.ediso", external: true, live_only: true }
+    - { label: "Mentoring", url: "#ns-mentoring" }
+    - { label: "Articles", url: "/writing/" }

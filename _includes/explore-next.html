@@ -7,6 +7,7 @@ not the current page.
   <div class="explore-next-grid">
     {%- assign shown = 0 -%}
     {%- for e in site.data.nav.explore -%}
+      {%- if e.gate and site.data[e.gate].draft -%}{%- continue -%}{%- endif -%}
       {%- if shown < 3 and e.url != page.url -%}
         {%- assign desc = e.desc -%}
         {%- if e.count -%}{%- assign n = site.data[e.count] | size -%}{%- assign desc = desc | replace: "{n}", n -%}{%- endif -%}

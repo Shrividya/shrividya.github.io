@@ -96,7 +96,7 @@ Senior Applied AI Engineer building agentic workflows, RAG systems and agent too
 ## Writing and Community
 
 - **Writing & Editing:** Writer for the Apache Airflow Medium publication, Data Engineer Things, Code to Deploy and Data Engineering Bytes (Packt); editor for Python in Plain English, Stackademic, AI in Plain English, dbt Analytics, AWS in Plain English and the IIP series (Volume 6S3, 2026). YouTube tutorials; "The DataFlow" podcast guest.
-- **Community:** Director, Women in Big Data, Atlanta (Oct 2026 – Present); Chapter Lead, Women in Data, Atlanta (Nov 2026 – Present) and New Jersey (Mar 2025 – Nov 2026), running bootcamps on SQL, Python, PySpark and applied ML.
+- **Community:** Director, Women in Big Data, Atlanta (Oct 2026 – Present); Chapter Lead, Women in Data, Atlanta (Nov 2026 – Present) and New Jersey (Apr 2026 – Nov 2026), running bootcamps on SQL, Python, PySpark and applied ML.
 
 ---
 
@@ -108,7 +108,5 @@ Senior Applied AI Engineer building agentic workflows, RAG systems and agent too
 
 <!--
 This file is the source of truth for assets/resume.pdf and mirrors the 2-page
-resume. It is hand-authored: scripts/build_resume.py only rewrites sections
-wrapped in AUTO:NAME:START / AUTO:NAME:END marker comments, and none are used
-here, so edits to _data/*.yml no longer change the resume. Edit this file directly.
+resume. It is hand-authored and does not pull from _data/*.yml. Edit this file directly.
 -->

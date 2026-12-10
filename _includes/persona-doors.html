@@ -1,0 +1,30 @@
+{%- comment -%}
+Home page "doors": one card per audience, driven by _data/personas.yml.
+{%- endcomment -%}
+<nav class="n-doors" aria-label="Choose what you're here for">
+  {%- for d in site.data.personas %}
+  {%- assign p = d.primary %}
+  {%- if p.gate and site.data[p.gate].draft and p.fallback %}{% assign p = p.fallback %}{% endif %}
+  {%- assign live = true %}{% if d.gate and site.data[d.gate].draft %}{% assign live = false %}{% endif %}
+  {%- assign desc = d.desc %}{% if live and d.desc_live %}{% assign desc = d.desc_live %}{% endif %}
+  {%- if p.url == "site.author.ediso" %}{% assign purl = site.author.ediso %}{% else %}{% assign purl = p.url %}{% endif %}
+  <div class="n-door n-door-{{ d.id }}">
+    <span class="n-door-k"><svg class="ic" aria-hidden="true"><use href="#{{ d.icon }}"/></svg> {{ d.kicker }}</span>
+    <h2 class="n-door-title">{{ d.title }}</h2>
+    <p class="n-door-desc">{{ desc }}</p>
+    <div class="n-door-actions">
+      <a class="n-cta-primary" href="{{ purl }}"{% if p.external %} target="_blank" rel="noopener noreferrer"{% endif %}{% if p.download %} download="{{ p.download }}"{% endif %} data-goatcounter-click="door-{{ d.id }}"><svg class="ic" aria-hidden="true"><use href="#{{ p.icon }}"/></svg> {{ p.label }}{% if p.badge %} <span class="n-door-new">{{ p.badge }}</span>{% endif %}</a>
+      <span class="n-door-links">
+      {%- for l in d.links %}
+      {%- if l.live_only and live == false %}{% continue %}{% endif %}
+      {%- if l.url == "mailto" %}{% capture href %}mailto:{{ site.author.email }}?subject={{ l.subject | uri_escape }}{% endcapture %}
+      {%- elsif l.url == "site.author.quick_chat" %}{% assign href = site.author.quick_chat %}
+      {%- elsif l.url == "site.author.ediso" %}{% assign href = site.author.ediso %}
+      {%- else %}{% assign href = l.url %}{% endif %}
+      <a class="n-door-link" href="{{ href }}"{% if l.external %} target="_blank" rel="noopener noreferrer"{% endif %} data-goatcounter-click="door-{{ d.id }}-{{ l.label | slugify }}">{{ l.label }} →</a>
+      {%- endfor %}
+      </span>
+    </div>
+  </div>
+  {%- endfor %}
+</nav>

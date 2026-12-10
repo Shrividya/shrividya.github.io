@@ -1,0 +1,229 @@
+---
+layout: null
+permalink: /learning-paths/
+title: "Learning Paths: Data & AI Engineering"
+description: "Data engineering and AI engineering learning paths by Shrividya Hegde, curated with Packt's Expert Edge: SQL to Airflow pipelines, and LLM APIs to agents."
+last_modified_at: 2026-12-10
+# Remove this line when _data/learning_paths.yml has draft: false.
+sitemap: false
+---
+{%- assign lp = site.data.learning_paths -%}
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  {% include page-head.html %}
+  {% if lp.draft %}<meta name="robots" content="noindex"/>{% endif %}
+  <link rel="stylesheet" href="{{ '/assets/css/learning-paths.css' | relative_url }}"/>
+  {%- unless lp.draft %}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    "@id": "{{ page.url | absolute_url }}#paths",
+    "itemListElement": [
+      {% for p in lp.paths %}{
+        "@type": "ListItem",
+        "position": {{ forloop.index }},
+        "item": {
+          "@type": "Course",
+          "name": {{ p.title | jsonify }},
+          "description": {{ p.tagline | jsonify }},
+          {% if p.url != "" %}"url": {{ p.url | jsonify }},{% endif %}
+          "author": {"@id": "{{ site.url }}/#person"},
+          "provider": {"@type": "Organization", "name": {{ lp.partner.org | default: lp.partner.name | jsonify }}{% if lp.partner.url != "" %}, "url": {{ lp.partner.url | jsonify }}{% endif %}},
+          "teaches": {{ p.steps | map: "title" | jsonify }}
+        }
+      }{% unless forloop.last %},{% endunless %}
+      {% endfor %}
+    ]
+  }
+  </script>
+  {%- endunless %}
+</head>
+<body>
+
+{% include site-nav.html %}
+
+<main class="page-main lp-main">
+  {% if lp.draft %}
+  <div class="lp-draft" role="note">Draft preview: not linked from the site or indexed by search engines. Step outlines are placeholders until Packt's Expert Edge confirms them.</div>
+  {% endif %}
+
+  <div class="page-hero lp-hero">
+    <div class="lp-kicker">
+      {% if lp.partner.logo != "" %}<img class="lp-partner-logo" src="{{ lp.partner.logo }}" alt="{{ lp.partner.label }}" height="20"/>{% endif %}
+      Learning paths · curated with
+      {% if lp.partner.url != "" %}<a href="{{ lp.partner.url }}" target="_blank" rel="noopener noreferrer">{{ lp.partner.label }}</a>{% else %}{{ lp.partner.label }}{% endif %}
+    </div>
+    <h1 class="page-hero-title">Learning Paths</h1>
+    <div class="page-hero-sub">{{ lp.intro }}</div>
+    <nav class="n-router lp-personas" aria-label="Jump to what you're here for">
+      <a href="#paths" data-goatcounter-click="lp-persona-learn">I want to learn</a>
+      <span class="n-router-sep" aria-hidden="true">·</span>
+      <a href="#curator" data-goatcounter-click="lp-persona-hire">I'm hiring</a>
+      <span class="n-router-sep" aria-hidden="true">·</span>
+      <a href="#collab" data-goatcounter-click="lp-persona-collab">I want to build a path together</a>
+    </nav>
+  </div>
+
+  <section id="paths" class="lp-paths" aria-label="The learning paths">
+  <h2 class="n-sh">Which path is for me?</h2>
+  <div class="lp-chooser">
+    {% for p in lp.paths %}{% if p.pick_if.size > 0 %}
+    <a class="lp-choice n-scard" href="#{{ p.id }}" data-tab="{{ p.id }}" data-goatcounter-click="lp-choose-{{ p.id }}">
+      <div class="lp-choice-k">Pick {{ p.tab }} if…</div>
+      <ul>{% for b in p.pick_if %}<li>{{ b }}</li>{% endfor %}</ul>
+      <span class="lp-choice-a">See the {{ p.tab }} path →</span>
+    </a>
+    {% endif %}{% endfor %}
+  </div>
+
+  <div class="lp-tabs-wrap">
+    <div class="lp-tabs" role="tablist" aria-label="Learning paths" hidden>
+      {% for p in lp.paths %}
+      <button class="lp-tab" type="button" role="tab" id="tab-{{ p.id }}" aria-controls="{{ p.id }}" aria-selected="{% if forloop.first %}true{% else %}false{% endif %}" tabindex="{% if forloop.first %}0{% else %}-1{% endif %}">{{ p.tab }}</button>
+      {% endfor %}
+    </div>
+  </div>
+
+  {% for p in lp.paths %}
+  <section class="lp-panel" id="{{ p.id }}" role="tabpanel" aria-labelledby="tab-{{ p.id }}" tabindex="0">
+    <div class="lp-panel-hd">
+      <h2 class="lp-title">{{ p.title }}</h2>
+      <p class="lp-tagline">{{ p.tagline }}</p>
+    </div>
+
+    {% if p.for != "" or p.duration != "" or p.level != "" or p.price != "" %}
+    <dl class="lp-stats">
+      {% if p.for != "" %}<div class="lp-stat"><dt>Who it's for</dt><dd>{{ p.for }}</dd></div>{% endif %}
+      {% if p.duration != "" %}<div class="lp-stat"><dt>Time needed</dt><dd>{{ p.duration }}</dd></div>{% endif %}
+      {% if p.level != "" %}<div class="lp-stat"><dt>Level</dt><dd>{{ p.level }}</dd></div>{% endif %}
+      {% if p.price != "" %}<div class="lp-stat"><dt>Price</dt><dd>{{ p.price }}</dd></div>{% endif %}
+    </dl>
+    {% endif %}
+
+    {% if p.outcomes.size > 0 %}
+    <div class="lp-outcomes">
+      <div class="lp-outcomes-k">You'll be able to</div>
+      <ul>{% for o in p.outcomes %}<li>{{ o }}</li>{% endfor %}</ul>
+    </div>
+    {% endif %}
+
+    <ol class="lp-steps" aria-label="{{ p.title }} steps">
+      {% for s in p.steps %}
+      <li class="lp-step{% if s.capstone %} lp-step--capstone{% endif %}">
+        <span class="lp-node" aria-hidden="true"></span>
+        <div class="lp-step-card n-skill-group">
+          <div class="lp-step-n">{% if s.capstone %}Capstone{% else %}Step {{ forloop.index }}{% endif %}{% if s.shared %} <span class="lp-shared" title="Also in the other path">shared</span>{% endif %}</div>
+          <h3 class="lp-step-t">{{ s.title }}</h3>
+          <p class="lp-step-why">{{ s.why }}</p>
+          {% if s.skills.size > 0 %}<div class="n-chips">{% for k in s.skills %}<span class="n-chip n-chip-sm">{{ k }}</span>{% endfor %}</div>{% endif %}
+        </div>
+      </li>
+      {% endfor %}
+    </ol>
+
+    <div class="lp-cta">
+      {% if p.url != "" %}
+      <a class="n-cta-primary" href="{{ p.url }}" target="_blank" rel="noopener noreferrer" data-goatcounter-click="path-{{ p.id }}-start">Start this path on {{ lp.partner.label }} →</a>
+      {% else %}
+      <span class="n-cta-primary lp-cta-disabled" aria-disabled="true">Coming soon on {{ lp.partner.label }}</span>
+      {% endif %}
+      <a class="n-social-btn" href="{{ site.author.quick_chat }}" target="_blank" rel="noopener noreferrer" data-goatcounter-click="path-{{ p.id }}-mentoring">Want a guide through it? 1:1 mentoring</a>
+    </div>
+  </section>
+  {% endfor %}
+
+  </section>
+
+  {% if lp.why != "" %}
+  <h2 class="n-sh">Why these paths</h2>
+  <p class="lp-why">{{ lp.why }}</p>
+  {% endif %}
+
+  {% if lp.curator %}
+  <section id="curator" class="lp-curator" aria-labelledby="curator-h">
+    <h2 class="n-sh" id="curator-h">Who curated these paths</h2>
+    <div class="lp-curator-card n-scard">
+      <p class="lp-curator-line">{{ lp.curator.line }}</p>
+      <div class="n-chips lp-proof">{% for c in lp.curator.proof %}<span class="n-chip">{{ c }}</span>{% endfor %}</div>
+      <div class="lp-curator-cta">
+        <a class="n-cta-primary" href="/assets/resume.pdf" download="Shrividya_Hegde_Resume.pdf" data-goatcounter-click="lp-resume">Resume</a>
+        <a class="n-social-btn" href="mailto:{{ site.author.email }}?subject=Role%20opportunity" data-goatcounter-click="lp-hire">Hire me</a>
+        <a class="lp-textlink" href="/projects/" data-goatcounter-click="lp-projects">See projects →</a>
+      </div>
+    </div>
+  </section>
+  {% endif %}
+
+  {% if lp.collab %}
+  <section id="collab" class="lp-collab" aria-labelledby="collab-h">
+    <h2 class="n-sh" id="collab-h">Build a learning path or content series with me</h2>
+    <p class="lp-collab-intro">{{ lp.collab.intro }}</p>
+    <div class="lp-offers">
+      {% for o in lp.collab.offers %}
+      <div class="lp-offer n-scard"><div class="lp-offer-t">{{ o.title }}</div><div class="lp-offer-d">{{ o.desc }}</div></div>
+      {% endfor %}
+    </div>
+    {% if lp.collab.proof.size > 0 %}
+    <div class="lp-subk">Track record</div>
+    <div class="n-chips lp-proof">
+      {% for c in lp.collab.proof %}{% if c.url %}<a class="n-chip" href="{{ c.url }}"{% unless c.url contains '://' %}{% else %} target="_blank" rel="noopener noreferrer"{% endunless %}>{{ c.text }}</a>{% else %}<span class="n-chip">{{ c.text }}</span>{% endif %}{% endfor %}
+    </div>
+    {% endif %}
+    {% if lp.collab.process.size > 0 %}
+    <div class="lp-subk">How it works</div>
+    <ol class="lp-process">
+      {% for st in lp.collab.process %}<li><span class="lp-process-n">{{ forloop.index }}</span><div><div class="lp-offer-t">{{ st.title }}</div><div class="lp-offer-d">{{ st.desc }}</div></div></li>{% endfor %}
+    </ol>
+    {% endif %}
+    {% if lp.collab.testimonial.quote != "" %}
+    <figure class="lp-quote n-scard"><blockquote>{{ lp.collab.testimonial.quote }}</blockquote><figcaption>{{ lp.collab.testimonial.name }}{% if lp.collab.testimonial.role != "" %}, {{ lp.collab.testimonial.role }}{% endif %}</figcaption></figure>
+    {% endif %}
+    <div class="lp-cta">
+      <a class="n-cta-primary" href="/connect/" data-goatcounter-click="lp-collab">Start a collaboration</a>
+      <a class="n-social-btn" href="/services/" data-goatcounter-click="lp-services">See services</a>
+    </div>
+  </section>
+  {% endif %}
+
+  {% assign faq_learn = lp.faq | where: "for", "learner" %}
+  {% assign faq_collab = lp.faq | where: "for", "collab" %}
+  {% assign faq_groups = "learner,collab" | split: "," %}
+  {% capture faq_html %}
+    {% for group in faq_groups %}
+      {% if group == "learner" %}{% assign items = faq_learn %}{% assign label = "For learners" %}{% else %}{% assign items = faq_collab %}{% assign label = "For collaborators" %}{% endif %}
+      {% assign shown = 0 %}{% for item in items %}{% if item.a != "" %}{% assign shown = shown | plus: 1 %}{% endif %}{% endfor %}
+      {% if shown > 0 %}
+      <div class="lp-subk">{{ label }}</div>
+      {% for item in items %}{% if item.a != "" %}
+      <details class="n-scard lp-faq"><summary class="n-sc-plat">{{ item.q }}</summary><div class="n-sc-desc">{{ item.a }}</div></details>
+      {% endif %}{% endfor %}
+      {% endif %}
+    {% endfor %}
+  {% endcapture %}
+  {% if faq_html contains "<details" %}
+  <h2 class="n-sh">Questions</h2>
+  <div class="faq-list">{{ faq_html }}</div>
+  {% endif %}
+
+{% include explore-next.html %}
+</main>
+
+<footer class="n-footer">From <a href="https://github.com/{{ site.author.github }}">{{ site.author.name }}</a> with care &nbsp;·&nbsp; {{ site.url | remove: 'https://' }} &nbsp;·&nbsp; {% include copyright.html %}</footer>
+
+<script>
+function toggleDark() {
+  const curr = document.documentElement.getAttribute('data-theme');
+  const next = curr === 'dark' ? 'light' : 'dark';
+  document.documentElement.setAttribute('data-theme', next);
+  localStorage.setItem('theme', next);
+  document.getElementById('dark-toggle').textContent = next === 'dark' ? '🌙' : '☀️';
+}
+const _s = localStorage.getItem('theme');
+if (_s) { document.documentElement.setAttribute('data-theme', _s); document.getElementById('dark-toggle').textContent = _s === 'dark' ? '🌙' : '☀️'; }
+</script>
+<script src="{{ '/assets/js/learning-paths.js' | relative_url }}" defer></script>
+{% include site-extras.html %}
+</body>
+</html>

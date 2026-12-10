@@ -1,17 +1,13 @@
 name: Resume auto-update
 
-# Watches the resume sources. On a matching push to main, regenerates
-# assets/resume.pdf from resume/resume.md and opens a PR. The
-# merge job targets the `resume-approval` GitHub Environment, so it pauses
-# for manual sign-off (configure required reviewers on that Environment in
-# Settings -> Environments) before the new resume replaces the old one.
+# On a push to main that touches the resume sources, re-renders
+# assets/resume.pdf from resume/resume.md and opens a PR. Review the PDF and
+# merge the PR yourself; merging is the approval.
 
 on:
   push:
     branches: [main]
     paths:
-      # resume.md is hand-authored and no longer pulls from _data/*.yml or
-      # index.html, so only changes to the resume sources trigger a rebuild.
       - "resume/resume.md"
       - "resume/resume.css"
       - "scripts/render_resume.py"
@@ -24,9 +20,6 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
-    outputs:
-      changed: ${{ steps.diff.outputs.changed }}
-      branch: ${{ steps.diff.outputs.branch }}
     steps:
       - uses: actions/checkout@v4
 
@@ -36,64 +29,32 @@ jobs:
 
       - name: Install system libraries for WeasyPrint
         run: |
-              sudo apt-get update
-              sudo apt-get install -y --no-install-recommends \
-              libpango-1.0-0 libpangocairo-1.0-0 libgdk-pixbuf2.0-0 \
-              libffi-dev shared-mime-info fonts-dejavu-core
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            libpango-1.0-0 libpangocairo-1.0-0 libgdk-pixbuf2.0-0 \
+            libffi-dev shared-mime-info fonts-dejavu-core
 
       - name: Install Python dependencies
-        run: pip install markdown weasyprint pyyaml
-
-      - name: Regenerate resume.md data sections
-        run: python3 scripts/build_resume.py
+        run: pip install markdown weasyprint
 
       - name: Render resume.md to assets/resume.pdf
         run: python3 scripts/render_resume.py
 
-      - name: Check for changes
-        id: diff
-        run: |
-          if git diff --quiet -- resume/resume.md assets/resume.pdf; then
-            echo "changed=false" >> "$GITHUB_OUTPUT"
-          else
-            echo "changed=true" >> "$GITHUB_OUTPUT"
-            echo "branch=resume-update-${{ github.run_id }}" >> "$GITHUB_OUTPUT"
-          fi
-
-      - name: Open pull request
-        if: steps.diff.outputs.changed == 'true'
+      - name: Open pull request if the PDF changed
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          if git diff --quiet -- assets/resume.pdf; then
+            echo "resume.pdf unchanged"; exit 0
+          fi
+          branch="resume-update-${{ github.run_id }}"
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git checkout -b "${{ steps.diff.outputs.branch }}"
-          git add resume/resume.md assets/resume.pdf
-          git commit -m "Auto-update resume.pdf from site data changes"
-          git fetch origin "${{ steps.diff.outputs.branch }}" 2>/dev/null || true
-          git push origin "${{ steps.diff.outputs.branch }}" --force
-
-          # gh reads GH_TOKEN from the environment; no login step needed.
+          git checkout -b "$branch"
+          git add assets/resume.pdf
+          git commit -m "Auto-update resume.pdf from resume.md"
+          git push origin "$branch"
           gh pr create \
             --title "Auto-update resume.pdf" \
-            --body "Regenerated assets/resume.pdf from resume/resume.md (scripts/build_resume.py + scripts/render_resume.py). Check the PDF before approving the resume-approval environment." \
-            --base main \
-            --head "${{ steps.diff.outputs.branch }}"
-
-  await-approval:
-    needs: build
-    if: needs.build.outputs.changed == 'true'
-    runs-on: ubuntu-latest
-    environment: resume-approval
-    steps:
-      - run: echo "Approved — proceeding to merge the resume update."
-
-  merge:
-    needs: [build, await-approval]
-    runs-on: ubuntu-latest
-    steps:
-      - env:
-          GH_TOKEN: ${{ github.token }}
-          BRANCH: ${{ needs.build.outputs.branch }}
-        run: |
-          gh pr merge "$BRANCH" --repo "${{ github.repository }}" --merge --delete-branch
+            --body "Regenerated assets/resume.pdf from resume/resume.md. Check the PDF, then merge." \
+            --base main --head "$branch"

@@ -25,6 +25,8 @@ author:
   devto: "shrividya_hegde"
   # Direct link to the free 15-min quick chat on Topmate (swap in the service URL, e.g. https://topmate.io/shrividya_hegde/123456)
   quick_chat: "https://topmate.io/shrividya_hegde"
+  # Ediso.ai expert profile (Expert Mentor, Data & AI): 1:1 learning and corporate engagements
+  ediso: "https://www.ediso.ai/experts/0774070f-8e79-42cc-8239-79e4c9d0275f"
 
 keywords: >
   Apache Airflow, RAG, Data Engineering, Senior AI Engineer, Generative AI Engineer,
@@ -43,14 +45,11 @@ theme: null
 plugins:
   - jekyll-seo-tag
   - jekyll-sitemap
-  - jekyll-feed
 
 exclude:
   - README.md
   - resume/
   - scripts/
-  - state/
-  - supabase/
   - Gemfile
   - Gemfile.lock
 
@@ -70,10 +69,8 @@ social:
     - https://www.linkedin.com/in/shrividya-hegde-shri-91562365/
     - https://github.com/Shrividya
     - https://medium.com/@shrihegde
-    - https://www.youtube.com/@shrividyahegde
     - https://dev.to/shrividya_hegde
     - https://substack.com/@shrividyahegde
-    - https://bsky.app/profile/shribhashitam.bsky.social
 
 defaults:
   - scope:
