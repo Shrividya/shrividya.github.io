@@ -1,6 +1,3 @@
-# Projects data — add new entries here; pages update automatically.
-# Fields: title, tag, category, description, stack, link, link_label
-# Categories: "AI & RAG" | "Data Engineering & MLOps" | "Open Source"
 
 - title: "Agentic Pipeline Reliability"
   tag: "Agentic · Guardrails · Airflow 3"

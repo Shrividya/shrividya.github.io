@@ -1,5 +1,3 @@
-/* Learning paths tabs: progressive enhancement. Without JS both paths show stacked.
-   #de / #ai in the URL opens that path; arrow keys, Home and End move between tabs. */
 (function () {
   'use strict';
   var list = document.querySelector('.lp-tabs');
@@ -38,7 +36,6 @@
       if (to >= 0) { e.preventDefault(); select(to, true, true); }
     });
   });
-  // "Which path is for me?" cards open their tab (the link still scrolls to the panel).
   document.querySelectorAll('[data-tab]').forEach(function (el) {
     el.addEventListener('click', function () {
       for (var i = 0; i < tabs.length; i++) if (tabs[i].getAttribute('aria-controls') === el.getAttribute('data-tab')) select(i, false, false);

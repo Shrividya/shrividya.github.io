@@ -1,4 +1,3 @@
-/* Learning paths page (/learning-paths/): "two pipelines" layout. */
 
 .lp-draft {
   margin: 0 0 1rem;
@@ -20,7 +19,6 @@
 .lp-kicker a { color: inherit; }
 .lp-partner-logo { height: 20px; width: auto; }
 
-/* Tabs: a segmented control. Hidden until JS runs, so no-JS visitors get both paths stacked. */
 .lp-tabs {
   display: inline-flex; gap: 0.25rem;
   margin-top: 1.25rem; padding: 0.25rem;
@@ -41,13 +39,12 @@
 
 .lp-panel { margin-top: 1.5rem; }
 .lp-panel[hidden] { display: none; }
-.lp-panel + .lp-panel { margin-top: 3rem; }  /* no-JS stacked layout */
+.lp-panel + .lp-panel { margin-top: 3rem; }
 .lp-panel:focus-visible { outline: 2px solid var(--accent-n); outline-offset: 6px; border-radius: var(--radius); }
 .lp-panel-hd { text-align: center; margin-bottom: 1.25rem; }
 .lp-title { margin: 0; font-family: var(--display); font-size: 1.35rem; color: var(--heading); }
 .lp-tagline { margin: 0.35rem 0 0; color: var(--text-muted); font-size: 0.9rem; }
 
-/* Path stats */
 .lp-stats {
   display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 0.6rem;
   margin: 0 0 1.25rem;
@@ -60,7 +57,6 @@
 .lp-outcomes-k { font-family: var(--mono); font-size: 0.7rem; color: var(--accent-n); margin-bottom: 0.3rem; }
 .lp-outcomes ul { margin: 0; padding-left: 1.1rem; font-size: 0.9rem; }
 
-/* Step line: horizontal pipeline on desktop. */
 .lp-steps {
   list-style: none; margin: 0; padding: 0;
   display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 0.75rem;
@@ -72,7 +68,6 @@
   background: var(--bg-surface); border: 2px solid var(--accent-n);
   z-index: 1;
 }
-/* Connector from this node to the next one. */
 .lp-step:not(:last-child)::after {
   content: ""; position: absolute;
   top: 6px; left: calc(0.9rem + 14px); right: calc(-0.75rem - 0.9rem);
@@ -101,16 +96,13 @@
 .lp-faq summary { cursor: pointer; font-size: 0.9rem; }
 .lp-faq .n-sc-desc { font-size: 0.85rem; margin-top: 0.5rem; line-height: 1.65; }
 
-/* ── Persona row in the hero ─────────────────────────── */
 .lp-personas { justify-content: center; margin-top: 1rem; }
 .lp-personas a { font-size: 0.78rem; padding: 0.35rem 0.2rem; }
 
-/* Section anchors clear the sticky top nav. */
 #paths, #curator, #collab, .lp-panel { scroll-margin-top: 80px; }
 .lp-paths, .lp-curator, .lp-collab { margin-top: 2.5rem; }
 .lp-subk { margin: 1.4rem 0 0.6rem; font-family: var(--mono); font-size: 0.7rem; text-transform: uppercase; letter-spacing: .05em; color: var(--accent-n); }
 
-/* ── "Which path is for me?" chooser (learner) ───────── */
 .lp-chooser { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 0.9rem; margin-bottom: 1.5rem; }
 .lp-choice { display: block; color: inherit; text-decoration: none; }
 .lp-choice-k { font-family: var(--display); font-weight: 600; color: var(--heading); margin-bottom: 0.4rem; }
@@ -119,14 +111,12 @@
 .lp-choice:focus-visible { outline: 2px solid var(--accent-n); outline-offset: 2px; }
 .lp-tabs-wrap { text-align: center; }
 
-/* ── "Who curated these paths" (recruiter) ───────────── */
 .lp-curator-line { margin: 0 0 0.8rem; font-size: 0.95rem; line-height: 1.6; color: var(--heading); }
 .lp-proof { gap: 0.4rem; }
 .lp-proof .n-chip { text-decoration: none; }
 .lp-curator-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; margin-top: 1rem; }
 .lp-textlink { font-family: var(--mono); font-size: 0.75rem; color: var(--accent-n); }
 
-/* ── "Build a path with me" (collaborator) ───────────── */
 .lp-collab-intro { margin: 0 0 1rem; font-size: 0.95rem; line-height: 1.6; }
 .lp-offers { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0.75rem; }
 .lp-offer-t { font-weight: 600; color: var(--heading); font-size: 0.9rem; }
@@ -143,7 +133,6 @@
 .lp-quote blockquote { margin: 0; font-size: 0.95rem; line-height: 1.6; }
 .lp-quote figcaption { margin-top: 0.5rem; font-family: var(--mono); font-size: 0.72rem; color: var(--text-muted); }
 
-/* Phones and narrow tablets: vertical timeline. */
 @media (max-width: 720px) {
   .lp-tabs { display: flex; width: 100%; }
   .lp-tab { flex: 1; padding: 0 0.6rem; }

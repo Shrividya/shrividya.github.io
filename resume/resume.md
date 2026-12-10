@@ -105,8 +105,3 @@ Senior Applied AI Engineer building agentic workflows, RAG systems and agent too
 **Education:** B.E. Computer Science and Engineering, Malnad College of Engineering, 2014 (CGPA 9.06 / 10)
 
 **Certifications:** Astronomer: AI Orchestration with Apache Airflow (2026), DAG Authoring for Airflow 3 (2025) and Airflow 2 (2025); DataCamp: AI Engineer for Developers Associate (2026); AWS Certified Cloud Practitioner (2025); Databricks Academy: Generative AI Fundamentals (2025)
-
-<!--
-This file is the source of truth for assets/resume.pdf and mirrors the 2-page
-resume. It is hand-authored and does not pull from _data/*.yml. Edit this file directly.
--->

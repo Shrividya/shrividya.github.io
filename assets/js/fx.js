@@ -1,5 +1,3 @@
-/* Pointer polish: card tilt + glare and scroll reveals.
-   Pure client-side, no network calls. Skipped for prefers-reduced-motion. */
 (function () {
   'use strict';
 
@@ -8,7 +6,6 @@
   var CARDS = '.n-pcard, .n-acard, .n-scard, .n-cert-card, .wr-card, .n-tcard, .n-exp-body, .n-testi-card, .n-comm-card, .n-skill-group, .n-proj-card';
   var REVEAL = CARDS + ', .n-section-hd, .page-hero-title, .n-sh';
 
-  // ── Card tilt + glare ───────────────────────────────────
   function setupTilt() {
     var MAX = 5;
     document.querySelectorAll(CARDS).forEach(function (card) {
@@ -31,7 +28,6 @@
     });
   }
 
-  // ── Scroll reveal ───────────────────────────────────────
   function setupReveal() {
     if (!('IntersectionObserver' in window)) return;
     var obs = new IntersectionObserver(function (entries) {

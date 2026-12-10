@@ -42,7 +42,6 @@ last_modified_at: 2026-11-24
     <div class="page-hero-sub">Speaking engagements, workshops, bootcamps, and community events</div>
   </div>
 
-  <!-- UPCOMING SESSIONS -->
   <h2 class="n-sh" style="margin-top:1.5rem;">
     Upcoming Sessions
     <span class="ev-count ev-count-upcoming" id="upcoming-count" style="display:none;"></span>
@@ -58,7 +57,6 @@ last_modified_at: 2026-11-24
     </span>
   </div>
 
-  <!-- PAST EVENTS -->
   <h2 class="n-sh" style="margin-top:2.5rem;">
     Past Events
     <span class="ev-count ev-count-past" id="past-count" style="display:none;"></span>
@@ -75,7 +73,6 @@ last_modified_at: 2026-11-24
 
 <footer class="n-footer">⭐ From <a href="https://github.com/{{ site.author.github }}">{{ site.author.name }}</a> with ❤️ &nbsp;·&nbsp; {{ site.url | remove: 'https://' }} &nbsp;·&nbsp; {% include copyright.html %}</footer>
 
-<!-- Hidden event data pool populated by Jekyll -->
 <div id="events-pool" style="display:none;" aria-hidden="true">
   {% for event in site.data.events %}
   <div class="ev-tpl"

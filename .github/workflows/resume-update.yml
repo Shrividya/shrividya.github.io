@@ -1,9 +1,5 @@
 name: Resume auto-update
 
-# On a push to main that touches the resume sources, re-renders
-# assets/resume.pdf from resume/resume.md and opens a PR. Review the PDF and
-# merge the PR yourself; merging is the approval.
-
 on:
   push:
     branches: [main]

@@ -6,8 +6,6 @@ description: >
   building LLM & RAG pipelines. Women in Data Atlanta Chapter Lead. Open to full-time senior AI roles;
   also available for freelance projects, Airflow consulting, mentorship, and writing collaborations.
 url: "https://shrividya.github.io"
-# Private, cookie-free analytics. Set to your GoatCounter code (the "xyz" in
-# xyz.goatcounter.com) to turn it on; leave empty to load no analytics at all.
 goatcounter: "shrividyahegde"
 baseurl: ""
 
@@ -23,9 +21,7 @@ author:
   medium: "@shrihegde"
   substack: "@shrividyahegde"
   devto: "shrividya_hegde"
-  # Direct link to the free 15-min quick chat on Topmate (swap in the service URL, e.g. https://topmate.io/shrividya_hegde/123456)
   quick_chat: "https://topmate.io/shrividya_hegde"
-  # Ediso.ai expert profile (Expert Mentor, Data & AI): 1:1 learning and corporate engagements
   ediso: "https://www.ediso.ai/experts/0774070f-8e79-42cc-8239-79e4c9d0275f"
 
 keywords: >
@@ -38,8 +34,6 @@ markdown: kramdown
 highlighter: rouge
 permalink: /blog/:year/:month/:day/:title/
 
-# No theme: the site has its own layout and assets/css/style.css. Without this, the
-# github-pages gem applies jekyll-theme-primer, whose style.css can overwrite ours.
 theme: null
 
 plugins:

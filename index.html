@@ -5,7 +5,6 @@ description: "Senior Applied AI Engineer and Apache Airflow Champion. Agentic wo
 last_modified_at: 2026-11-24
 ---
 
-<!-- THEME TOGGLE BAR -->
 <div class="toggle-bar" id="toggle-bar" style="display:none">
   <span class="toggle-label" id="toggle-label">// normal profile view</span>
   <button class="electric-btn" id="electric-btn" onclick="triggerNormal()" style="display:none;">
@@ -19,7 +18,6 @@ last_modified_at: 2026-11-24
   </div>
 </div>
 
-<!-- ==================== AIRFLOW VIEW ==================== -->
 <div id="view-airflow" style="display:none">
   <div class="af-hint-banner" id="af-hint-banner">
     <span>New here? This portfolio is styled like <strong style="color:#b8a8f8;">Apache Airflow</strong> — a popular data orchestration tool. Not your thing?</span>
@@ -92,7 +90,6 @@ last_modified_at: 2026-11-24
       </div>
       <div class="hint">▲ click a task node or DAG run on the left to inspect</div>
 
-      <!-- STAGE 0 -->
       <div class="stage-panel" id="stage0">
         <div class="sh">ingest_sdet_roots &nbsp;<span class="state-pill s-success" style="font-size:0.55rem;">● success</span></div>
         <div class="stage-header"><span class="stage-icon">📥</span><div><div class="stage-title">INGEST — SDET & QA Engineering Roots</div><div class="stage-sub">8 years building quality-first foundations across TCS, KPMG, and CBA</div></div></div>
@@ -121,7 +118,6 @@ last_modified_at: 2026-11-24
         </table>
       </div>
 
-      <!-- STAGE 1 -->
       <div class="stage-panel" id="stage1">
         <div class="sh">transform_astronomer &nbsp;<span class="state-pill s-success" style="font-size:0.55rem;">● success</span> &nbsp;<span class="state-pill s-running" style="font-size:0.55rem;">● running (OSS)</span></div>
         <div class="stage-header"><span class="stage-icon">⚙️</span><div><div class="stage-title">TRANSFORM — Astronomer & Apache Airflow</div><div class="stage-sub">Airflow ETL/ELT at scale, plus hands-on applied AI since 2023: RAG pipelines and LLM tooling</div></div></div>
@@ -152,7 +148,6 @@ last_modified_at: 2026-11-24
         </table>
       </div>
 
-      <!-- STAGE 2 -->
       <div class="stage-panel" id="stage2">
         <div class="sh">validate_certs_oss &nbsp;<span class="state-pill s-success" style="font-size:0.55rem;">● success</span></div>
         <div class="stage-header"><span class="stage-icon">✅</span><div><div class="stage-title">VALIDATE — Certifications & Recognition</div><div class="stage-sub">14 certifications, Apache Airflow Champion, 7 merged OSS PRs — all checks passed</div></div></div>
@@ -189,7 +184,6 @@ last_modified_at: 2026-11-24
         </table>
       </div>
 
-      <!-- STAGE 3 -->
       <div class="stage-panel" id="stage3">
         <div class="sh">ai_rag_projects &nbsp;<span class="state-pill s-running" style="font-size:0.55rem;">● running</span></div>
         <div class="stage-header"><span class="stage-icon">🧠</span><div><div class="stage-title">AI / RAG — Projects & Conference Talks</div><div class="stage-sub">Applied AI: RAG, LLM pipelines, Claude-based agents with evals, and community speaking</div></div></div>
@@ -214,7 +208,6 @@ last_modified_at: 2026-11-24
         </div>
       </div>
 
-      <!-- STAGE 4 -->
       <div class="stage-panel" id="stage4">
         <div class="sh">serve_community &nbsp;<span class="state-pill s-running" style="font-size:0.55rem;">● running</span></div>
         <div class="stage-header"><span class="stage-icon">🚀</span><div><div class="stage-title">SERVE — Community, Content & Connect</div><div class="stage-sub">The output layer — where knowledge and experience are published to the world</div></div></div>
@@ -260,7 +253,6 @@ last_modified_at: 2026-11-24
         </div>
       </div>
 
-      <!-- STAGE 5 -->
       <div class="stage-panel" id="stage5">
         <div class="sh">serve_gallery &nbsp;<span class="state-pill s-running" style="font-size:0.55rem;">● running</span></div>
         <div class="stage-header"><span class="stage-icon">🖼️</span><div><div class="stage-title">GALLERY — Talks, Events & Media</div><div class="stage-sub">Conference appearances, community events, and featured content</div></div></div>
@@ -298,16 +290,12 @@ last_modified_at: 2026-11-24
   <footer class="af-footer">From <a href="https://github.com/{{ site.author.github }}">{{ site.author.name }}</a> with care &nbsp;·&nbsp; {{ site.url | remove: 'https://' }} &nbsp;·&nbsp; {% include copyright.html %}</footer>
 </div>
 
-<!-- ==================== NORMAL VIEW ==================== -->
 <div id="view-normal">
 
-  <!-- Scroll progress indicator -->
   <div class="n-progress-track"><div class="n-progress-bar" id="n-progress-bar"></div></div>
 
-  <!-- In-page sticky navigation -->
   {% include site-nav.html toggle=false home=true %}
 
-  <!-- Hero -->
   <div class="n-hero" id="ns-about">
     <div class="n-hero-grid">
       <div class="n-hero-text">
@@ -334,7 +322,6 @@ last_modified_at: 2026-11-24
     {% include persona-doors.html %}
   </div>
 
-  <!-- Stats bar -->
   <div class="n-stats-bar" id="n-stats-bar">
     <div class="n-stat-item" title="Apache Airflow Champion: #1 globally in Q3 2026, Top 5 in Q2 2026"><div class="n-stat-num">#1</div><div class="n-stat-lbl">Airflow Champion · Q3 2026</div></div>
     <div class="n-stat-sep"></div>
@@ -354,7 +341,6 @@ last_modified_at: 2026-11-24
 
   <div class="n-main">
 
-    <!-- ── PROOF ──────────────────────────── -->
     <section class="n-section" id="ns-proof">
       <div class="n-section-hd">
         <h2 class="n-section-title">What I Build</h2>
@@ -384,7 +370,6 @@ last_modified_at: 2026-11-24
       </div>
     </section>
 
-    <!-- ── EXPERIENCE ─────────────────────── -->
     <section class="n-section" id="ns-experience">
       <div class="n-section-hd">
         <h2 class="n-section-title">Experience</h2>
@@ -443,7 +428,6 @@ last_modified_at: 2026-11-24
       </div>
     </section>
 
-    <!-- ── SKILLS ──────────────────────────── -->
     <section class="n-section" id="ns-skills">
       <div class="n-section-hd">
         <h2 class="n-section-title">Skills & Tech Stack</h2>
@@ -460,7 +444,6 @@ last_modified_at: 2026-11-24
       </div>
     </section>
 
-    <!-- ── WRITING ─────────────────────────── -->
     <section class="n-section" id="ns-writing">
       <div class="n-section-hd">
         <h2 class="n-section-title">Technical Writing</h2>
@@ -481,7 +464,6 @@ last_modified_at: 2026-11-24
       </div>
     </section>
 
-    <!-- ── COMMUNITY ───────────────────────── -->
     <section class="n-section" id="ns-community">
       <div class="n-section-hd">
         <h2 class="n-section-title">Community & Open Source</h2>
@@ -519,7 +501,6 @@ last_modified_at: 2026-11-24
       {% include gallery-strip.html files="airflow-nyc-speaking.webp,wid-hackathon-judge.webp,airflow-day-2-workshop.webp,1791297961419.webp" track="home-gallery" %}
     </section>
 
-    <!-- ── MENTORING ───────────────────────── -->
     <section class="n-section" id="ns-mentoring">
       <div class="n-section-hd">
         <h2 class="n-section-title">Mentoring</h2>
@@ -541,7 +522,6 @@ last_modified_at: 2026-11-24
       <p class="n-mentor-cta-note">Free 15-min quick chats also available on <a href="{{ site.author.quick_chat }}" target="_blank" rel="noopener noreferrer">Topmate</a>.</p>
     </section>
 
-    <!-- ── CONNECT ─────────────────────────── -->
     <section class="n-section n-connect-band" id="ns-connect">
       <h2 class="n-section-title">Let's talk</h2>
       <p class="n-connect-line">Roles, freelance projects, collaborations, speaking or mentoring. I usually reply within a day or two.</p>
@@ -556,7 +536,6 @@ last_modified_at: 2026-11-24
   <footer class="n-footer">From <a href="https://github.com/{{ site.author.github }}">{{ site.author.name }}</a> with care &nbsp;·&nbsp; {{ site.url | remove: 'https://' }} &nbsp;·&nbsp; {% include copyright.html %}</footer>
 </div>
 
-<!-- Certificate modal -->
 <div id="cert-modal" class="cert-modal" style="display:none;" onclick="closeCertModal()">
   <div class="cert-modal-inner" onclick="event.stopPropagation()">
     <button class="cert-modal-close" onclick="closeCertModal()" aria-label="Close">✕</button>
@@ -610,7 +589,6 @@ function triggerNormal() {
   const btn = document.getElementById('electric-btn');
   const bolt = document.getElementById('eb-bolt');
 
-  // Lightning flash animation on button
   btn.classList.add('strike');
   bolt.classList.add('bolt-strike');
   setTimeout(() => {
@@ -647,21 +625,17 @@ setInterval(() => {
 
 setTimeout(() => showStage(0), 500);
 
-// Normal profile is the default landing view; init its animations
 setTimeout(initNormalAnimations, 300);
 
-// Airflow-themed view is opt-in — switch to it if explicitly requested
 if (new URLSearchParams(window.location.search).get('view') === 'airflow') {
   switchTheme('airflow');
 }
 
-// Hide hint banner if previously dismissed
 if (localStorage.getItem('af_hint_dismissed')) {
   const banner = document.getElementById('af-hint-banner');
   if (banner) banner.style.display = 'none';
 }
 
-// Dark/light mode
 const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
 let isDark = localStorage.getItem("theme") ? localStorage.getItem("theme") === "dark" : prefersDark;
 function applyTheme() {
@@ -675,13 +649,11 @@ function toggleDark() {
 }
 applyTheme();
 
-// ── NORMAL VIEW ANIMATIONS ───────────────────────────────────
 let _nAnimInited = false;
 function initNormalAnimations() {
   if (_nAnimInited) return;
   _nAnimInited = true;
 
-  // Hero badges — spring pop-in with stagger
   document.querySelectorAll('#ns-about .n-badge').forEach((b, i) => {
     b.style.cssText = 'opacity:0;transform:scale(0.5);display:inline-block;';
     setTimeout(() => {
@@ -691,7 +663,6 @@ function initNormalAnimations() {
     }, 650 + i * 110);
   });
 
-  // Scroll progress bar
   const progressBar = document.getElementById('n-progress-bar');
   if (progressBar) {
     const updateProgress = () => {

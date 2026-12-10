@@ -1,9 +1,3 @@
-# Home page "doors" (_includes/persona-doors.html): one card per audience.
-# Each door has one primary action and up to two secondary links.
-# gate: <data file> hides a link while that file has draft: true.
-# url values starting with "site." are read from _config.yml (e.g. site.author.quick_chat).
-# A door with gate: <data file> uses desc_live instead of desc once that file has draft: false.
-# A link with live_only: true is shown only once the door's gate file has draft: false.
 
 - id: hire
   kicker: "Recruiters"

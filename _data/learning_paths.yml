@@ -93,7 +93,6 @@ paths:
         skills: ["Portfolio project"]
         capstone: true
 
-# "Who curated these paths" (for recruiters). Only facts already stated elsewhere on the site.
 curator:
   line: "Every step maps to systems I've shipped: a production RAG service at Astronomer, Airflow 3 regression testing and release gating, and a self-healing Airflow agent with guardrails."
   proof:
@@ -102,7 +101,6 @@ curator:
     - "Airflow Summit 2026 speaker"
     - "30+ technical articles"
 
-# "Build a learning path or content series with me" (for collaborators).
 collab:
   intro: "I design learning content that engineers actually finish, grounded in the systems I build."
   offers:
@@ -123,7 +121,6 @@ collab:
     - { title: "Launch & promote", desc: "Ship it and share it with my community." }
   testimonial: { quote: "", name: "", role: "" }   # hidden while empty
 
-# for: learner | collab. Entries with an empty answer are hidden.
 faq:
   - q: "Can I get help while following a path?"
     a: "Yes. Book 1:1 learning sessions with me on Ediso.ai for hands-on help with your projects, or a mentoring session on Topmate for career guidance and design reviews."
