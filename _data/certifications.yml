@@ -1,6 +1,3 @@
-# Certifications data — add new entries here; pages update automatically.
-# Fields: name, icon, org, date (optional), category, link (optional), link_label (optional)
-# Categories: "Apache Airflow & Astronomer" | "Cloud & AI" | "Data Engineering & Python" | "Testing & Quality"
 
 - name: "AI Orchestration with Apache Airflow"
   icon: "✈️"

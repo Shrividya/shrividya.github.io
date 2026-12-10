@@ -1,6 +1,3 @@
-# Events data — each entry needs a date in YYYY-MM-DD format.
-# JS on the events page compares each date against the visitor's current date
-# and automatically shows it under "Upcoming Sessions" or "Past Events".
 
 - title: "Meet & Greet — Parsippany Chapter Launch Party"
   date: "2025-03-15"

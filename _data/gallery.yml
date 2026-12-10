@@ -75,6 +75,12 @@
   sub: "Star of the Month"
   alt: "Star of the Month award at TCS"
 
+- file: isro-mcf-internship-2014.webp
+  title: "Engineering internship at ISRO Master Control Facility, Hassan"
+  cat: "Internship"
+  sub: "ISRO · Feb–Jun 2014"
+  alt: "ISRO Master Control Facility, Hassan internship certificate, 2014: Automatic Weather Storage Analysis & Display System"
+
 - type: group
   title: "Apache Airflow Champion"
   cat: "Community Recognition"

@@ -1,6 +1,3 @@
-# Projects data — add new entries here; pages update automatically.
-# Fields: title, tag, category, description, stack, link, link_label
-# Categories: "AI & RAG" | "Data Engineering & MLOps" | "Open Source"
 
 - title: "Agentic Pipeline Reliability"
   tag: "Agentic · Guardrails · Airflow 3"
@@ -34,10 +31,10 @@
   link: "https://github.com/Shrividya/SentimentAnalysis"
   link_label: "GitHub →"
 
-- title: "Apache Airflow Core Contributions"
+- title: "Apache Airflow Contributions"
   tag: "OSS · Apache Airflow"
   category: "Open Source"
-  description: "7 merged PRs to the Apache Airflow core repository — code quality improvements, bug fixes, documentation enhancements, and provider package contributions for Airflow 3."
+  description: "7 merged PRs to the Apache Airflow repository — code quality improvements, bug fixes, documentation enhancements, and provider package contributions for Airflow 3."
   stack: "Python · Apache Airflow · GitHub"
   link: "https://github.com/apache/airflow/pulls?q=is%3Apr+author%3AShrividya+is%3Amerged"
   link_label: "View PRs →"

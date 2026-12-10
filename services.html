@@ -62,7 +62,28 @@ last_modified_at: 2026-11-24
     </div>
   </div>
 
+  <h2 class="n-sh" style="margin-top:1.75rem;">Partnerships</h2>
+  <div class="n-partners{% if site.data.learning_paths.draft %} n-partners-one{% endif %}">
+    {%- unless site.data.learning_paths.draft %}
+    <div class="wr-card">
+      <span class="wr-tag">Curriculum</span>
+      <div class="wr-title">📚 {{ site.data.learning_paths.partner.label }}</div>
+      <div class="wr-desc">Data engineering and AI engineering learning paths I curate with {{ site.data.learning_paths.partner.label }}: SQL to production Airflow pipelines, and LLM APIs to agents with evals and guardrails.</div>
+      <a class="wr-link" href="/learning-paths/" data-goatcounter-click="services-learning-paths">See the paths →</a>
+      <a class="wr-link" href="/learning-paths/#collab" data-goatcounter-click="services-lp-collab">Build a path with me →</a>
+    </div>
+    {%- endunless %}
+    <div class="wr-card">
+      <span class="wr-tag">Mentoring</span>
+      <div class="wr-title">🧭 Ediso.ai · Expert Mentor, Data &amp; AI</div>
+      <div class="wr-desc">Expert Mentor on Ediso.ai for <strong>1:1 learning</strong> (hands-on data and AI projects, troubleshooting, career guidance) and <strong>corporate engagements</strong> for teams.</div>
+      <a class="wr-link" href="{{ site.author.ediso }}" target="_blank" rel="noopener noreferrer" data-goatcounter-click="services-ediso-1on1">Book 1:1 learning →</a>
+      <a class="wr-link" href="{{ site.author.ediso }}" target="_blank" rel="noopener noreferrer" data-goatcounter-click="services-ediso-corporate">Corporate engagements →</a>
+    </div>
+  </div>
+
   <h2 class="n-sh" style="margin-top:1.75rem;">How I Can Help</h2>
+  <h3 class="n-sh-sub">Build</h3>
   <div class="wr-grid" style="margin-top:0.7rem;">
     <div class="wr-card">
       <span class="wr-tag">Freelance</span>
@@ -88,12 +109,9 @@ last_modified_at: 2026-11-24
       <div class="wr-desc">Pipeline audits, performance tuning, and Airflow 3 migration guidance — drawing on hands-on experience owning Airflow regression testing and release gating at Astronomer.</div>
       <a class="wr-link" href="https://topmate.io/shrividya_hegde" target="_blank" rel="noopener noreferrer">Book a review →</a>
     </div>
-    <div class="wr-card">
-      <span class="wr-tag">Mentorship</span>
-      <div class="wr-title">🧑‍🏫 1:1 Career &amp; Technical Mentorship</div>
-      <div class="wr-desc">Career pivots into data, interview prep, and technical guidance on data engineering &amp; AI — 5.0★ across 11 ratings and 20 bookings on Topmate. Also an Expert Mentor at Ediso.</div>
-      <a class="wr-link" href="https://topmate.io/shrividya_hegde" target="_blank" rel="noopener noreferrer">Book a session →</a>
-    </div>
+  </div>
+  <h3 class="n-sh-sub">Teach &amp; create</h3>
+  <div class="wr-grid" style="margin-top:0.7rem;">
     <div class="wr-card">
       <span class="wr-tag">Writing</span>
       <div class="wr-title">✍️ Technical Writing &amp; Collaboration</div>
@@ -111,6 +129,15 @@ last_modified_at: 2026-11-24
       <div class="wr-title">👩‍💼 Community Workshops</div>
       <div class="wr-desc">Bootcamps and workshops on SQL, Python, PySpark, and applied ML — organized through Women in Data™ chapters.</div>
       <a class="wr-link" href="/community/">Learn more →</a>
+    </div>
+  </div>
+  <h3 class="n-sh-sub">Mentor</h3>
+  <div class="wr-grid" style="margin-top:0.7rem;">
+    <div class="wr-card">
+      <span class="wr-tag">Mentorship</span>
+      <div class="wr-title">🧑‍🏫 1:1 Career &amp; Technical Mentorship</div>
+      <div class="wr-desc">Career pivots into data, interview prep, and technical guidance on data engineering &amp; AI — 5.0★ across 11 ratings and 20 bookings on Topmate. Also an Expert Mentor on <a href="{{ site.author.ediso }}" target="_blank" rel="noopener noreferrer">Ediso.ai</a> for 1:1 learning.</div>
+      <a class="wr-link" href="https://topmate.io/shrividya_hegde" target="_blank" rel="noopener noreferrer">Book a session →</a>
     </div>
   </div>
 

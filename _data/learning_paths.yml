@@ -1,0 +1,136 @@
+# Learning paths curated with Packt's Expert Edge — data for /learning-paths/.
+#
+# draft: true keeps the page unlinked and out of search results: no top-nav link,
+# no hero / explore links, no llms.txt entries, no Course schema, and a
+# noindex tag. To publish:
+#   1. Fill in the real details below (URLs, outlines, who/duration/level).
+#   2. Set draft: false.
+#   3. Delete the `sitemap: false` line in learning-paths.html's front matter
+#      (jekyll-sitemap only reads front matter, so it can't follow this flag).
+# Empty fields are hidden on the page, so leave anything unknown blank.
+# The steps below are a DRAFT outline until Expert Edge confirms the real one.
+
+draft: true
+
+partner:
+  name: "Expert Edge"
+  org: "Packt"       # Expert Edge is a Packt program; Packt is the course provider in structured data
+  label: "Packt's Expert Edge"   # how the partner is named in page text
+  url: ""            # Expert Edge home page
+  logo: ""           # only add with Expert Edge's permission, e.g. /assets/images/expert-edge.svg
+
+intro: "Two routes I'd take if I were starting today, curated with Packt's Expert Edge."
+why: ""              # 2-3 sentences in your own voice on why these paths (hidden while empty)
+
+paths:
+  - id: de
+    tab: "Data Engineering"
+    title: "Shri's DE path"
+    tagline: "From SQL to production pipelines on Apache Airflow."
+    for: ""          # who it's for, e.g. "Analysts and SWEs moving into data engineering"
+    duration: ""     # e.g. "8-10 weeks"
+    level: ""        # e.g. "Beginner to intermediate"
+    price: ""        # shown only when filled in
+    url: ""          # Expert Edge link; the button shows "Coming soon" while empty
+    outcomes: []     # up to 3 "you'll be able to…" bullets
+    pick_if:         # "Which path is for me?" bullets
+      - "You like building systems that move, clean and model data"
+      - "You want to own pipelines that run reliably every day"
+      - "You enjoy SQL and want to go deeper on orchestration"
+    steps:
+      - title: "SQL foundations"
+        why: "Every pipeline starts and ends with queries."
+        skills: ["Joins", "Window functions", "Modeling"]
+        shared: true
+      - title: "Python for data"
+        why: "The glue for ingestion, transforms and tests."
+        skills: ["Pandas", "APIs", "Testing"]
+        shared: true
+      - title: "Orchestration with Airflow"
+        why: "Schedule, retry and monitor pipelines that run themselves."
+        skills: ["DAGs", "Airflow 3", "Sensors"]
+      - title: "Transform at scale"
+        why: "Model warehouse data and process big batches."
+        skills: ["dbt", "Spark", "Delta Lake"]
+      - title: "Capstone pipeline"
+        why: "Ship an end-to-end pipeline you can show in interviews."
+        skills: ["Portfolio project"]
+        capstone: true
+
+  - id: ai
+    tab: "AI Engineering"
+    title: "Shri's AI engineering path"
+    tagline: "From LLM APIs to agents with evals and guardrails."
+    for: ""
+    duration: ""
+    level: ""
+    price: ""
+    url: ""
+    outcomes: []
+    pick_if:
+      - "You want to build products on top of LLMs"
+      - "You're curious how RAG, evals and guardrails work in production"
+      - "You already write Python and want to move into AI engineering"
+    steps:
+      - title: "Python for data"
+        why: "The glue for ingestion, transforms and tests."
+        skills: ["Pandas", "APIs", "Testing"]
+        shared: true
+      - title: "LLM APIs"
+        why: "Prompting, tool calling and structured output."
+        skills: ["Claude API", "Tool use", "JSON output"]
+      - title: "RAG systems"
+        why: "Ground answers in your own data."
+        skills: ["Chunking", "Hybrid search", "Reranking"]
+      - title: "Evals and guardrails"
+        why: "Measure quality and keep models safe in production."
+        skills: ["RAGAS", "MLflow", "NeMo Guardrails"]
+      - title: "Agents"
+        why: "Multi-step workflows that act, verified by code."
+        skills: ["Agent SDK", "MCP", "Orchestration"]
+      - title: "Capstone agent"
+        why: "Ship an agent with evals you can show in interviews."
+        skills: ["Portfolio project"]
+        capstone: true
+
+curator:
+  line: "Every step maps to systems I've shipped: a production RAG service at Astronomer, Airflow 3 regression testing and release gating, and a self-healing Airflow agent with guardrails."
+  proof:
+    - "Apache Airflow Champion #1 (Q3 2026)"
+    - "7 merged Apache Airflow PRs"
+    - "Airflow Summit 2026 speaker"
+    - "30+ technical articles"
+
+collab:
+  intro: "I design learning content that engineers actually finish, grounded in the systems I build."
+  offers:
+    - { title: "Curriculum design", desc: "Learning paths and course outlines for data and AI engineering." }
+    - { title: "Workshops & bootcamps", desc: "Hands-on sessions on SQL, Python, PySpark, Airflow and applied AI." }
+    - { title: "Technical content", desc: "Articles, tutorials and videos on Airflow, RAG and AI agents." }
+    - { title: "DevRel programs", desc: "Talks, community events and content that reach practitioners." }
+  proof:
+    - { text: "Learning paths with Packt's Expert Edge" }
+    - { text: "Expert Mentor on Ediso.ai: 1:1 learning & corporate engagements", url: "https://www.ediso.ai/experts/0774070f-8e79-42cc-8239-79e4c9d0275f" }
+    - { text: "30+ technical articles", url: "/writing/" }
+    - { text: "Conference and meetup talks", url: "/events/" }
+    - { text: "Women in Data bootcamps", url: "/community/" }
+    - { text: "5.0 mentoring rating · 11 reviews", url: "https://topmate.io/shrividya_hegde" }
+  process:
+    - { title: "Scope", desc: "Audience, outcomes and format." }
+    - { title: "Outline & build", desc: "Curriculum, examples and exercises, reviewed with you." }
+    - { title: "Launch & promote", desc: "Ship it and share it with my community." }
+  testimonial: { quote: "", name: "", role: "" }   # hidden while empty
+
+faq:
+  - q: "Can I get help while following a path?"
+    a: "Yes. Book 1:1 learning sessions with me on Ediso.ai for hands-on help with your projects, or a mentoring session on Topmate for career guidance and design reviews."
+    for: learner
+  - q: "How long does a path take?"
+    a: ""
+    for: learner
+  - q: "Is it free?"
+    a: ""
+    for: learner
+  - q: "Can my company create a learning path or content series with you?"
+    a: "Yes. I work with platforms and data/AI companies on curricula, workshops, technical content and DevRel programs. Get in touch through the Connect page."
+    for: collab

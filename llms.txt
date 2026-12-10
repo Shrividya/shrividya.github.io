@@ -11,7 +11,8 @@ sitemap: false
 - [Services]({{ site.url }}/services/): Freelance data and AI engineering, Airflow consulting, mentorship, speaking
 - [Experience]({{ site.url }}/experience/): Career history
 - [Projects]({{ site.url }}/projects/): RAG, Airflow, LLM tooling and data engineering projects
-- [Writing]({{ site.url }}/writing/): Articles on Apache Airflow, RAG, AI agents and data engineering
+{% unless site.data.learning_paths.draft %}- [Learning paths]({{ site.url }}/learning-paths/): Data engineering and AI engineering learning paths, curated with {{ site.data.learning_paths.partner.label }}
+{% endunless %}- [Writing]({{ site.url }}/writing/): Articles on Apache Airflow, RAG, AI agents and data engineering
 - [Events]({{ site.url }}/events/): Talks, workshops and bootcamps
 - [Certifications]({{ site.url }}/certifications/): Apache Airflow, AWS and data engineering certifications
 - [Community]({{ site.url }}/community/): Women in Data Atlanta (former NJ Chapter Lead), Women in Big Data Atlanta and open-source community work
@@ -24,7 +25,6 @@ sitemap: false
 - LinkedIn: https://www.linkedin.com/in/{{ site.author.linkedin }}/
 - GitHub: https://github.com/{{ site.author.github }}
 - Medium: https://medium.com/{{ site.author.medium }}
-- YouTube: https://www.youtube.com/{{ site.author.youtube }}
 
 ## Key facts (as of November 2026)
 - Title: Senior Applied AI Engineer — agentic workflows, RAG, LLMs, guardrails and security, Airflow orchestration.
@@ -35,15 +35,16 @@ sitemap: false
 - Speaking: Airflow Summit 2026 (Austin), Airflow Summit Online Reconnect (Nov 2026), Apache Airflow NYC Meetup (Jun 2026).
 - Recognition: Top 21 finalist, WomenTech Network Global Awards 2026 (Community Contribution).
 - Recognition: Apache Airflow Champion, recognized by Astronomer in January 2026.
-- Open source: 7 merged pull requests in the Apache Airflow core repository (Airflow 3 and provider packages).
+- Open source: 7 merged pull requests in the Apache Airflow repository (Airflow 3 and provider packages).
 - Certifications: 5x Apache Airflow certified plus AWS Certified Cloud Practitioner; 14 certifications listed in total.
 - Industry: Senior Software Engineer, Observability at Astronomer (Mar 2022 to Nov 2025); owned Airflow 3 regression testing and release gating for Astro Observe.
 - Community: Chapter Lead of Women in Data Atlanta (since November 2026); Chapter Director of Women in Big Data, Atlanta (since October 2026); former Chapter Lead of Women in Data New Jersey (April 2026 to November 2026).
 - Editing: editor for the IIP Series (https://iipseries.org/) and for Medium publications including Python in Plain English, AI in Plain English and Stackademic.
+- Writing: 30+ published technical articles on Apache Airflow, RAG, AI agents and data engineering.
 - Mentorship: 5.0 rating across 11 reviews and 20 bookings on Topmate.
+- Collaborations: Expert Mentor, Data & AI on Ediso.ai for 1:1 learning and corporate engagements ({{ site.author.ediso }}){% unless site.data.learning_paths.draft %}; Data engineering and AI engineering learning paths curated with {{ site.data.learning_paths.partner.label }}{% endunless %}.
 - Site analytics: anonymous, cookie-free visit counts (GoatCounter); no personal data is collected.
 - Availability: open to full-time Senior Applied AI Engineer, Generative AI, AI Platform and Forward Deployed Engineer roles; authorized to work in the US (H4 EAD); also freelance work and Apache Airflow consulting.
-- Bluesky: https://bsky.app/profile/shribhashitam.bsky.social
 
 ## FAQ
 {% for item in site.data.faq %}

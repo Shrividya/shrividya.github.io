@@ -1,9 +1,4 @@
 #!/usr/bin/env python3
-"""Render resume/resume.md -> assets/resume.pdf.
-
-Requires: pip install markdown weasyprint
-Run scripts/build_resume.py first to refresh the auto-generated sections.
-"""
 import sys
 from pathlib import Path
 

@@ -1,0 +1,13 @@
+{%- assign files = include.files | split: "," -%}
+<div class="n-gstrip">
+  <div class="n-gstrip-hd">
+    <span class="n-gstrip-k">Behind the scenes</span>
+    <a class="n-section-cta" href="/gallery/" data-goatcounter-click="{{ include.track | default: 'gallery-strip' }}">See the gallery <span>→</span></a>
+  </div>
+  <a class="n-gstrip-row" href="/gallery/" data-goatcounter-click="{{ include.track | default: 'gallery-strip' }}-photos" aria-label="Open the photo gallery">
+    {%- for f in files %}
+    {%- assign photo = site.data.gallery | where: "file", f | first %}
+    <img src="/assets/images/gallery/thumbs/{{ f }}" alt="{{ photo.alt | default: photo.title }}" loading="lazy">
+    {%- endfor %}
+  </a>
+</div>
