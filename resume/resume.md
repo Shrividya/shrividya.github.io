@@ -46,7 +46,7 @@ Senior Applied AI Engineer building agentic workflows, RAG systems and agent too
 *The Apache Software Foundation | Remote*
 
 - Named Apache Airflow Champion (Jan 2026) for community contributions beyond code.
-- Merged pull requests into Apache Airflow (dynamic task mapping, scheduler, bug fixes, docs); review PRs for Apache Airflow and Apache Spark; contribute to Airflow 3 feature work and governance discussions.
+- Merged 7 pull requests into Apache Airflow (docs and typo fixes, a SparkKubernetesOperator improvement, a UI rendering fix and issue-template improvements); review PRs for Apache Airflow and Apache Spark; contribute to Airflow 3 feature work and governance discussions.
 
 ### Career Break | Dec 2025 – Aug 2026
 *Work authorization renewal*
@@ -96,7 +96,7 @@ Senior Applied AI Engineer building agentic workflows, RAG systems and agent too
 ## Writing and Community
 
 - **Writing & Editing:** Writer for the Apache Airflow Medium publication, Data Engineer Things, Code to Deploy and Data Engineering Bytes (Packt); editor for Python in Plain English, Stackademic, AI in Plain English, dbt Analytics, AWS in Plain English and the IIP series (Volume 6S3, 2026). YouTube tutorials; "The DataFlow" podcast guest.
-- **Community:** Director, Women in Big Data, Atlanta (Oct 2026 – Present); Chapter Lead, Women in Data, Atlanta (Nov 2026 – Present) and New Jersey (Apr 2026 – Nov 2026), running bootcamps on SQL, Python, PySpark and applied ML.
+- **Community:** Director, Women in Big Data, Atlanta (Oct 2026 – Present); Chapter Lead, Women in Data, Atlanta (Nov 2026 – Present) and New Jersey (Mar 2026 – Nov 2026), running bootcamps on SQL, Python, PySpark and applied ML; volunteer AI Implementation Engineer, AI Engine Labs (Women Applying AI).
 
 ---
 
