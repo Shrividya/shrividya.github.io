@@ -43,7 +43,6 @@ plugins:
 exclude:
   - README.md
   - resume/
-  - scripts/
   - Gemfile
   - Gemfile.lock
 

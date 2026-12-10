@@ -1,6 +1,6 @@
 
 - title: "Meet & Greet — Parsippany Chapter Launch Party"
-  date: "2025-03-15"
+  date: "2026-03-15"
   type: "Community"
   venue: "Women in Data™ NJ Chapter"
   location: "Parsippany, NJ"
@@ -9,7 +9,7 @@
   tags: ["Community", "Women in Data", "Networking"]
 
 - title: "SQL → ORM Using SQLAlchemy"
-  date: "2025-04-26"
+  date: "2026-04-26"
   type: "Workshop"
   venue: "Women in Data™ NJ Chapter"
   location: "Parsippany, NJ"
@@ -18,7 +18,7 @@
   tags: ["SQL", "Python", "SQLAlchemy", "Workshop"]
 
 - title: "SQL → PySpark Mapping Revision Session"
-  date: "2025-05-17"
+  date: "2026-05-17"
   type: "Workshop"
   venue: "Women in Data™ NJ Chapter"
   location: "Parsippany, NJ"
@@ -27,7 +27,7 @@
   tags: ["SQL", "PySpark", "Big Data", "Workshop"]
 
 - title: "SQL → Pandas Syntax Translation for Data Practitioners"
-  date: "2025-06-07"
+  date: "2026-06-07"
   type: "Workshop"
   venue: "Women in Data™ NJ Chapter"
   location: "Parsippany, NJ"
@@ -36,7 +36,7 @@
   tags: ["SQL", "Pandas", "Python", "Workshop"]
 
 - title: "Airflow in Action — Day 1"
-  date: "2025-10-04"
+  date: "2026-10-04"
   type: "Bootcamp"
   venue: "Women in Data™ NJ Chapter"
   location: "Parsippany, NJ"
@@ -45,7 +45,7 @@
   tags: ["Airflow", "Data Engineering", "Bootcamp"]
 
 - title: "Airflow in Action — Day 2"
-  date: "2025-10-18"
+  date: "2026-10-18"
   type: "Bootcamp"
   venue: "Women in Data™ NJ Chapter"
   location: "Parsippany, NJ"
