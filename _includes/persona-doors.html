@@ -5,7 +5,10 @@
   {%- assign live = true %}{% if d.gate and site.data[d.gate].draft %}{% assign live = false %}{% endif %}
   {%- assign desc = d.desc %}{% if live and d.desc_live %}{% assign desc = d.desc_live %}{% endif %}
   {%- if p.url == "site.author.ediso" %}{% assign purl = site.author.ediso %}{% else %}{% assign purl = p.url %}{% endif %}
-  <div class="n-door n-door-{{ d.id }}">
+  <div class="n-door n-door-{{ d.id }}{% if d.tile_url %} n-door-clickable{% endif %}">
+    {%- if d.tile_url %}
+    <a class="n-door-cover" href="{{ d.tile_url }}" aria-label="{{ d.kicker }}: {{ d.title }}" data-goatcounter-click="door-{{ d.id }}-tile"></a>
+    {%- endif %}
     <span class="n-door-k"><svg class="ic" aria-hidden="true"><use href="#{{ d.icon }}"/></svg> {{ d.kicker }}</span>
     <h2 class="n-door-title">{{ d.title }}</h2>
     <p class="n-door-desc">{{ desc }}</p>

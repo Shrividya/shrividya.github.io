@@ -1413,6 +1413,12 @@ a.n-gcard { text-decoration: none; }
   border: 1px solid var(--border-lit); border-top: 3px solid var(--door-c, var(--accent-n)); border-radius: 12px;
   background: var(--bg-surface); text-align: left;
 }
+/* Whole tile clickable: cover link sits under the buttons, which keep their own targets */
+.n-door-clickable { position: relative; cursor: pointer; transition: border-color 0.15s, transform 0.15s; }
+.n-door-clickable:hover { border-color: var(--door-c, var(--accent-n)); transform: translateY(-2px); }
+.n-door-cover { position: absolute; inset: 0; z-index: 1; border-radius: inherit; }
+.n-door-cover:focus-visible { outline: 2px solid var(--door-c, var(--accent-n)); outline-offset: 2px; }
+.n-door-clickable .n-door-actions a { position: relative; z-index: 2; }
 .n-door-hire   { --door-c: var(--accent-af); }
 .n-door-collab { --door-c: var(--success); }
 .n-door-learn  { --door-c: var(--amber); }

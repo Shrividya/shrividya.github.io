@@ -2,6 +2,7 @@
 - id: hire
   kicker: "Recruiters"
   icon: i-briefcase
+  tile_url: "/experience/"
   title: "Hiring a Senior Applied AI Engineer?"
   desc: "Agentic workflows, RAG and LLM evals on Apache Airflow. Available immediately for full-time roles."
   primary: { label: "Download resume", url: "/assets/resume.pdf", icon: i-file, download: "Shrividya_Hegde_Resume.pdf" }
@@ -12,6 +13,7 @@
 - id: collab
   kicker: "Clients & collaborators"
   icon: i-wrench
+  tile_url: "/services/"
   title: "Building with RAG, agents or Airflow?"
   gate: learning_paths
   desc: "Freelance builds, LLM evals and guardrails, plus corporate engagements on Ediso.ai."
