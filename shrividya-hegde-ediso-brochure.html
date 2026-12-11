@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Shrividya Hegde · Expert sessions on Ediso</title>
+<style>
+  @page { size: letter; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  html, body { background: #E9E6E1; }
+  body { font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif; color: #1A1A2E; }
+  .page { position: relative; width: 8.5in; height: 11in; margin: 24px auto; background: #FBF8F3; overflow: hidden;
+    display: flex; flex-direction: column; box-shadow: 0 2px 14px rgba(26,26,46,.14); }
+  .eyebrow { font-size: 8pt; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: #B0650F; }
+  .eyebrow.light { color: #F5A623; }
+  .clamp { display: -webkit-box; -webkit-box-orient: vertical; overflow: hidden; }
+
+  .band { background: #1A1A2E; color: #fff; padding: .45in .55in .42in; }
+  .brand { display: flex; justify-content: space-between; align-items: baseline; }
+  .logo { font-family: Georgia, serif; font-size: 20pt; color: #fff; letter-spacing: -.01em; }
+  .logo span { color: #F5A623; }
+
+  .identity { display: flex; gap: .4in; align-items: center; margin-top: .32in; }
+  .photo { flex: 0 0 1.75in; width: 1.75in; height: 1.75in; border-radius: 50%; border: 4px solid #F5A623; overflow: hidden;
+    background: #2C2E48; display: flex; align-items: center; justify-content: center; }
+  .photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .photo .initials { font-family: Georgia, serif; font-size: 40pt; color: #F5A623; }
+  .name { font-family: Georgia, serif; font-size: 27pt; line-height: 1.1; }
+  .title { font-size: 10.5pt; font-weight: 600; color: #F5A623; margin-top: 6px; }
+  .headline { font-family: Georgia, serif; font-size: 15.5pt; line-height: 1.3; color: #E8E4DC; margin-top: 14px; -webkit-line-clamp: 3; }
+
+  .body { padding: .34in .55in 0; flex: 1 1 auto; min-height: 0; overflow: hidden; }
+  .about { display: flex; gap: .38in; }
+  .about .bio { flex: 1 1 60%; }
+  .about .creds { flex: 0 0 2.55in; }
+  .bio p.clamp { font-size: 10pt; line-height: 1.55; color: #3D4152; margin-top: 7px; -webkit-line-clamp: 9; }
+  .creds ul { list-style: none; margin-top: 7px; }
+  .creds li { position: relative; padding-left: 16px; font-size: 9.5pt; line-height: 1.4; color: #1A1A2E; margin-bottom: 7px; }
+  .creds li::before { content: ""; position: absolute; left: 0; top: .5em; width: 7px; height: 7px; border-radius: 50%; background: #F5A623; }
+  .creds .rating { color: #3D4152; font-style: italic; }
+
+  h2 { font-family: Georgia, serif; font-size: 15pt; font-weight: 700; color: #1A1A2E; margin-top: 4px; }
+  .workshops { margin-top: .3in; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 12px; margin-top: 10px; }
+  .card { background: #fff; border: 1px solid #E6E0D6; border-left: 4px solid #F5A623; border-radius: 8px; padding: 10px 13px 11px; }
+  .card h3 { font-family: Georgia, serif; font-size: 11.5pt; line-height: 1.25; color: #1A1A2E; -webkit-line-clamp: 2; }
+  .card p { font-size: 9pt; line-height: 1.45; color: #4A4F60; margin-top: 4px; -webkit-line-clamp: 3; }
+
+  .ways { flex: 0 0 auto; margin: 14px .55in .42in; display: flex; background: #F2ECE2; border-radius: 10px; padding: 13px 18px; gap: 18px; }
+  .ways > div { flex: 1; }
+  .ways > div + div { border-left: 1px solid #D9CFC0; padding-left: 18px; }
+  .ways ul { list-style: none; margin-top: 6px; display: flex; flex-wrap: wrap; gap: 6px; }
+  .ways li { font-size: 9pt; font-weight: 600; background: #fff; border: 1px solid #E6E0D6; border-radius: 999px; padding: 3px 11px; }
+
+  .hero h1 { font-family: Georgia, serif; font-size: 26pt; line-height: 1.15; margin-top: .3in; }
+  .hero h1 span { color: #F5A623; }
+  .hero p { font-size: 10.5pt; line-height: 1.55; color: #C9CCD8; margin-top: 12px; max-width: 6.4in; }
+
+  .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 12px; }
+  .step .num { width: 30px; height: 30px; border-radius: 50%; background: #5B9BD5; color: #fff; font-family: Georgia, serif;
+    font-size: 12pt; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+  .step h3 { font-size: 10pt; font-weight: 700; margin-top: 8px; line-height: 1.3; }
+  .step p { font-size: 8.8pt; line-height: 1.45; color: #4A4F60; margin-top: 4px; }
+
+  .features { margin-top: .32in; }
+  .fgrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 10px; }
+  .feature { background: #fff; border: 1px solid #E6E0D6; border-radius: 8px; padding: 11px 13px 12px; }
+  .feature .bar { width: 26px; height: 4px; border-radius: 2px; margin-bottom: 8px; }
+  .feature h3 { font-size: 10pt; font-weight: 700; line-height: 1.3; }
+  .feature p { font-size: 8.8pt; line-height: 1.45; color: #4A4F60; margin-top: 4px; }
+
+  .cta { margin-top: auto; background: #1A1A2E; color: #fff; padding: .4in .55in .45in; display: flex; gap: .35in; align-items: center; }
+  .cta .text { flex: 1; }
+  .cta h2 { color: #fff; font-size: 20pt; line-height: 1.2; margin-top: 6px; }
+  .cta p { font-size: 10pt; line-height: 1.5; color: #C9CCD8; margin-top: 8px; }
+  .button { display: inline-block; margin-top: 14px; background: #F5A623; color: #1A1A2E; font-weight: 700; font-size: 10.5pt;
+    text-decoration: none; padding: 9px 18px; border-radius: 8px; }
+  .qr { flex: 0 0 auto; text-align: center; }
+  .qr a { display: block; background: #fff; border-radius: 10px; padding: 8px; }
+  .qr img { width: 1.35in; height: 1.35in; display: block; image-rendering: pixelated; }
+  .qr span { display: block; font-size: 8pt; color: #C9CCD8; margin-top: 7px; }
+
+  .roomy .body { padding-top: .45in; }
+  .roomy .bio p.clamp { font-size: 11.5pt; line-height: 1.6; }
+  .roomy .creds li { font-size: 10.5pt; margin-bottom: 9px; }
+  .roomy .workshops { margin-top: .45in; }
+  .roomy h2 { font-size: 17pt; }
+  .roomy .grid { gap: 14px 16px; margin-top: 14px; }
+  .roomy .card { padding: 16px 18px 18px; }
+  .roomy .card h3 { font-size: 13pt; }
+  .roomy .card p { font-size: 10pt; margin-top: 6px; }
+
+  @media print {
+    html, body { background: #fff; }
+    .page { margin: 0; box-shadow: none; break-after: page; page-break-after: always; }
+    .page:last-child { break-after: auto; page-break-after: auto; }
+  }
+</style>
+</head>
+<body>
+<section class="page">
+  <header class="band">
+    <div class="brand"><span class="logo">ediso<span>.</span></span><span class="eyebrow light">Meet your expert</span></div>
+    <div class="identity">
+      <div class="photo"><img src="https://ediso-profile-images.s3.us-east-1.amazonaws.com/profiles/74b884e8-9051-7056-9105-957b9d1572da/avatar-1792159910953.jpg" alt="Shrividya Hegde" /></div>
+      <div>
+        <p class="name">Shrividya Hegde</p>
+        <p class="title">Senior Data and AI Engineer, Self Employed</p>
+        <p class="headline clamp">Help your teams build reliable data and AI systems</p>
+      </div>
+    </div>
+  </header>
+  <div class="body">
+    <div class="about">
+      <div class="bio"><p class="eyebrow">About Shrividya</p><p class="clamp">Shrividya is a Senior Data and AI Engineer with over a decade of experience in automation and data engineering. She has deep hands-on expertise in Apache Airflow-based data platforms, with a focus on reliable, scalable, well-orchestrated pipelines. Her background includes roles at Astronomer, CBA, and KPMG. Shrividya helps teams move GenAI work from experimentation to production by strengthening observability, orchestration, and testing practices. She also brings mentoring experience from data engineering and AI communities.</p></div>
+      <div class="creds"><p class="eyebrow">Credentials</p><ul><li>12+ years of professional experience</li></ul></div>
+    </div>
+    <section class="workshops">
+      <p class="eyebrow">Workshops and training</p>
+      <h2>Sessions Shrividya can run for your team</h2>
+      <div class="grid"><div class="card"><h3 class="clamp">Airflow Pipeline Design</h3><p class="clamp">Design dependable Airflow pipelines with clear orchestration, maintainability, and operational visibility.</p></div><div class="card"><h3 class="clamp">GenAI to Production</h3><p class="clamp">Move GenAI initiatives toward production by applying observability, testing, and release discipline.</p></div><div class="card"><h3 class="clamp">Observability for AI Systems</h3><p class="clamp">Set up practical checks and signals that help teams monitor AI workflows and data pipelines.</p></div><div class="card"><h3 class="clamp">Testing Data and AI Workflows</h3><p class="clamp">Build stronger validation habits for pipelines, orchestration logic, and AI-related automation.</p></div></div>
+    </section>
+  </div>
+  <div class="ways">
+    <div><p class="eyebrow">Session formats</p><ul><li>Online</li><li>In person</li><li>Hybrid</li></ul></div>
+    <div><p class="eyebrow">Ways to work together</p><ul><li>Group workshops</li><li>Talks</li><li>Individual 1:1 sessions</li></ul></div>
+  </div>
+</section>
+<section class="page">
+  <header class="band hero">
+    <div class="brand"><span class="logo">ediso<span>.</span></span><span class="eyebrow light">Powered by Ediso</span></div>
+    <h1>Expert-led. AI-powered. <span>Continuous upskilling.</span></h1>
+    <p>Bring Shrividya in for a workshop or individual sessions, then keep your people learning with personalized courses, AI tutoring and ongoing support from experts.</p>
+  </header>
+  <div class="body">
+    <p class="eyebrow">How it works</p>
+    <h2>From request to session in four steps</h2>
+    <div class="steps"><div class="step"><div class="num">1</div><h3>Set up on Ediso</h3><p>Give your people Ediso seats and an Expert Learning Fund that pays for sessions.</p></div><div class="step"><div class="num">2</div><h3>Request a session</h3><p>Share the topic, goals, audience size, duration, format and preferred dates.</p></div><div class="step"><div class="num">3</div><h3>Review the quote</h3><p>The expert proposes a time, price and terms. Nothing is charged until you accept.</p></div><div class="step"><div class="num">4</div><h3>Run the session</h3><p>It's paid from your fund, and the expert is paid only after it takes place.</p></div></div>
+    <section class="features">
+      <p class="eyebrow" style="color:#4A8AC4">Learning doesn't stop when the session ends</p>
+      <h2>Every attendee keeps building skills on Ediso</h2>
+      <div class="fgrid"><div class="feature"><div class="bar" style="background:#5B9BD5"></div><h3>Personalized AI-guided courses</h3><p>Every employee gets a course built around their role, level and goals.</p></div><div class="feature"><div class="bar" style="background:#F5A623"></div><h3>AI tutoring and assessments</h3><p>A tutor in every lesson, with quizzes and active recall to make skills stick.</p></div><div class="feature"><div class="bar" style="background:#E8745A"></div><h3>Ongoing expert support</h3><p>Employees can book follow-up 1:1 sessions with experts, funded by you.</p></div><div class="feature"><div class="bar" style="background:#5B9BD5"></div><h3>Verifiable credentials</h3><p>Open Badges certificates, branded with your organization, that anyone can verify.</p></div><div class="feature"><div class="bar" style="background:#F5A623"></div><h3>Learning management</h3><p>Manage seats, recommend courses and experts, and follow your team's progress.</p></div><div class="feature"><div class="bar" style="background:#E8745A"></div><h3>One Expert Learning Fund</h3><p>A single fund for expert sessions, with scheduling, quotes and payment handled by Ediso.</p></div></div>
+    </section>
+  </div>
+  <div class="cta">
+    <div class="text">
+      <p class="eyebrow light">Work with Shrividya</p>
+      <h2>Let's plan your team's next learning session.</h2>
+      <p>Tell me what your team needs to learn. Together, we can design a session around your organization's goals.</p>
+      <a class="button" href="https://www.ediso.ai/experts/0774070f-8e79-42cc-8239-79e4c9d0275f">Request a session &rarr;</a>
+    </div>
+    <div class="qr"><a href="https://www.ediso.ai/experts/0774070f-8e79-42cc-8239-79e4c9d0275f"><img src="data:image/png;base64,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" alt="QR code for Shrividya Hegde's Ediso profile" /></a><span>Scan to view Shrividya's profile</span></div>
+  </div>
+</section>
+</body>
+</html>
