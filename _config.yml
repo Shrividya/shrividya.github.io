@@ -53,7 +53,7 @@ image:
   path: /assets/images/og-card.png
   width: 1200
   height: 630
-  alt: "Shrividya Hegde, Senior AI & Data Engineer and Apache Airflow Champion"
+  alt: "Shrividya Hegde, Senior Applied AI Engineer and Apache Airflow Champion"
 lang: en_US
 logo: https://github.com/Shrividya.png
 social:
@@ -73,4 +73,4 @@ defaults:
         path: /assets/images/og-card.png
         width: 1200
         height: 630
-        alt: "Shrividya Hegde, Senior AI & Data Engineer and Apache Airflow Champion"
+        alt: "Shrividya Hegde, Senior Applied AI Engineer and Apache Airflow Champion"

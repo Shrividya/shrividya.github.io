@@ -31,7 +31,7 @@ Senior Applied AI Engineer, Senior AI Engineer, Generative AI Engineer, Senior A
 
 ## Projects
 {% for p in site.data.projects %}
-- {{ p.title }} ({{ p.category }}; {{ p.tag }}): {{ p.description }} Stack: {{ p.stack }}.{% if p.link %} {{ p.link }}{% endif %}
+- {{ p.title }} ({{ p.category }}; {{ p.tag }}): {{ p.description }} Stack: {{ p.stack }}.{% if p.case_study %} Case study: {{ site.url }}{{ p.case_study }}{% endif %}{% if p.link %} {{ p.link }}{% endif %}
 {% endfor %}
 
 {% unless site.data.learning_paths.draft %}## Learning paths (curated with {{ site.data.learning_paths.partner.label }})

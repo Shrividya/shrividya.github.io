@@ -6,6 +6,7 @@
   stack: "Airflow 3 · Kubernetes · Claude Haiku · MLflow on Databricks · Slack"
   link: "https://github.com/Shrividya/Agentic-Pipeline-Reliability"
   link_label: "GitHub →"
+  case_study: "/projects/agentic-pipeline-reliability/"
 
 - title: "DuckDB Data Analyst Agent"
   tag: "Agents · Claude API"
