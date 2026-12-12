@@ -1,0 +1,99 @@
+---
+layout: null
+permalink: /projects/agentic-pipeline-reliability/
+title: "Agentic Pipeline Reliability: Self-Healing Airflow 3 Pipeline with an LLM Agent and Guardrails"
+description: "Case study by Shrividya Hegde: a self-healing Apache Airflow 3 pipeline where a Claude agent triages data-contract failures and proposes SQL fixes, verified by deterministic code behind a risk-based approval gate."
+last_modified_at: 2026-12-12
+---
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  {% include page-head.html %}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareSourceCode",
+    "@id": "{{ page.url | absolute_url }}#code",
+    "name": "Agentic Pipeline Reliability",
+    "description": {{ page.description | jsonify }},
+    "url": "{{ page.url | absolute_url }}",
+    "codeRepository": "https://github.com/Shrividya/Agentic-Pipeline-Reliability",
+    "programmingLanguage": "Python",
+    "runtimePlatform": "Apache Airflow 3, Kubernetes",
+    "keywords": ["agentic workflows", "LLM guardrails", "Apache Airflow 3", "data quality", "Claude", "MLflow", "Kubernetes"],
+    "author": {"@id": "{{ site.url }}/#person"},
+    "creator": {"@id": "{{ site.url }}/#person"}
+  }
+  </script>
+</head>
+<body>
+
+{% include site-nav.html %}
+
+<main class="page-main">
+  <div class="page-hero">
+    <h1 class="page-hero-title">Agentic Pipeline Reliability</h1>
+    <div class="page-hero-sub">A self-healing Apache Airflow 3 pipeline: an LLM agent proposes fixes, deterministic code decides.</div>
+  </div>
+
+  <h2 class="n-sh">Summary</h2>
+  <p>Agentic Pipeline Reliability is an open-source project by {{ site.author.name }}. A transactions pipeline detects its own data-quality failures and uses an LLM agent (Claude Haiku) to propose a fix. The model only suggests. Deterministic code verifies the fix, decides what happens next, and asks a human when the risk is not low.</p>
+  <p><strong>Stack:</strong> Apache Airflow 3.4, Kubernetes (kind + Calico), Claude Haiku, MLflow on Databricks, Slack.</p>
+
+  <h2 class="n-sh">The problem</h2>
+  <p>Data pipelines break on schema drift, type drift, null spikes, duplicate keys, empty batches and timestamp format changes. Someone has to diagnose each failure and write a fix by hand. Letting an LLM fix data directly is risky: it can be wrong, it can see sensitive data, and its cost can run away.</p>
+
+  <h2 class="n-sh">How it works</h2>
+  <ol>
+    <li>The <code>transactions</code> DAG generates a synthetic point-of-sale batch and checks it against a data contract.</li>
+    <li>If the contract fails, it triggers the <code>incident_triage</code> DAG and waits for it as a deferred task, so no worker is held.</li>
+    <li>Triage redacts PII from the batch and builds a small evidence bundle.</li>
+    <li>An agent runs in a locked-down Kubernetes pod. It sees only the redacted sample, can only run read-only SQL on it, and returns a root cause and a fix as a single <code>SELECT</code>.</li>
+    <li>A gate re-runs the fix on the full batch and recomputes the risk. The agent's own claims are ignored.</li>
+    <li>The result is routed by risk (below).</li>
+  </ol>
+
+  <h2 class="n-sh">Risk-based approval gate</h2>
+  <ul>
+    <li><strong>Applied automatically:</strong> the fix is verified, rows and values are preserved (only renames and numeric casts), and confidence is at least 0.7.</li>
+    <li><strong>Human approval:</strong> the fix is verified but rows or values change, or confidence is low. A Slack message is sent and approval happens in the Airflow UI.</li>
+    <li><strong>Escalated:</strong> there is no fix, the fix fails verification, or the daily budget is exceeded.</li>
+  </ul>
+
+  <h2 class="n-sh">Guardrails and security</h2>
+  <ul>
+    <li>PII is redacted with an HMAC key before the model sees any data.</li>
+    <li>The agent runs in a sandboxed pod with Kubernetes network policies and read-only SQL.</li>
+    <li>Every fix is re-verified on the full batch by deterministic code.</li>
+    <li>Agent limits on steps and tokens, plus a daily spend budget enforced through an Airflow pool.</li>
+    <li>Rules are tried before the LLM, and verified fixes are cached, to keep cost down.</li>
+    <li>An offline backend and offline evals run with no API spend; runs are logged to MLflow on Databricks.</li>
+  </ul>
+
+  <h2 class="n-sh">Faults the demo can inject</h2>
+  <p><code>schema_drift</code>, <code>type_drift</code>, <code>null_spike</code>, <code>duplicate_keys</code>, <code>empty_batch</code>, <code>epoch_timestamps</code>.</p>
+
+  <div style="margin-top:2rem;display:flex;gap:0.6rem;flex-wrap:wrap;">
+    <a class="n-cta-primary" href="https://github.com/Shrividya/Agentic-Pipeline-Reliability" target="_blank" rel="noopener noreferrer" data-goatcounter-click="apr-github">View the code on GitHub</a>
+    <a class="n-cta-secondary" href="/projects/" data-goatcounter-click="apr-all-projects">All projects</a>
+    <a class="n-cta-secondary" href="/connect/" data-goatcounter-click="apr-contact">Talk to me about agentic AI</a>
+  </div>
+{% include explore-next.html %}
+</main>
+
+<footer class="n-footer">From <a href="https://github.com/{{ site.author.github }}">{{ site.author.name }}</a> with care &nbsp;·&nbsp; {{ site.url | remove: 'https://' }} &nbsp;·&nbsp; {% include copyright.html %}</footer>
+
+<script>
+function toggleDark() {
+  const curr = document.documentElement.getAttribute('data-theme');
+  const next = curr === 'dark' ? 'light' : 'dark';
+  document.documentElement.setAttribute('data-theme', next);
+  localStorage.setItem('theme', next);
+  document.getElementById('dark-toggle').textContent = next === 'dark' ? '🌙' : '☀️';
+}
+const _s = localStorage.getItem('theme');
+if (_s) { document.documentElement.setAttribute('data-theme', _s); document.getElementById('dark-toggle').textContent = _s === 'dark' ? '🌙' : '☀️'; }
+</script>
+{% include site-extras.html %}
+</body>
+</html>

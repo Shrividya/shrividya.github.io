@@ -30,6 +30,7 @@ last_modified_at: 2026-11-24
       <div class="n-ptitle">{{ project.title }}</div>
       <div class="n-pdesc">{{ project.description }}</div>
       <div class="n-pstack">{{ project.stack }}</div>
+      {% if project.case_study %}<a class="n-plink" href="{{ project.case_study }}" data-goatcounter-click="case-study-{{ project.title | slugify }}">Read the case study →</a>{% endif %}
       <a class="n-plink" href="{{ project.link }}" target="_blank" rel="noopener noreferrer">{{ project.link_label }}</a>
     </div>
     {% endfor %}

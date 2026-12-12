@@ -8,9 +8,11 @@ sitemap: false
 
 ## Key pages
 - [Home / profile]({{ site.url }}/): Overview, experience, skills and featured work
-- [Services]({{ site.url }}/services/): Freelance data and AI engineering, Airflow consulting, mentorship, speaking
+- [Services]({{ site.url }}/services/): Agentic AI and RAG builds, Airflow consulting, corporate training, mentorship, speaking
+- [Corporate services brochure (Ediso)]({{ site.url }}/shrividya-hegde-ediso-brochure.html): Expert sessions and corporate training offered through Ediso.ai
 - [Experience]({{ site.url }}/experience/): Career history
-- [Projects]({{ site.url }}/projects/): RAG, Airflow, LLM tooling and data engineering projects
+- [Projects]({{ site.url }}/projects/): Agentic AI, RAG, Airflow and LLM tooling projects
+- [Agentic Pipeline Reliability]({{ site.url }}/projects/agentic-pipeline-reliability/): Flagship project, a self-healing Airflow 3 pipeline with an LLM agent and guardrails
 {% unless site.data.learning_paths.draft %}- [Learning paths]({{ site.url }}/learning-paths/): Data engineering and AI engineering learning paths, curated with {{ site.data.learning_paths.partner.label }}
 {% endunless %}- [Writing]({{ site.url }}/writing/): Articles on Apache Airflow, RAG, AI agents and data engineering
 - [Events]({{ site.url }}/events/): Talks, workshops and bootcamps
@@ -21,15 +23,15 @@ sitemap: false
 
 ## Contact and profiles
 - Email: {{ site.author.email }}
-- Book a meeting: https://topmate.io/shrividya_hegde
+- Book a free 15-min call or a meeting: {{ site.author.quick_chat }}
 - LinkedIn: https://www.linkedin.com/in/{{ site.author.linkedin }}/
 - GitHub: https://github.com/{{ site.author.github }}
 - Medium: https://medium.com/{{ site.author.medium }}
 
-## Key facts (as of November 2026)
+## Key facts (as of December 2026)
 - Title: Senior Applied AI Engineer — agentic workflows, RAG, LLMs, guardrails and security, Airflow orchestration.
 - Availability: immediately; remote, hybrid or on-site in Atlanta metro.
-- Agentic project: Agentic Pipeline Reliability (https://github.com/Shrividya/Agentic-Pipeline-Reliability), a self-healing Airflow 3 pipeline where a Claude agent triages data-contract violations and proposes SQL fixes that deterministic code verifies, with PII redaction, a sandboxed Kubernetes pod and a risk-based approval gate.
+- Agentic project: Agentic Pipeline Reliability ({{ site.url }}/projects/agentic-pipeline-reliability/, code: https://github.com/Shrividya/Agentic-Pipeline-Reliability), a self-healing Airflow 3 pipeline where a Claude agent triages data-contract violations and proposes SQL fixes that deterministic code verifies, with PII redaction, a sandboxed Kubernetes pod and a risk-based approval gate.
 - Production RAG: built and deployed a release-risk service at Astronomer answering in about 2 s at about $0.005 per query, cutting release decision time about 40%.
 - Airflow Champion ranking: #1 globally in Q3 2026 and Top 5 in Q2 2026.
 - Speaking: Airflow Summit 2026 (Austin), Airflow Summit Online Reconnect (Nov 2026), Apache Airflow NYC Meetup (Jun 2026).

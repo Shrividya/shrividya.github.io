@@ -27,20 +27,25 @@
           "https://github.com/{{ site.author.github }}",
           "https://medium.com/{{ site.author.medium }}",
           "https://substack.com/{{ site.author.substack }}",
-          "https://dev.to/{{ site.author.devto }}"
+          "https://dev.to/{{ site.author.devto }}",
+          "https://sessionize.com/shrividya-hegde",
+          "{{ site.author.quick_chat }}",
+          "{{ site.author.ediso }}",
+          "https://github.com/apache/airflow/pulls?q=is%3Apr+author%3AShrividya+is%3Amerged"
         ],
-        "knowsAbout": ["Apache Airflow","Data Engineering","Generative AI","RAG","LLMs","AI Agents","AI Platform Engineering","LLM Evaluation","Python","Kubernetes","dbt","Snowflake","LangChain","MLOps","MLflow","Databricks","Observability"],
+        "knowsAbout": ["Agentic workflows","LLM guardrails","AI security","Claude","Apache Airflow","Apache Airflow 3","Data Engineering","Generative AI","RAG","LLMs","AI Agents","AI Platform Engineering","LLM Evaluation","Python","Kubernetes","dbt","Snowflake","LangChain","MLOps","MLflow","Databricks","Observability"],
         "alumniOf": {"@type": "Organization", "name": "Astronomer", "url": "https://www.astronomer.io/"},
         "hasCredential": [
           {% for c in site.data.certifications %}{"@type": "EducationalOccupationalCredential", "name": {{ c.name | jsonify }}, "credentialCategory": "certification", "recognizedBy": {"@type": "Organization", "name": {{ c.org | jsonify }}}{% if c.link %}, "url": {{ c.link | jsonify }}{% endif %}}{% unless forloop.last %},{% endunless %}
           {% endfor %}
         ],
         "worksFor": {"@type": "Organization","name": "{{ site.author.company }}"},
-        "memberOf": {"@type": "Organization", "name": "Women in Data"},
-        "award": ["Apache Airflow Champion (Astronomer)","5x Apache Airflow Certified","AWS Certified Cloud Practitioner"],
+        "memberOf": [{"@type": "Organization", "name": "Women in Data"}, {"@type": "Organization", "name": "Women in Big Data"}, {"@type": "Organization", "name": "Apache Airflow community (contributor)", "url": "https://airflow.apache.org/"}],
+        "award": ["Apache Airflow Champion (Astronomer)","Apache Airflow Champion, #1 globally Q3 2026","WomenTech Network Global Awards 2026 Top 21 finalist","5x Apache Airflow Certified","AWS Certified Cloud Practitioner"],
         "makesOffer": [
-          {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Freelance Data & AI Engineering", "serviceType": "Apache Airflow pipelines, ETL/ELT, RAG and generative AI applications", "url": "{{ site.url }}/services/"}},
+          {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Agentic AI & RAG Engineering", "serviceType": "Agentic workflows and RAG applications with evaluation and guardrails, orchestrated on Apache Airflow", "url": "{{ site.url }}/services/"}},
           {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Apache Airflow Consulting", "serviceType": "DAG reviews, pipeline audits, performance tuning and Airflow 3 migration guidance", "url": "{{ site.url }}/services/"}},
+          {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Corporate AI & Airflow Training (Ediso)", "serviceType": "Team training on applied AI, RAG and Apache Airflow", "url": "{{ site.author.ediso }}"}},
           {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "1:1 Career & Technical Mentorship", "serviceType": "Mentorship in data engineering and AI", "url": "{{ site.url }}/services/"}}
         ]
       },

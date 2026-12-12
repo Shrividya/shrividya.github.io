@@ -1379,6 +1379,11 @@ a.n-gcard { text-decoration: none; }
   text-align: left;
 }
 .n-hero-text { min-width: 0; }
+.n-hero-ctas { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1rem; }
+@media (max-width: 640px) {
+  .n-hero-ctas { flex-direction: column; }
+  .n-hero-ctas a { width: 100%; }
+}
 .n-hero .n-avatar {
   width: 280px; height: 280px; border-radius: 32px; margin: 0;
   font-size: 3rem; border-width: 4px;
@@ -1399,7 +1404,7 @@ a.n-gcard { text-decoration: none; }
   .n-hero-grid { grid-template-columns: 1fr; gap: 1.5rem; text-align: center; }
   .n-hero .n-avatar { order: -1; width: 160px; height: 160px; border-radius: 28px; margin: 0 auto; }
   .n-hero .n-bio { margin-inline: auto; }
-  .n-hero .n-badges, .n-hero .n-primary-ctas, .n-hero .n-router, .n-hero .n-socials { justify-content: center; }
+  .n-hero .n-badges, .n-hero .n-primary-ctas, .n-hero .n-router, .n-hero .n-socials, .n-hero-ctas { justify-content: center; }
 }
 .n-hero .n-avatar img { transform: scale(1.42); }
 
