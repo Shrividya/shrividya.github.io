@@ -52,7 +52,7 @@ Senior Applied AI Engineer building agentic workflows, RAG systems and agent too
 *Work authorization renewal*
 
 - Named Apache Airflow Champion (Jan 2026) and merged 7 pull requests into Apache Airflow; spoke at the Apache Airflow NYC Meetup (Jun 2026) on Airflow + AI; talk accepted for Airflow Summit 2026, Austin.
-- Volunteered as Chapter Lead for Women in Data New Jersey, running bootcamps on SQL, Python, PySpark and applied ML.
+- Volunteered as Chapter Lead for Women in Data New Jersey (Mar–Nov 2026), running bootcamps on SQL, Python, PySpark and applied ML.
 
 ### Senior Software Engineer, Astro Observe (Data Platform) | Mar 2022 – Nov 2025
 *Astronomer | Bengaluru, India (Remote) and Parsippany, NJ*

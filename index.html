@@ -50,7 +50,6 @@ last_modified_at: 2026-11-24
     <div class="dag-meta">
       <div class="dag-meta-item">Schedule: <span>@yearly</span></div>
       <div class="dag-meta-item">Owner: <span>{{ site.author.name | downcase | replace: ' ', '.' }}</span></div>
-      <div class="dag-meta-item">Last Run: <span>2026-09-01 ✓ success</span></div>
       <div class="dag-meta-item">Location: <span>Alpharetta, GA 🇺🇸 (Atlanta metro, since Sep 2026)</span></div>
       <div class="dag-meta-item">Tags: <span>data-engineering, ai, airflow, career</span></div>
     </div>
@@ -402,7 +401,7 @@ last_modified_at: 2026-11-24
             <ul class="n-bullets">
               <li>Named Apache Airflow Champion (Jan 2026) and merged 7 pull requests into Apache Airflow</li>
               <li>Spoke at the Apache Airflow NYC Meetup (Jun 2026) on Airflow + AI; talk accepted for Airflow Summit 2026, Austin ("Orchestrating and Testing RAG Pipelines with Airflow")</li>
-              <li>Volunteered as Chapter Lead for Women in Data New Jersey, running bootcamps on SQL, Python, PySpark and applied ML</li>
+              <li>Volunteered as Chapter Lead for Women in Data New Jersey (Mar–Nov 2026), running bootcamps on SQL, Python, PySpark and applied ML</li>
             </ul>
           </div>
         </div>
@@ -436,14 +435,51 @@ last_modified_at: 2026-11-24
       <div class="n-section-hd">
         <h2 class="n-section-title">Skills & Tech Stack</h2>
       </div>
+      <p class="n-skill-legend"><span class="n-chip n-chip--core" aria-hidden="true">★</span> Core stack — what I'd be hired for</p>
       <div class="n-skills-grid">
-        <div class="n-skill-group n-skill-core">
-          <div class="n-skill-label">Core stack — what I'd be hired for</div>
-          <div class="n-chips"><span class="n-chip">RAG &amp; LLM applications</span><span class="n-chip">Claude Agent SDK · MCP · tool calling</span><span class="n-chip">LangChain</span><span class="n-chip">ChromaDB · FAISS · Qdrant</span><span class="n-chip">Hybrid search · Reranking</span><span class="n-chip">RAGAS · RAG quality gates</span><span class="n-chip">MLflow evals</span><span class="n-chip">NeMo Guardrails</span><span class="n-chip">Apache Airflow 3 (orchestration)</span><span class="n-chip">Databricks / PySpark</span><span class="n-chip">dbt · Cosmos</span><span class="n-chip">Python · SQL · FastAPI</span><span class="n-chip">AWS (primary) · GCP · Azure</span><span class="n-chip">Docker · Kubernetes · CI/CD</span></div>
+        <div class="n-skill-group n-skill-diff">
+          <h3 class="n-skill-label">Agentic AI &amp; LLM APIs</h3>
+          <ul class="n-chips"><li class="n-chip n-chip--core"><span aria-hidden="true">★ </span>Claude Agent SDK<span class="n-sr-only"> (core)</span></li><li class="n-chip n-chip--core"><span aria-hidden="true">★ </span>MCP<span class="n-sr-only"> (core)</span></li><li class="n-chip n-chip--core"><span aria-hidden="true">★ </span>Tool calling<span class="n-sr-only"> (core)</span></li><li class="n-chip n-chip--core"><span aria-hidden="true">★ </span>LangChain<span class="n-sr-only"> (core)</span></li><li class="n-chip">Claude API / Haiku</li><li class="n-chip">OpenAI API</li><li class="n-chip">Azure OpenAI</li><li class="n-chip">Amazon Bedrock</li></ul>
         </div>
-        <div class="n-skill-group n-skill-wide">
-          <div class="n-skill-label">Also worked with</div>
-          <div class="n-chips"><span class="n-chip">OpenAI API</span><span class="n-chip">Azure OpenAI</span><span class="n-chip">Amazon Bedrock</span><span class="n-chip">Chunking strategies</span><span class="n-chip">Incremental re-indexing</span><span class="n-chip">DuckDB</span><span class="n-chip">Apache Superset</span><span class="n-chip">Azure Data Factory (ADF)</span><span class="n-chip">Pandas</span><span class="n-chip">Delta Lake</span><span class="n-chip">Parquet</span><span class="n-chip">Star schema</span><span class="n-chip">Medallion architecture</span><span class="n-chip">SCDs</span><span class="n-chip">OpenLineage</span><span class="n-chip">Astro Observe</span><span class="n-chip">GitHub Actions</span></div>
+        <div class="n-skill-group n-skill-diff">
+          <h3 class="n-skill-label">RAG &amp; Vector Search</h3>
+          <ul class="n-chips"><li class="n-chip n-chip--core"><span aria-hidden="true">★ </span>ChromaDB<span class="n-sr-only"> (core)</span></li><li class="n-chip n-chip--core"><span aria-hidden="true">★ </span>FAISS<span class="n-sr-only"> (core)</span></li><li class="n-chip n-chip--core"><span aria-hidden="true">★ </span>Qdrant<span class="n-sr-only"> (core)</span></li><li class="n-chip n-chip--core"><span aria-hidden="true">★ </span>Hybrid search<span class="n-sr-only"> (core)</span></li><li class="n-chip n-chip--core"><span aria-hidden="true">★ </span>Reranking<span class="n-sr-only"> (core)</span></li><li class="n-chip">Chunking strategies</li><li class="n-chip">Incremental re-indexing</li></ul>
+        </div>
+        <div class="n-skill-group n-skill-diff">
+          <h3 class="n-skill-label">LLM Evaluation &amp; Guardrails</h3>
+          <ul class="n-chips"><li class="n-chip n-chip--core"><span aria-hidden="true">★ </span>RAGAS<span class="n-sr-only"> (core)</span></li><li class="n-chip n-chip--core"><span aria-hidden="true">★ </span>RAG quality gates<span class="n-sr-only"> (core)</span></li><li class="n-chip n-chip--core"><span aria-hidden="true">★ </span>MLflow evals<span class="n-sr-only"> (core)</span></li><li class="n-chip n-chip--core"><span aria-hidden="true">★ </span>NeMo Guardrails<span class="n-sr-only"> (core)</span></li><li class="n-chip">Human-in-the-loop (HITL)</li><li class="n-chip">Langfuse</li></ul>
+        </div>
+        <div class="n-skill-group">
+          <h3 class="n-skill-label">Workflow Orchestration &amp; Lineage</h3>
+          <ul class="n-chips"><li class="n-chip n-chip--core"><span aria-hidden="true">★ </span>Apache Airflow 3<span class="n-sr-only"> (core)</span></li><li class="n-chip n-chip--core"><span aria-hidden="true">★ </span>Cosmos<span class="n-sr-only"> (core)</span></li><li class="n-chip">Astro</li><li class="n-chip">OpenLineage</li><li class="n-chip">Azure Data Factory</li></ul>
+        </div>
+        <div class="n-skill-group">
+          <h3 class="n-skill-label">Data Processing &amp; Transformation</h3>
+          <ul class="n-chips"><li class="n-chip n-chip--core"><span aria-hidden="true">★ </span>Databricks / PySpark<span class="n-sr-only"> (core)</span></li><li class="n-chip n-chip--core"><span aria-hidden="true">★ </span>dbt<span class="n-sr-only"> (core)</span></li><li class="n-chip">Pandas</li><li class="n-chip">DuckDB</li><li class="n-chip">MotherDuck</li></ul>
+        </div>
+        <div class="n-skill-group">
+          <h3 class="n-skill-label">Storage Formats &amp; Data Modeling</h3>
+          <ul class="n-chips"><li class="n-chip">Delta Lake</li><li class="n-chip">Parquet</li><li class="n-chip">Star schema</li><li class="n-chip">Medallion architecture</li><li class="n-chip">SCDs</li></ul>
+        </div>
+        <div class="n-skill-group">
+          <h3 class="n-skill-label">Languages &amp; Backend</h3>
+          <ul class="n-chips"><li class="n-chip n-chip--core"><span aria-hidden="true">★ </span>Python<span class="n-sr-only"> (core)</span></li><li class="n-chip n-chip--core"><span aria-hidden="true">★ </span>SQL<span class="n-sr-only"> (core)</span></li><li class="n-chip n-chip--core"><span aria-hidden="true">★ </span>FastAPI<span class="n-sr-only"> (core)</span></li><li class="n-chip">Java</li></ul>
+        </div>
+        <div class="n-skill-group">
+          <h3 class="n-skill-label">Cloud Platforms</h3>
+          <ul class="n-chips"><li class="n-chip n-chip--core"><span aria-hidden="true">★ </span>AWS<span class="n-sr-only"> (core)</span></li><li class="n-chip n-chip--core"><span aria-hidden="true">★ </span>GCP<span class="n-sr-only"> (core)</span></li><li class="n-chip n-chip--core"><span aria-hidden="true">★ </span>Azure<span class="n-sr-only"> (core)</span></li></ul>
+        </div>
+        <div class="n-skill-group">
+          <h3 class="n-skill-label">DevOps &amp; Infrastructure</h3>
+          <ul class="n-chips"><li class="n-chip n-chip--core"><span aria-hidden="true">★ </span>Docker<span class="n-sr-only"> (core)</span></li><li class="n-chip n-chip--core"><span aria-hidden="true">★ </span>Kubernetes<span class="n-sr-only"> (core)</span></li><li class="n-chip n-chip--core"><span aria-hidden="true">★ </span>CI/CD<span class="n-sr-only"> (core)</span></li><li class="n-chip">GitHub Actions</li><li class="n-chip">Terraform</li></ul>
+        </div>
+        <div class="n-skill-group">
+          <h3 class="n-skill-label">Analytics, BI &amp; App Layer</h3>
+          <ul class="n-chips"><li class="n-chip">Apache Superset</li><li class="n-chip">Streamlit</li><li class="n-chip">NLTK</li><li class="n-chip">TextBlob</li><li class="n-chip">yFinance</li><li class="n-chip">Slack</li></ul>
+        </div>
+        <div class="n-skill-group n-skill-past">
+          <h3 class="n-skill-label">Test Automation <span class="n-exp-badge">Earlier career</span></h3>
+          <ul class="n-chips"><li class="n-chip">Selenium</li><li class="n-chip">Appium</li><li class="n-chip">BrowserStack</li><li class="n-chip">Service virtualization</li></ul>
         </div>
       </div>
     </section>
