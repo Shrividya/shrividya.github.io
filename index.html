@@ -50,7 +50,7 @@ last_modified_at: 2026-11-24
     <div class="dag-meta">
       <div class="dag-meta-item">Schedule: <span>@yearly</span></div>
       <div class="dag-meta-item">Owner: <span>{{ site.author.name | downcase | replace: ' ', '.' }}</span></div>
-      <div class="dag-meta-item">Last Run: <span>2025-11-01 ✓ success</span></div>
+      <div class="dag-meta-item">Last Run: <span>2026-09-01 ✓ success</span></div>
       <div class="dag-meta-item">Location: <span>Alpharetta, GA 🇺🇸 (Atlanta metro, since Sep 2026)</span></div>
       <div class="dag-meta-item">Tags: <span>data-engineering, ai, airflow, career</span></div>
     </div>
@@ -65,10 +65,10 @@ last_modified_at: 2026-11-24
   <div class="af-body">
     <aside class="af-sidebar">
       <div class="sidebar-label">DAG Runs</div>
-      <div class="run-item" onclick="showStage(0)" id="run0"><div class="run-year">2014–2020</div><div class="run-company">TCS · KPMG · CBA</div><div class="run-state"><div class="run-dot" style="background:#00b452;"></div><span class="run-label" style="color:#00b452;">success</span></div></div>
+      <div class="run-item" onclick="showStage(0)" id="run0"><div class="run-year">2014–2022</div><div class="run-company">TCS · KPMG · CBA</div><div class="run-state"><div class="run-dot" style="background:#00b452;"></div><span class="run-label" style="color:#00b452;">success</span></div></div>
       <div class="run-item" onclick="showStage(1)" id="run1"><div class="run-year">2022–2025</div><div class="run-company">Astronomer</div><div class="run-state"><div class="run-dot" style="background:#00b452;"></div><span class="run-label" style="color:#00b452;">success</span></div></div>
       <div class="run-item" onclick="showStage(1)" id="run2"><div class="run-year">2026–now</div><div class="run-company">Apache OSS</div><div class="run-state"><div class="run-dot" style="background:#017cee;"></div><span class="run-label" style="color:#017cee;">running</span></div></div>
-      <div class="run-item" onclick="showStage(2)" id="run3"><div class="run-year">2024–2026</div><div class="run-company">Certs</div><div class="run-state"><div class="run-dot" style="background:#00b452;"></div><span class="run-label" style="color:#00b452;">success</span></div></div>
+      <div class="run-item" onclick="showStage(2)" id="run3"><div class="run-year">2018–2026</div><div class="run-company">Certs</div><div class="run-state"><div class="run-dot" style="background:#00b452;"></div><span class="run-label" style="color:#00b452;">success</span></div></div>
       <div class="run-item" onclick="showStage(3)" id="run4"><div class="run-year">AI / RAG</div><div class="run-company">Projects</div><div class="run-state"><div class="run-dot" style="background:#017cee;"></div><span class="run-label" style="color:#017cee;">running</span></div></div>
       <div class="run-item" onclick="showStage(4)" id="run5"><div class="run-year">Community</div><div class="run-company">Serve layer</div><div class="run-state"><div class="run-dot" style="background:#017cee;"></div><span class="run-label" style="color:#017cee;">running</span></div></div>
       <div class="run-item" onclick="showStage(5)" id="run6"><div class="run-year">Gallery</div><div class="run-company">Media &amp; Talks</div><div class="run-state"><div class="run-dot" style="background:#017cee;"></div><span class="run-label" style="color:#017cee;">running</span></div></div>
@@ -96,13 +96,13 @@ last_modified_at: 2026-11-24
         <div class="log-box">
           <span class="log-line"><span class="log-ts">[2014-06-01]</span> <span class="log-info">INFO</span> TCS joined — Bengaluru, IN → Sydney, AU</span>
           <span class="log-line"><span class="log-ts">[2016-06-01]</span> <span class="log-ok">INFO</span> Promoted: ASE Trainee → IT Analyst</span>
-          <span class="log-line"><span class="log-ts">[2020-04-01]</span> <span class="log-warn">INFO</span> KPMG transition — Automation Specialist</span>
+          <span class="log-line"><span class="log-ts">[2020-05-18]</span> <span class="log-warn">INFO</span> KPMG joined — Automation Specialist</span>
           <span class="log-line"><span class="log-ts">[2021-05-01]</span> <span class="log-ok">INFO</span> CBA onboarded — Core Payments Data</span>
           <span class="log-line"><span class="log-ts">[2022-02-01]</span> <span class="log-ok">INFO</span> Task complete. Duration: 8 yrs. Exit code: 0</span>
         </div>
         <div class="stat-row">
           <div class="stat"><div class="sv">8+</div><div class="sl">Yrs SDET</div></div>
-          <div class="stat"><div class="sv">4</div><div class="sl">Companies</div></div>
+          <div class="stat"><div class="sv">3</div><div class="sl">Companies</div></div>
           <div class="stat"><div class="sv">50%</div><div class="sl">Effort ↓ TCS</div></div>
           <div class="stat"><div class="sv">95%</div><div class="sl">Coverage CBA</div></div>
         </div>
@@ -111,9 +111,9 @@ last_modified_at: 2026-11-24
           <thead><tr><th>Run ID</th><th>Company</th><th>Role & Stack</th><th>Dur</th><th>State</th></tr></thead>
           <tbody>
             <tr style="cursor:pointer;" onclick="openCertModal()"><td><span class="run-id">manual__2014-02-01</span></td><td>Internship at MCF, Hassan <span class="award-chip" style="cursor:pointer;">📜 Certificate</span></td><td style="font-size:0.72rem;color:#8b949e;">ISRO — Master Control Facility · Automatic Weather Storage Analysis &amp; Display System</td><td><span class="ti-dur">4 mo</span></td><td><span class="ti-state s-success">● success</span></td></tr>
-            <tr><td><span class="run-id">manual__2014-06-01</span></td><td>TCS <span class="award-chip">🏅 ×5</span></td><td style="font-size:0.72rem;color:#8b949e;">SE / IT Analyst · Sydney & Bengaluru · Banking & Finance · CI/CD · SQL · Selenium · Java · Python</td><td><span class="ti-dur">6 yrs</span></td><td><span class="ti-state s-success">● success</span></td></tr>
-            <tr><td><span class="run-id">manual__2020-05-01</span></td><td>KPMG India</td><td style="font-size:0.72rem;color:#8b949e;">Automation Specialist · SAP S/4 HANA · BrowserStack · Appium · 4+ teams</td><td><span class="ti-dur">1 yr</span></td><td><span class="ti-state s-success">● success</span></td></tr>
-            <tr><td><span class="run-id">manual__2021-05-01</span></td><td>CBA <span class="award-chip">🏅 Best Partner</span></td><td style="font-size:0.72rem;color:#8b949e;">Sr Test Automation — Core Payments · 95% coverage · microservices</td><td><span class="ti-dur">9 mo</span></td><td><span class="ti-state s-success">● success</span></td></tr>
+            <tr><td><span class="run-id">manual__2014-06-01</span></td><td>TCS <span class="award-chip">🏅 ×6</span></td><td style="font-size:0.72rem;color:#8b949e;">SE / IT Analyst · Sydney & Bengaluru · Banking & Finance · CI/CD · SQL · Selenium · Java · Python</td><td><span class="ti-dur">6 yrs</span></td><td><span class="ti-state s-success">● success</span></td></tr>
+            <tr><td><span class="run-id">manual__2020-05-18</span></td><td>KPMG India</td><td style="font-size:0.72rem;color:#8b949e;">Automation Specialist · SAP S/4 HANA · BrowserStack · Appium · 4+ teams</td><td><span class="ti-dur">1 yr</span></td><td><span class="ti-state s-success">● success</span></td></tr>
+            <tr><td><span class="run-id">manual__2021-05-01</span></td><td>CBA <span class="award-chip">🏅 Best Partner</span></td><td style="font-size:0.72rem;color:#8b949e;">Sr Test Automation — Core Payments · 95% coverage · microservices</td><td><span class="ti-dur">10 mo</span></td><td><span class="ti-state s-success">● success</span></td></tr>
           </tbody>
         </table>
       </div>
@@ -150,7 +150,7 @@ last_modified_at: 2026-11-24
 
       <div class="stage-panel" id="stage2">
         <div class="sh">validate_certs_oss &nbsp;<span class="state-pill s-success" style="font-size:0.55rem;">● success</span></div>
-        <div class="stage-header"><span class="stage-icon">✅</span><div><div class="stage-title">VALIDATE — Certifications & Recognition</div><div class="stage-sub">14 certifications, Apache Airflow Champion, 7 merged OSS PRs — all checks passed</div></div></div>
+        <div class="stage-header"><span class="stage-icon">✅</span><div><div class="stage-title">VALIDATE — Certifications & Recognition</div><div class="stage-sub">{{ site.data.certifications | size }} certifications, Apache Airflow Champion, 7 merged OSS PRs — all checks passed</div></div></div>
         <div class="log-box">
           <span class="log-line"><span class="log-ts">[2025-03-01]</span> <span class="log-ok">PASS</span> Airflow 2 Fundamentals — Astronomer ✓</span>
           <span class="log-line"><span class="log-ts">[2025-06-01]</span> <span class="log-ok">PASS</span> AWS Cloud Practitioner ✓ · Airflow 3 Fundamentals ✓</span>
@@ -424,7 +424,7 @@ last_modified_at: 2026-11-24
         <div class="n-exp-card">
           <div class="n-exp-tl"><div class="n-exp-dot"></div></div>
           <div class="n-exp-body">
-            <div class="n-exp-co">Earlier <span class="n-exp-badge n-exp-badge-amber">🏅 Best Partner · 5× TCS awards</span></div>
+            <div class="n-exp-co">Earlier <span class="n-exp-badge n-exp-badge-amber">🏅 Best Partner · 6× TCS awards</span></div>
             <div class="n-exp-role">Senior Automation Engineer — TCS, KPMG India, Commonwealth Bank of Australia</div>
             <div class="n-exp-dt">2014 – 2022 · Bengaluru &amp; Sydney</div>
           </div>
@@ -451,7 +451,7 @@ last_modified_at: 2026-11-24
     <section class="n-section" id="ns-writing">
       <div class="n-section-hd">
         <h2 class="n-section-title">Technical Writing</h2>
-        <a class="n-section-cta" href="/writing/" data-goatcounter-click="home-all-articles">See all {{ site.data.articles | size }} articles <span>→</span></a>
+        <a class="n-section-cta" href="/writing/" data-goatcounter-click="home-all-articles">See selected articles <span>→</span></a>
       </div>
       <div class="n-art-grid">
         {% for article in site.data.articles limit:4 %}
