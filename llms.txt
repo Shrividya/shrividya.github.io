@@ -43,7 +43,7 @@ sitemap: false
 - Community: Chapter Lead of Women in Data Atlanta (since November 2026); Chapter Director of Women in Big Data, Atlanta (since October 2026); former Chapter Lead of Women in Data New Jersey (March 2026 to November 2026); volunteer AI Implementation Engineer at AI Engine Labs (Women Applying AI).
 - Editing: editor for the IIP Series (https://iipseries.org/) and for Medium publications including Python in Plain English, AI in Plain English and Stackademic.
 - Writing: 30+ published technical articles on Apache Airflow, RAG, AI agents and data engineering.
-- Mentorship: 5.0 rating across 11 reviews and 20 bookings on Topmate.
+- Mentorship: {{ site.data.topmate.rating }} rating across {{ site.data.topmate.ratings }} reviews and {{ site.data.topmate.bookings }} bookings on Topmate.
 - Collaborations: Expert Mentor, Data & AI on Ediso.ai for 1:1 learning and corporate engagements ({{ site.author.ediso }}){% unless site.data.learning_paths.draft %}; Data engineering and AI engineering learning paths curated with {{ site.data.learning_paths.partner.label }}{% endunless %}.
 - Site analytics: anonymous, cookie-free visit counts (GoatCounter); no personal data is collected.
 - Availability: open to full-time Senior Applied AI Engineer, Generative AI, AI Platform and Forward Deployed Engineer roles; authorized to work in the US (H4 EAD); also freelance work and Apache Airflow consulting.

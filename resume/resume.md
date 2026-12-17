@@ -40,7 +40,7 @@ Senior Applied AI Engineer building agentic workflows, RAG systems and agent too
 *Self-employed | Remote, United States*
 
 - Scope ambiguous client problems and deliver end-to-end RAG pipelines and orchestrated AI/data workflows via Topmate, with validation checks and failure handling for production reliability.
-- Mentor engineers on data and AI architectures and production debugging (Ediso.ai Founding Expert Spotlight; Topmate 5.0 rating across 11 reviews).
+- Mentor engineers on data and AI architectures and production debugging (Ediso.ai Founding Expert Spotlight; Topmate 5.0 rating across 13 reviews).
 
 ### Apache Airflow Champion & Open Source Contributor | Jan 2026 – Present
 *The Apache Software Foundation | Remote*

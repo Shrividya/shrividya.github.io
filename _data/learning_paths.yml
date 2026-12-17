@@ -114,7 +114,7 @@ collab:
     - { text: "30+ technical articles", url: "/writing/" }
     - { text: "Conference and meetup talks", url: "/events/" }
     - { text: "Women in Data bootcamps", url: "/community/" }
-    - { text: "5.0 mentoring rating · 11 reviews", url: "https://topmate.io/shrividya_hegde" }
+    - { text: "5.0 mentoring rating · 13 reviews", url: "https://topmate.io/shrividya_hegde" }
   process:
     - { title: "Scope", desc: "Audience, outcomes and format." }
     - { title: "Outline & build", desc: "Curriculum, examples and exercises, reviewed with you." }

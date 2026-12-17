@@ -1,0 +1,11 @@
+# Topmate mentoring stats.
+# Update the numbers by hand from https://topmate.io/shrividya_hegde
+# (later: a manual-run workflow may write this file).
+# Shown on: index.html (stat tile, experience bullet),
+#           services.html, llms.txt.
+# NOT read from here (edit by hand): _data/learning_paths.yml, resume/resume.md.
+rating: "5.0"
+ratings: 13
+bookings: 30
+url: "https://topmate.io/shrividya_hegde"
+
