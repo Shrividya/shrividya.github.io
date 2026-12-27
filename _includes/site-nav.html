@@ -9,10 +9,10 @@
       {%- endfor %}
       {%- if include.home %}
       <button class="site-nav-alt" type="button" onclick="switchTheme('airflow')" title="See my career as an Airflow DAG" data-goatcounter-click="nav-airflow-view">DAG view</button>
-      <button class="dark-toggle js-dark-toggle" type="button" onclick="toggleDark()" aria-label="Toggle light/dark mode"><svg class="ic" aria-hidden="true"><use href="#i-moon"/></svg></button>
+      <button class="dark-toggle js-dark-toggle" type="button" onclick="toggleDark()" aria-label="Toggle light/dark mode">{% include theme-icons.html %}</button>
       {%- endif %}
       {%- unless include.toggle == false %}
-      <button class="dark-toggle" onclick="toggleDark()" id="dark-toggle" aria-label="Toggle light/dark mode">🌙</button>
+      <button class="dark-toggle" onclick="toggleDark()" id="dark-toggle" aria-label="Toggle light/dark mode">{% include theme-icons.html %}</button>
       {%- endunless %}
     </div>
   </div>

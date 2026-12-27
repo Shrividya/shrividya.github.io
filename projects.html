@@ -3,7 +3,7 @@ layout: null
 permalink: /projects/
 title: "Generative AI, RAG & Data Engineering Projects"
 description: "Open-source and portfolio projects by Shrividya Hegde: RAG pipelines, Airflow DAGs, LLM tooling, MLOps and data engineering."
-last_modified_at: 2026-11-24
+last_modified_at: 2026-12-27
 ---
 <!DOCTYPE html>
 <html lang="en" data-theme="dark">
@@ -77,17 +77,6 @@ last_modified_at: 2026-11-24
 
 <footer class="n-footer">⭐ From <a href="https://github.com/{{ site.author.github }}">{{ site.author.name }}</a> with ❤️ &nbsp;·&nbsp; {{ site.url | remove: 'https://' }} &nbsp;·&nbsp; {% include copyright.html %}</footer>
 
-<script>
-function toggleDark() {
-  const curr = document.documentElement.getAttribute('data-theme');
-  const next = curr === 'dark' ? 'light' : 'dark';
-  document.documentElement.setAttribute('data-theme', next);
-  localStorage.setItem('theme', next);
-  document.getElementById('dark-toggle').textContent = next === 'dark' ? '🌙' : '☀️';
-}
-const _s = localStorage.getItem('theme');
-if (_s) { document.documentElement.setAttribute('data-theme', _s); document.getElementById('dark-toggle').textContent = _s === 'dark' ? '🌙' : '☀️'; }
-</script>
 {% include site-extras.html %}
 </body>
 </html>

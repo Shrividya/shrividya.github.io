@@ -178,20 +178,6 @@ last_modified_at: 2026-11-24
 
 <footer class="n-footer">⭐ From <a href="https://github.com/{{ site.author.github }}">{{ site.author.name }}</a> with ❤️ &nbsp;·&nbsp; {{ site.url | remove: 'https://' }} &nbsp;·&nbsp; {% include copyright.html %}</footer>
 
-<script>
-function toggleDark() {
-  const curr = document.documentElement.getAttribute('data-theme');
-  const next = curr === 'dark' ? 'light' : 'dark';
-  document.documentElement.setAttribute('data-theme', next);
-  localStorage.setItem('theme', next);
-  document.getElementById('dark-toggle').textContent = next === 'dark' ? '🌙' : '☀️';
-}
-const _savedTheme = localStorage.getItem('theme');
-if (_savedTheme) {
-  document.documentElement.setAttribute('data-theme', _savedTheme);
-  document.getElementById('dark-toggle').textContent = _savedTheme === 'dark' ? '🌙' : '☀️';
-}
-</script>
 {% include site-extras.html %}
 </body>
 </html>

@@ -1342,6 +1342,7 @@ a.n-gcard { text-decoration: none; }
 }
 .dark-toggle { display: inline-flex; align-items: center; margin-left: 0; color: var(--text-muted); }
 .dark-toggle .ic { width: 1rem; height: 1rem; }
+[data-theme="dark"] .ic-moon, [data-theme="light"] .ic-sun { display: none; }
 .dark-toggle:hover { color: var(--accent-af); }
 .eb-bolt { display: inline-flex; }
 .n-badge { display: inline-flex; align-items: center; gap: 0.35rem; }

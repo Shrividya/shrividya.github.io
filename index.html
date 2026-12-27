@@ -14,7 +14,7 @@ last_modified_at: 2026-11-24
   </button>
   <button class="back-btn" id="back-btn" onclick="switchTheme('airflow')">Try the Airflow view →</button>
   <div class="bar-actions">
-    <button class="dark-toggle" id="dark-toggle" onclick="toggleDark()" title="Toggle light/dark mode" aria-label="Toggle light/dark mode"><svg class="ic" aria-hidden="true"><use href="#i-moon"/></svg></button>
+    <button class="dark-toggle" id="dark-toggle" onclick="toggleDark()" title="Toggle light/dark mode" aria-label="Toggle light/dark mode">{% include theme-icons.html %}</button>
   </div>
 </div>
 
@@ -195,7 +195,7 @@ last_modified_at: 2026-11-24
         </div>
         <div class="sh">Featured Projects</div>
         <div class="proj-grid">
-          {% for project in site.data.projects %}
+          {% for project in site.data.projects %}{% if project.hide_in_dag %}{% continue %}{% endif %}
           <div class="pcard"><span class="ptag">{{ project.tag }}</span><div class="ptitle">{{ project.title }}</div><div class="pdesc">{{ project.description | truncate: 120 }}</div><div class="pstack">{{ project.stack }}</div><a class="plink" href="{{ project.link }}" target="_blank" rel="noopener noreferrer">{{ project.link_label }}</a></div>
           {% endfor %}
         </div>
@@ -352,7 +352,7 @@ last_modified_at: 2026-11-24
       <div class="n-match">
         <div class="n-match-row">
           <div class="n-match-k">Agentic workflows</div>
-          <div class="n-match-v"><strong>Agentic Pipeline Reliability:</strong> a self-healing Airflow 3 pipeline where an LLM agent triages data-contract failures and proposes SQL fixes, verified by deterministic code. <a href="https://github.com/Shrividya/Agentic-Pipeline-Reliability" target="_blank" rel="noopener noreferrer">GitHub →</a> Also <strong>DuckDB Data Analyst Agent</strong> (Claude API, SQL evals) <a href="https://github.com/Shrividya/duckdbAgents" target="_blank" rel="noopener noreferrer">GitHub →</a>. Claude Agent SDK, MCP and tool-calling gateways.</div>
+          <div class="n-match-v"><strong>Agentic Pipeline Reliability:</strong> a self-healing Airflow 3 pipeline where an LLM agent triages data-contract failures and proposes SQL fixes, verified by deterministic code. <a href="https://github.com/Shrividya/Agentic-Pipeline-Reliability" target="_blank" rel="noopener noreferrer">GitHub →</a> Also <strong>Proactive POS Fraud Detection</strong> (simulated data): two Claude agents on a Kafka stream block compromised cards before the cash-out, within capped limits. <a href="https://github.com/Shrividya/ProactiveFraudDetection" target="_blank" rel="noopener noreferrer">GitHub →</a> Claude Agent SDK, MCP and tool-calling gateways.</div>
         </div>
         <div class="n-match-row">
           <div class="n-match-k">RAG systems</div>
@@ -368,7 +368,7 @@ last_modified_at: 2026-11-24
         </div>
         <div class="n-match-row">
           <div class="n-match-k">Airflow</div>
-          <div class="n-match-v">Apache Airflow Champion, 7 merged PRs, Airflow 3 regression testing and release gating for Astro Observe. Airflow 3 deferred triage DAGs and MLflow logging in Agentic Pipeline Reliability. Talks on orchestrating and testing RAG pipelines, and self-healing pipelines.</div>
+          <div class="n-match-v">Apache Airflow Champion, 7 merged PRs, Airflow 3 regression testing and release gating for Astro Observe. Airflow 3 deferred triage DAGs and MLflow logging in Agentic Pipeline Reliability. Built a <strong>DAG anti-pattern checker</strong> for the command line and CI. <a href="https://github.com/Shrividya/airflow-dag-anti-pattern-checker" target="_blank" rel="noopener noreferrer">GitHub →</a> Talks on orchestrating and testing RAG pipelines, and self-healing pipelines.</div>
         </div>
       </div>
     </section>
@@ -675,19 +675,6 @@ if (localStorage.getItem('af_hint_dismissed')) {
   const banner = document.getElementById('af-hint-banner');
   if (banner) banner.style.display = 'none';
 }
-
-const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-let isDark = localStorage.getItem("theme") ? localStorage.getItem("theme") === "dark" : prefersDark;
-function applyTheme() {
-  document.documentElement.setAttribute("data-theme", isDark ? "dark" : "light");
-  document.querySelectorAll("#dark-toggle, .js-dark-toggle").forEach(function (b) { b.innerHTML = '<svg class="ic" aria-hidden="true"><use href="#i-' + (isDark ? 'sun' : 'moon') + '"/></svg>'; });
-}
-function toggleDark() {
-  isDark = !isDark;
-  localStorage.setItem("theme", isDark ? "dark" : "light");
-  applyTheme();
-}
-applyTheme();
 
 let _nAnimInited = false;
 function initNormalAnimations() {

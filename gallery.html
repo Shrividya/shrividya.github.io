@@ -35,10 +35,12 @@ last_modified_at: 2026-11-24
     .pg-tile {
       width: clamp(160px, 22vw, 260px);
       cursor: pointer; position: relative;
+      display: block; padding: 0; border: 0; background: none; font: inherit; color: inherit;
     }
+    .pg-tile:focus-visible { outline: 3px solid var(--accent-n); outline-offset: 6px; border-radius: 8px; }
 
     .pg-tile-frame {
-      position: relative; width: 100%; aspect-ratio: 4 / 3;
+      display: block; position: relative; width: 100%; aspect-ratio: 4 / 3;
       overflow: hidden; border-radius: 8px;
       box-shadow: 0 10px 26px rgba(0,0,0,0.28);
     }
@@ -63,7 +65,7 @@ last_modified_at: 2026-11-24
       .pg-kb { animation: none !important; }
     }
 
-    .pg-thumbwrap { position: relative; width: 100%; height: 100%; }
+    .pg-thumbwrap { display: block; position: relative; width: 100%; height: 100%; }
     .pg-play {
       position: absolute; inset: 0; border-radius: 8px;
       display: flex; align-items: center; justify-content: center;
@@ -71,7 +73,7 @@ last_modified_at: 2026-11-24
       text-shadow: 0 2px 6px rgba(0,0,0,0.5);
     }
 
-    .pg-stack { position: relative; width: 100%; padding-top: 70%; }
+    .pg-stack { display: block; position: relative; width: 100%; padding-top: 70%; }
     .pg-stack img {
       position: absolute; top: 0; left: 0; width: 100%; height: 100%;
       object-fit: cover; border-radius: 6px;
@@ -90,7 +92,7 @@ last_modified_at: 2026-11-24
       box-shadow: 0 2px 6px rgba(0,0,0,0.3);
     }
     .pg-tile-label {
-      text-align: center; font-family: 'Caveat', cursive; font-size: 1.1rem;
+      display: block; text-align: center; font-family: 'Caveat', cursive; font-size: 1.1rem;
       color: var(--text-muted); margin-top: 0.6rem;
     }
 
@@ -98,14 +100,18 @@ last_modified_at: 2026-11-24
       .pg-grid { gap: 1.6rem 1.2rem; }
     }
 
-    .pg-modal { position: fixed; inset: 0; z-index: 1000; display: none; }
-    .pg-modal.open { display: block; }
+    .pg-modal {
+      position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none;
+      margin: 0; padding: 0; border: 0; background: none; color: inherit; overflow: hidden;
+    }
+    .pg-modal::backdrop { background: none; }
+    .pg-modal button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
     .pg-modal-backdrop {
       position: absolute; inset: 0; background: rgba(0,0,0,0.78);
       backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
       opacity: 0; transition: opacity 0.4s ease;
     }
-    .pg-modal.open .pg-modal-backdrop { opacity: 1; }
+    .pg-modal[open] .pg-modal-backdrop { opacity: 1; }
 
     .pg-modal-card {
       position: fixed; border-radius: 10px; overflow: hidden;
@@ -129,14 +135,6 @@ last_modified_at: 2026-11-24
     .pg-modal-front img, .pg-modal-front video { width: 100%; height: 100%; object-fit: contain; display: block; background: #111; }
     .pg-embed-wrap { width: 100%; height: 100%; }
     .pg-embed-wrap iframe { width: 100%; height: 100%; border: 0; display: block; }
-
-    .pg-info-btn {
-      position: absolute; top: 0.6rem; right: 0.6rem; z-index: 2;
-      width: 2rem; height: 2rem; border-radius: 50%; border: none;
-      background: rgba(0,0,0,0.55); color: #fff; font-size: 1rem; cursor: pointer;
-      display: flex; align-items: center; justify-content: center;
-    }
-    .pg-info-btn:hover { background: rgba(0,0,0,0.75); }
 
     .pg-modal-back {
       transform: rotateY(180deg);
@@ -180,14 +178,15 @@ last_modified_at: 2026-11-24
     }
     .pg-watch:hover { opacity: 0.75; }
 
-    .pg-modal-close {
+    .pg-modal-close, .pg-modal-flip {
       position: fixed; top: 1.2rem; right: 1.4rem; z-index: 1002;
       width: 2.6rem; height: 2.6rem; border-radius: 50%; border: none;
       background: rgba(255,255,255,0.12); color: #fff; font-size: 1.2rem; cursor: pointer;
       display: flex; align-items: center; justify-content: center;
       backdrop-filter: blur(4px);
     }
-    .pg-modal-close:hover { background: rgba(255,255,255,0.25); }
+    .pg-modal-flip { right: 4.6rem; }
+    .pg-modal-close:hover, .pg-modal-flip:hover { background: rgba(255,255,255,0.25); }
 
     .pg-modal-nav {
       position: fixed; top: 50%; transform: translateY(-50%); z-index: 1002;
@@ -211,7 +210,7 @@ last_modified_at: 2026-11-24
     }
     .pg-thumb {
       width: 3.2rem; height: 3.2rem; border-radius: 6px; overflow: hidden; cursor: pointer;
-      flex: none; opacity: 0.55; border: 2px solid transparent; transition: opacity 0.2s, border-color 0.2s;
+      flex: none; padding: 0; background: none; opacity: 0.55; border: 2px solid transparent; transition: opacity 0.2s, border-color 0.2s;
     }
     .pg-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .pg-thumb.active { opacity: 1; border-color: var(--accent-n, #c0392b); }
@@ -235,41 +234,42 @@ last_modified_at: 2026-11-24
 
   <div class="pg-grid" id="pgGrid">
     {% for photo in site.data.gallery %}
-    <div class="pg-tile" onclick="openModal({{ forloop.index0 }}, this)">
+    <button type="button" class="pg-tile" onclick="openModal({{ forloop.index0 }}, this)" aria-haspopup="dialog" aria-label="{{ photo.alt | default: photo.title | escape }}{% if photo.type == 'group' %}, {{ photo.items.size }} photos{% endif %}">
       {% if photo.type == 'group' %}
-        <div class="pg-stack">
+        <span class="pg-stack">
           {% for cover in photo.covers %}
             <img src="/assets/images/gallery/thumbs/{{ cover }}" alt="{{ photo.alt | default: photo.title }}" loading="lazy">
           {% endfor %}
-          <div class="pg-badge">×{{ photo.items.size }}</div>
-        </div>
-        <div class="pg-tile-label">{{ photo.title }}</div>
+          <span class="pg-badge">×{{ photo.items.size }}</span>
+        </span>
+        <span class="pg-tile-label">{{ photo.title }}</span>
       {% elsif photo.type == 'video' %}
-        <div class="pg-tile-frame">
+        <span class="pg-tile-frame">
           <video class="pg-lazyvid" src="/assets/videos/gallery/{{ photo.file }}" poster="/assets/videos/gallery/{{ photo.file | replace: '.mp4', '-poster.webp' }}" preload="none" muted loop playsinline></video>
-        </div>
+        </span>
       {% elsif photo.type == 'embed' %}
-        <div class="pg-tile-frame">
-          <div class="pg-thumbwrap">
+        <span class="pg-tile-frame">
+          <span class="pg-thumbwrap">
             <img class="pg-kb" src="https://img.youtube.com/vi/{{ photo.youtube }}/hqdefault.jpg" alt="{{ photo.alt | default: photo.title }}" loading="lazy">
-            <div class="pg-play">▶</div>
-          </div>
-        </div>
+            <span class="pg-play">▶</span>
+          </span>
+        </span>
       {% else %}
-        <div class="pg-tile-frame">
+        <span class="pg-tile-frame">
           <img class="pg-kb" src="/assets/images/gallery/thumbs/{{ photo.file }}" alt="{{ photo.alt | default: photo.title }}" loading="lazy">
-        </div>
+        </span>
       {% endif %}
-    </div>
+    </button>
     {% endfor %}
   </div>
   {% include explore-next.html %}
 </div>
 <footer class="n-footer">{% include copyright.html %}</footer>
 
-<div class="pg-modal" id="pgModal">
+<dialog class="pg-modal" id="pgModal">
   <div class="pg-modal-backdrop" onclick="closeModal()"></div>
   <button class="pg-modal-close" onclick="closeModal()" aria-label="Close">✕</button>
+  <button class="pg-modal-flip" id="pgFlip" onclick="toggleFlip()" aria-label="Show details" title="Details" aria-pressed="false">ⓘ</button>
   <button class="pg-modal-nav" id="pgPrev" onclick="prevItem(event)" aria-label="Previous">‹</button>
   <button class="pg-modal-nav" id="pgNext" onclick="nextItem(event)" aria-label="Next">›</button>
   <div class="pg-modal-card" id="pgCard">
@@ -280,7 +280,7 @@ last_modified_at: 2026-11-24
   </div>
   <div class="pg-modal-counter" id="pgCounter"></div>
   <div class="pg-modal-thumbs" id="pgThumbs"></div>
-</div>
+</dialog>
 
 <script>
 const GALLERY = {{ site.data.gallery | jsonify }};
@@ -296,6 +296,7 @@ const front = document.getElementById('pgFront');
 const back = document.getElementById('pgBack');
 const thumbsEl = document.getElementById('pgThumbs');
 const counterEl = document.getElementById('pgCounter');
+const flipBtn = document.getElementById('pgFlip');
 const prevBtn = document.getElementById('pgPrev');
 const nextBtn = document.getElementById('pgNext');
 
@@ -324,13 +325,20 @@ function backHTML(photo, title, sub, groupNote) {
     (groupNote ? '<div class="pg-group-name">' + groupNote + '</div>' : '');
 }
 
-function toggleFlip() {
-  flipped = !flipped;
-  card.classList.toggle('flipped', flipped);
+function setFlipped(on) {
+  flipped = on;
+  card.classList.toggle('flipped', on);
+  front.inert = on;
+  back.inert = !on;
+  flipBtn.setAttribute('aria-pressed', on);
 }
+function toggleFlip() { setFlipped(!flipped); }
 
 function renderCard() {
   const photo = GALLERY[curIndex];
+  const onThumb = thumbsEl.contains(document.activeElement);
+  setFlipped(false);
+  modal.setAttribute('aria-label', photo.title);
   front.innerHTML = '';
   back.innerHTML = '';
   thumbsEl.innerHTML = '';
@@ -349,30 +357,31 @@ function renderCard() {
     prevBtn.style.display = 'flex';
     nextBtn.style.display = 'flex';
     photo.items.forEach((gi, idx) => {
-      const th = document.createElement('div');
+      const th = document.createElement('button');
+      th.type = 'button';
+      th.setAttribute('aria-label', gi.title);
+      if (idx === curItem) th.setAttribute('aria-current', 'true');
       th.className = 'pg-thumb' + (idx === curItem ? ' active' : '');
       const tf = gi.file || photo.covers[idx % photo.covers.length];
-      th.innerHTML = '<img src="' + IMG_BASE + 'thumbs/' + tf + '" alt="' + gi.title + '" loading="lazy">';
+      th.innerHTML = '<img src="' + IMG_BASE + 'thumbs/' + tf + '" alt="" loading="lazy">';
       th.onclick = (e) => {
         e.stopPropagation();
-        curItem = idx; flipped = false;
-        card.classList.remove('flipped');
+        curItem = idx;
         renderCard();
         positionCenteredWhenReady(photo);
       };
       thumbsEl.appendChild(th);
     });
+    if (onThumb) thumbsEl.children[curItem].focus();
   } else if (photo.type === 'video') {
     front.innerHTML = '<video src="' + VID_BASE + photo.file + '" poster="' + VID_BASE + photo.file.replace('.mp4', '-poster.webp') + '" autoplay muted loop playsinline controls></video>';
     setupLoopingVideo(front.querySelector('video'));
     back.innerHTML = backHTML(photo, photo.title, photo.sub);
   } else if (photo.type === 'embed') {
-    front.innerHTML = '<div class="pg-embed-wrap"><iframe src="https://www.youtube.com/embed/' + photo.youtube + '?autoplay=1" allow="autoplay; encrypted-media" allowfullscreen></iframe></div>' +
-      '<button class="pg-info-btn" aria-label="Show info">ⓘ</button>';
+    front.innerHTML = '<div class="pg-embed-wrap"><iframe src="https://www.youtube.com/embed/' + photo.youtube + '?autoplay=1" allow="autoplay; encrypted-media" title="' + photo.title + '" allowfullscreen></iframe></div>';
     back.innerHTML = backHTML(photo, photo.title, photo.sub) +
       '<a class="pg-watch" href="https://www.youtube.com/watch?v=' + photo.youtube + '" target="_blank" rel="noopener">Watch on YouTube ↗</a>';
     front.onclick = null;
-    front.querySelector('.pg-info-btn').onclick = (e) => { e.stopPropagation(); toggleFlip(); };
   } else {
     front.innerHTML = '<img src="' + IMG_BASE + photo.file + '" alt="' + (photo.alt || photo.title) + '">';
     back.innerHTML = backHTML(photo, photo.title, photo.sub);
@@ -409,15 +418,14 @@ function positionCenteredWhenReady(photo) {
 }
 
 function openModal(i, originEl) {
-  curIndex = i; curItem = 0; flipped = false;
+  curIndex = i; curItem = 0;
   const photo = GALLERY[i];
   const rect = originEl.getBoundingClientRect();
 
   renderCard();
-  modal.classList.add('open');
+  modal.showModal();
   grid.classList.add('dim');
   document.body.style.overflow = 'hidden';
-  card.classList.remove('flipped');
 
   card.style.transition = 'none';
   card.style.left = rect.left + 'px';
@@ -433,21 +441,20 @@ function openModal(i, originEl) {
   });
 }
 
-function closeModal() {
-  modal.classList.remove('open');
+function closeModal() { modal.close(); }
+
+// Also runs when the browser closes the dialog on Escape
+modal.addEventListener('close', () => {
   grid.classList.remove('dim');
   document.body.style.overflow = '';
-  card.classList.remove('flipped');
   front.innerHTML = '';
   back.innerHTML = '';
-}
+});
 
 function prevItem(e) {
   e.stopPropagation();
   const photo = GALLERY[curIndex];
   curItem = (curItem - 1 + photo.items.length) % photo.items.length;
-  flipped = false;
-  card.classList.remove('flipped');
   renderCard();
   positionCenteredWhenReady(photo);
 }
@@ -456,25 +463,19 @@ function nextItem(e) {
   e.stopPropagation();
   const photo = GALLERY[curIndex];
   curItem = (curItem + 1) % photo.items.length;
-  flipped = false;
-  card.classList.remove('flipped');
   renderCard();
   positionCenteredWhenReady(photo);
 }
 
 document.addEventListener('keydown', (e) => {
-  if (!modal.classList.contains('open')) return;
-  if (e.key === 'Escape') closeModal();
+  if (!modal.open) return;
   if (e.key === 'ArrowLeft' && GALLERY[curIndex].type === 'group') prevItem(e);
   if (e.key === 'ArrowRight' && GALLERY[curIndex].type === 'group') nextItem(e);
 });
 
 window.addEventListener('resize', () => {
-  if (modal.classList.contains('open')) positionCentered(GALLERY[curIndex]);
+  if (modal.open) positionCentered(GALLERY[curIndex]);
 });
-
-const _s = localStorage.getItem('theme');
-if (_s) document.documentElement.setAttribute('data-theme', _s);
 
 (function () {
   var vids = document.querySelectorAll('.pg-lazyvid');

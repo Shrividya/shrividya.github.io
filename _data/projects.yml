@@ -8,6 +8,15 @@
   link_label: "GitHub →"
   case_study: "/projects/agentic-pipeline-reliability/"
 
+- title: "Proactive POS Fraud Detection"
+  tag: "Agents · Kafka · MLOps"
+  category: "AI & RAG"
+  description: "Real-time card-fraud demo on simulated point-of-sale transactions. An ML model scores each payment, and two Claude agents investigate uncertain cases and spot fraud rings, blocking cards before the cash-out. Guardrails cap automatic blocks and send the rest to a human, and Airflow retrains the model daily."
+  stack: "Kafka · Claude Haiku · MLflow · Airflow 3 · Streamlit · Docker"
+  link: "https://github.com/Shrividya/ProactiveFraudDetection"
+  link_label: "GitHub →"
+  hide_in_dag: true
+
 - title: "DuckDB Data Analyst Agent"
   tag: "Agents · Claude API"
   category: "AI & RAG"
@@ -15,6 +24,15 @@
   stack: "Python · Claude API · DuckDB · SQL · MotherDuck"
   link: "https://github.com/Shrividya/duckdbAgents"
   link_label: "GitHub →"
+
+- title: "Airflow DAG Anti-Pattern Checker"
+  tag: "Developer Tool · Airflow 3"
+  category: "Data Engineering & MLOps"
+  description: "Static analysis linter that catches Airflow DAG problems before production: database and API calls at module level, missing retries, hardcoded credentials and more. It explains each issue, suggests a fix, and can fail a CI build. Runs from the command line or a Streamlit UI, with no Airflow install needed."
+  stack: "Python · CLI · Streamlit · Ruff · GitHub Actions"
+  link: "https://github.com/Shrividya/airflow-dag-anti-pattern-checker"
+  link_label: "GitHub →"
+  hide_in_dag: true
 
 - title: "Article Insights NLP Pipeline"
   tag: "NLP · Airflow 3"

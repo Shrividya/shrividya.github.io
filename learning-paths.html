@@ -212,17 +212,6 @@ sitemap: false
 
 <footer class="n-footer">From <a href="https://github.com/{{ site.author.github }}">{{ site.author.name }}</a> with care &nbsp;·&nbsp; {{ site.url | remove: 'https://' }} &nbsp;·&nbsp; {% include copyright.html %}</footer>
 
-<script>
-function toggleDark() {
-  const curr = document.documentElement.getAttribute('data-theme');
-  const next = curr === 'dark' ? 'light' : 'dark';
-  document.documentElement.setAttribute('data-theme', next);
-  localStorage.setItem('theme', next);
-  document.getElementById('dark-toggle').textContent = next === 'dark' ? '🌙' : '☀️';
-}
-const _s = localStorage.getItem('theme');
-if (_s) { document.documentElement.setAttribute('data-theme', _s); document.getElementById('dark-toggle').textContent = _s === 'dark' ? '🌙' : '☀️'; }
-</script>
 <script src="{{ '/assets/js/learning-paths.js' | relative_url }}" defer></script>
 {% include site-extras.html %}
 </body>

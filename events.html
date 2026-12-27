@@ -90,21 +90,6 @@ last_modified_at: 2026-11-24
 </div>
 
 <script>
-function toggleDark() {
-  const curr = document.documentElement.getAttribute('data-theme');
-  const next = curr === 'dark' ? 'light' : 'dark';
-  document.documentElement.setAttribute('data-theme', next);
-  localStorage.setItem('theme', next);
-  document.getElementById('dark-toggle').textContent = next === 'dark' ? '🌙' : '☀️';
-}
-(function() {
-  const s = localStorage.getItem('theme');
-  if (s) {
-    document.documentElement.setAttribute('data-theme', s);
-    document.getElementById('dark-toggle').textContent = s === 'dark' ? '🌙' : '☀️';
-  }
-})();
-
 const TYPE_COLORS = {
   Speaking:   { bg: 'var(--accent-af-bg)', color: 'var(--accent-af)', border: 'var(--accent-af)' },
   Workshop:   { bg: 'var(--accent-n-bg)',  color: 'var(--accent-n)',  border: 'var(--accent-n)'  },
