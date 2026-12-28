@@ -3,7 +3,7 @@ layout: null
 permalink: /events/
 title: "Speaking Sessions, Workshops & Events on Apache Airflow and AI"
 description: "Upcoming and past talks, workshops and bootcamps by Shrividya Hegde on Apache Airflow, RAG pipelines, SQL, PySpark and data engineering — Airflow Summit, Airflow NYC Meetup, Women in Data NJ."
-last_modified_at: 2026-11-24
+last_modified_at: 2026-12-27
 ---
 <!DOCTYPE html>
 <html lang="en" data-theme="dark">
@@ -42,12 +42,23 @@ last_modified_at: 2026-11-24
     <div class="page-hero-sub">Speaking engagements, workshops, bootcamps, and community events</div>
   </div>
 
+  {%- comment -%}
+    Split at build time so every event is in the HTML. The cutoff is a day early because the build
+    clock is UTC; the script below moves anything that has since passed.
+  {%- endcomment -%}
+  {%- assign cutoff = site.time | date: "%s" | minus: 86400 | date: "%Y-%m-%d" -%}
+  {%- assign by_date = site.data.events | sort: "date" -%}
+  {%- assign upcoming = by_date | where_exp: "e", "e.date >= cutoff" -%}
+  {%- assign past = by_date | where_exp: "e", "e.date < cutoff" | reverse %}
   <h2 class="n-sh" style="margin-top:1.5rem;">
     Upcoming Sessions
-    <span class="ev-count ev-count-upcoming" id="upcoming-count" style="display:none;"></span>
+    <span class="ev-count ev-count-upcoming" id="upcoming-count"{% if upcoming.size == 0 %} hidden{% endif %}>{{ upcoming.size }}</span>
   </h2>
-  <div class="n-proj-grid" id="upcoming-list"></div>
-  <div class="ev-empty" id="upcoming-empty" style="display:none;">
+  <div class="n-proj-grid" id="upcoming-list">
+    {% for e in upcoming %}{% include event-card.html event=e %}
+    {% endfor %}
+  </div>
+  <div class="ev-empty" id="upcoming-empty"{% if upcoming.size > 0 %} hidden{% endif %}>
     <span class="ev-empty-icon">🗓</span>
     <span>No upcoming sessions scheduled yet.</span>
     <span class="ev-empty-sub">
@@ -59,9 +70,12 @@ last_modified_at: 2026-11-24
 
   <h2 class="n-sh" style="margin-top:2.5rem;">
     Past Events
-    <span class="ev-count ev-count-past" id="past-count" style="display:none;"></span>
+    <span class="ev-count ev-count-past" id="past-count"{% if past.size == 0 %} hidden{% endif %}>{{ past.size }}</span>
   </h2>
-  <div class="n-proj-grid" id="past-list"></div>
+  <div class="n-proj-grid" id="past-list">
+    {% for e in past %}{% include event-card.html event=e past=true %}
+    {% endfor %}
+  </div>
 
   <div style="text-align:center;margin-top:2.5rem;">
     <a class="n-plink" href="https://sessionize.com/shrividya-hegde" target="_blank" rel="noopener noreferrer">
@@ -73,99 +87,28 @@ last_modified_at: 2026-11-24
 
 <footer class="n-footer">⭐ From <a href="https://github.com/{{ site.author.github }}">{{ site.author.name }}</a> with ❤️ &nbsp;·&nbsp; {{ site.url | remove: 'https://' }} &nbsp;·&nbsp; {% include copyright.html %}</footer>
 
-<div id="events-pool" style="display:none;" aria-hidden="true">
-  {% for event in site.data.events %}
-  <div class="ev-tpl"
-       data-date="{{ event.date }}"
-       data-type="{{ event.type | escape }}"
-       data-title="{{ event.title | escape }}"
-       data-venue="{{ event.venue | escape }}"
-       data-location="{{ event.location | escape }}"
-       data-description="{{ event.description | escape }}"
-       data-link="{{ event.link }}"
-       data-recap="{{ event.recap }}"
-       data-tags="{{ event.tags | join: '|' | escape }}">
-  </div>
-  {% endfor %}
-</div>
-
 <script>
-const TYPE_COLORS = {
-  Speaking:   { bg: 'var(--accent-af-bg)', color: 'var(--accent-af)', border: 'var(--accent-af)' },
-  Workshop:   { bg: 'var(--accent-n-bg)',  color: 'var(--accent-n)',  border: 'var(--accent-n)'  },
-  Bootcamp:   { bg: 'var(--purple-bg)',    color: 'var(--purple)',    border: 'var(--purple)'    },
-  Community:  { bg: 'var(--success-bg)',   color: 'var(--success)',   border: 'var(--success)'   },
-  Conference: { bg: 'var(--amber-bg)',     color: 'var(--amber)',     border: 'var(--amber)'     },
-  Meetup:     { bg: 'var(--accent-af-bg)', color: 'var(--accent-af)', border: 'var(--accent-af)' },
-};
+// Move events that have passed since the last build into Past Events
+(function () {
+  const now = new Date();
+  const today = [now.getFullYear(), String(now.getMonth() + 1).padStart(2, '0'), String(now.getDate()).padStart(2, '0')].join('-'); // YYYY-MM-DD, local time
+  const upcoming = document.getElementById('upcoming-list');
+  const past = document.getElementById('past-list');
 
-function fmtDate(iso) {
-  const d = new Date(iso + 'T00:00:00');
-  return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
-}
+  Array.from(upcoming.children).filter(c => c.dataset.date < today).forEach(card => {
+    card.classList.replace('ev-upcoming', 'ev-past');
+    card.querySelector('.ev-date-badge').classList.add('ev-date-past');
+    const link = card.querySelector('.ev-link');
+    if (link && link.textContent === 'Learn more →') link.textContent = 'Event page →';
+    past.prepend(card);
+  });
 
-function buildCard(tpl, isPast) {
-  const { date, type, title, venue, location, description, link, recap, tags: rawTags } = tpl.dataset;
-  const tags = rawTags ? rawTags.split('|').filter(Boolean) : [];
-  const tc = TYPE_COLORS[type] || TYPE_COLORS.Workshop;
-
-  const card = document.createElement('div');
-  card.className = 'n-pcard ev-card ' + (isPast ? 'ev-past' : 'ev-upcoming');
-
-  const typeTag = `<span class="n-ptag" style="background:${tc.bg};color:${tc.color};border-color:${tc.border};">${type}</span>`;
-  const dateBadge = `<span class="ev-date-badge${isPast ? ' ev-date-past' : ''}">${fmtDate(date)}</span>`;
-  const tagsHtml = tags.length
-    ? `<div class="ev-tags">${tags.map(t => `<span class="ev-tag">${t}</span>`).join('')}</div>`
-    : '';
-  const recapHtml = recap
-    ? `<a class="n-plink" href="${recap}" target="_blank" rel="noopener noreferrer">Watch recap →</a> `
-    : '';
-  const linkHtml = recapHtml + (link
-    ? `<a class="n-plink" href="${link}" target="_blank" rel="noopener noreferrer">${recap ? 'Event page →' : (isPast ? 'View recap →' : 'Learn more →')}</a>`
-    : '');
-
-  card.innerHTML = `
-    <div class="ev-card-top">${typeTag}${dateBadge}</div>
-    <div class="n-ptitle">${title}</div>
-    <div class="n-pstack">📍 ${venue} · ${location}</div>
-    <div class="n-pdesc">${description}</div>
-    ${tagsHtml}
-    ${linkHtml}
-  `;
-  return card;
-}
-
-(function initEvents() {
-  const today = new Date();
-  today.setHours(0, 0, 0, 0);
-
-  const templates = Array.from(document.querySelectorAll('.ev-tpl'));
-  const upcoming = templates.filter(t => new Date(t.dataset.date + 'T00:00:00') >= today);
-  const past     = templates.filter(t => new Date(t.dataset.date + 'T00:00:00') < today);
-
-  upcoming.sort((a, b) => new Date(a.dataset.date) - new Date(b.dataset.date));
-  past.sort((a, b) => new Date(b.dataset.date) - new Date(a.dataset.date));
-
-  const upcomingList  = document.getElementById('upcoming-list');
-  const pastList      = document.getElementById('past-list');
-  const upcomingEmpty = document.getElementById('upcoming-empty');
-  const upcomingCount = document.getElementById('upcoming-count');
-  const pastCount     = document.getElementById('past-count');
-
-  upcoming.forEach(t => upcomingList.appendChild(buildCard(t, false)));
-  past.forEach(t => pastList.appendChild(buildCard(t, true)));
-
-  if (upcoming.length === 0) {
-    upcomingEmpty.style.display = 'flex';
-  } else {
-    upcomingCount.textContent = upcoming.length;
-    upcomingCount.style.display = 'inline';
-  }
-
-  if (past.length > 0) {
-    pastCount.textContent = past.length;
-    pastCount.style.display = 'inline';
-  }
+  [['upcoming', upcoming], ['past', past]].forEach(([name, list]) => {
+    const count = document.getElementById(name + '-count');
+    count.textContent = list.children.length;
+    count.hidden = !list.children.length;
+  });
+  document.getElementById('upcoming-empty').hidden = upcoming.children.length > 0;
 })();
 </script>
 {% include site-extras.html %}

@@ -1,0 +1,25 @@
+<button type="button" class="qc-fab fit-fab" aria-haspopup="dialog" onclick="document.getElementById('fit').showModal()" data-goatcounter-click="fit-open">
+  <svg class="qc-fab-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+  <span class="qc-fab-text">See where I fit</span>
+</button>
+<dialog class="fit" id="fit" aria-labelledby="fit-h" onclick="if (event.target === this) this.close()">
+  <div class="fit-body">
+    <form method="dialog"><button class="fit-close" aria-label="Close">✕</button></form>
+    <h2 class="fit-h" id="fit-h">Where I fit best</h2>
+    <p class="fit-sub">Available immediately · Remote, or hybrid and on-site in Atlanta metro · Authorized to work in the US (H4 EAD)</p>
+    <ul class="fit-list">
+      {%- for r in site.data.fit %}
+      <li>
+        <h3>{{ r.role | escape }}{% if r.best %} <span class="fit-best">Best match</span>{% endif %}</h3>
+        <p>{{ r.proof | escape }} <a href="{{ r.link.url }}" aria-label="{{ r.link.label }}: {{ r.role | escape }}">{{ r.link.label }} →</a></p>
+      </li>
+      {%- endfor %}
+    </ul>
+    <div class="fit-actions">
+      <a class="n-cta-primary" href="mailto:{{ site.author.email }}?subject=Role%20opportunity" data-goatcounter-click="fit-email">Email me about a role</a>
+      <a class="n-cta-secondary" href="/assets/resume.pdf" download="Shrividya_Hegde_Resume.pdf" data-goatcounter-click="fit-resume">Download resume</a>
+      {%- capture ai_query %}Who is {{ site.author.name }}, {{ site.author.title }} and Apache Airflow Champion, and which roles are a great fit?{% endcapture %}
+      <a class="n-cta-secondary" href="https://www.google.com/search?udm=50&amp;q={{ ai_query | url_encode }}" target="_blank" rel="noopener noreferrer" data-goatcounter-click="fit-ask-ai">Ask Google AI about me ↗</a>
+    </div>
+  </div>
+</dialog>

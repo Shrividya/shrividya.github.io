@@ -1,0 +1,25 @@
+# Roles in the "See where I fit" panel (_includes/fit-panel.html), strongest match first.
+- role: "Senior Applied AI Engineer"
+  best: true
+  proof: "Built and deployed a production RAG service at Astronomer: about 2 s and $0.005 per query, cutting release decision time by about 40%."
+  link: { label: "Experience", url: "/experience/" }
+
+- role: "Senior AI Platform Engineer"
+  proof: "Built a self-healing Airflow 3 pipeline with a sandboxed agent on Kubernetes, PII redaction and a risk-based approval gate."
+  link: { label: "Project", url: "/projects/agentic-pipeline-reliability/" }
+
+- role: "Generative AI Engineer"
+  proof: "Builds with RAG, Claude agents and tool calling, evaluated with RAGAS and MLflow."
+  link: { label: "Projects", url: "/projects/" }
+
+- role: "Senior AI Data Engineer"
+  proof: "Apache Airflow Champion, ranked #1 in Q3 2026, with 7 merged Airflow pull requests."
+  link: { label: "Community", url: "/community/" }
+
+- role: "Forward Deployed Engineer"
+  proof: "Client-facing delivery for Shell at KPMG and for banking clients at TCS, plus freelance AI builds and mentoring."
+  link: { label: "Services", url: "/services/" }
+
+- role: "AI Reliability / LLM Evaluation Engineer"
+  proof: "Owned release gating and Airflow 3 regression testing for Astro Observe, and builds agents whose fixes are verified by deterministic code."
+  link: { label: "Experience", url: "/experience/" }

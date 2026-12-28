@@ -4,7 +4,7 @@ sitemap: false
 ---
 # {{ site.author.name }}
 
-> {{ site.author.title }} focused on agentic workflows, RAG, LLMs, guardrails and security, and Airflow orchestration. Apache Airflow Champion recognized by Astronomer, open-source contributor, builder of RAG pipelines, LLM tooling and agents, Atlanta chapter lead for Women in Data and Chapter Director of Women in Big Data Atlanta. Based in {{ site.author.location }} (Atlanta metro). Open to senior roles including Senior AI Engineer, Generative AI Engineer, Senior AI Platform Engineer, Forward Deployed Engineer and Senior AI & Data Engineer. Available for freelance work, Airflow consulting, mentorship and writing collaborations.
+> {{ site.author.title }} focused on agentic workflows, RAG, LLMs, guardrails and security, and Airflow orchestration. Apache Airflow Champion recognized by Astronomer, open-source contributor, builder of RAG pipelines, LLM tooling and agents, Atlanta chapter lead for Women in Data and Chapter Director of Women in Big Data Atlanta. Based in {{ site.author.location }} (Atlanta metro). Open to senior roles including Senior AI Engineer, Generative AI Engineer, Senior AI Platform Engineer, Forward Deployed Engineer, Senior AI & Data Engineer and AI Reliability / LLM Evaluation Engineer. Available for freelance work, Airflow consulting, mentorship and writing collaborations.
 
 ## Key pages
 - [Home / profile]({{ site.url }}/): Overview, experience, skills and featured work
@@ -32,6 +32,8 @@ sitemap: false
 - Title: Senior Applied AI Engineer — agentic workflows, RAG, LLMs, guardrails and security, Airflow orchestration.
 - Availability: immediately; remote, hybrid or on-site in Atlanta metro.
 - Agentic project: Agentic Pipeline Reliability ({{ site.url }}/projects/agentic-pipeline-reliability/, code: https://github.com/Shrividya/Agentic-Pipeline-Reliability), a self-healing Airflow 3 pipeline where a Claude agent triages data-contract violations and proposes SQL fixes that deterministic code verifies, with PII redaction, a sandboxed Kubernetes pod and a risk-based approval gate.
+- Agentic project: Proactive POS Fraud Detection (code: https://github.com/Shrividya/ProactiveFraudDetection), a real-time demo on simulated card transactions streamed through Kafka. An ML model scores each payment, and two Claude agents investigate uncertain cases and spot fraud rings, with capped automatic blocks, a human approval queue and daily retraining on Airflow 3.
+- Developer tool: Airflow DAG Anti-Pattern Checker (code: https://github.com/Shrividya/airflow-dag-anti-pattern-checker), a static analysis linter for Airflow 3 DAGs with a command line, a Streamlit UI and CI support; no Airflow install needed.
 - Production RAG: built and deployed a release-risk service at Astronomer answering in about 2 s at about $0.005 per query, cutting release decision time about 40%.
 - Airflow Champion ranking: #1 globally in Q3 2026 and Top 5 in Q2 2026.
 - Speaking: Airflow Summit 2026 (Austin), Airflow Summit Online Reconnect (Nov 2026), Apache Airflow NYC Meetup (Jun 2026).
@@ -46,7 +48,7 @@ sitemap: false
 - Mentorship: {{ site.data.topmate.rating }} rating across {{ site.data.topmate.ratings }} reviews and {{ site.data.topmate.bookings }} bookings on Topmate.
 - Collaborations: Expert Mentor, Data & AI on Ediso.ai for 1:1 learning and corporate engagements ({{ site.author.ediso }}){% unless site.data.learning_paths.draft %}; Data engineering and AI engineering learning paths curated with {{ site.data.learning_paths.partner.label }}{% endunless %}.
 - Site analytics: anonymous, cookie-free visit counts (GoatCounter); no personal data is collected.
-- Availability: open to full-time Senior Applied AI Engineer, Generative AI, AI Platform and Forward Deployed Engineer roles; authorized to work in the US (H4 EAD); also freelance work and Apache Airflow consulting.
+- Availability: open to full-time Senior Applied AI Engineer, Generative AI, AI Platform, Forward Deployed and AI Reliability / LLM Evaluation Engineer roles; authorized to work in the US (H4 EAD); also freelance work and Apache Airflow consulting.
 
 ## FAQ
 {% for item in site.data.faq %}

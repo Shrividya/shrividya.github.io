@@ -1,0 +1,17 @@
+{%- assign event = include.event -%}
+{%- case event.type -%}
+  {%- when "Speaking", "Meetup" -%}{%- assign c = "accent-af" -%}
+  {%- when "Bootcamp" -%}{%- assign c = "purple" -%}
+  {%- when "Community" -%}{%- assign c = "success" -%}
+  {%- when "Conference" -%}{%- assign c = "amber" -%}
+  {%- else -%}{%- assign c = "accent-n" -%}
+{%- endcase -%}
+<div class="n-pcard ev-card {% if include.past %}ev-past{% else %}ev-upcoming{% endif %}" data-date="{{ event.date }}">
+      <div class="ev-card-top"><span class="n-ptag" style="background:var(--{{ c }}-bg);color:var(--{{ c }});border-color:var(--{{ c }});">{{ event.type | escape }}</span><time class="ev-date-badge{% if include.past %} ev-date-past{% endif %}" datetime="{{ event.date }}">{{ event.date | date: "%b %-d, %Y" }}</time></div>
+      <div class="n-ptitle">{{ event.title | escape }}</div>
+      <div class="n-pstack">📍 {{ event.venue | escape }} · {{ event.location | escape }}</div>
+      <div class="n-pdesc">{{ event.description | escape }}</div>
+      {% if event.tags.size > 0 %}<div class="ev-tags">{% for t in event.tags %}<span class="ev-tag">{{ t | escape }}</span>{% endfor %}</div>{% endif %}
+      {% if event.recap and event.recap != "" %}<a class="n-plink" href="{{ event.recap }}" target="_blank" rel="noopener noreferrer">Watch recap →</a>{% endif %}
+      {% if event.link and event.link != "" %}<a class="n-plink ev-link" href="{{ event.link }}" target="_blank" rel="noopener noreferrer">{% if event.recap or include.past %}Event page →{% else %}Learn more →{% endif %}</a>{% endif %}
+    </div>
