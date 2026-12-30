@@ -2,7 +2,7 @@
 layout: default
 title: "Senior Applied AI Engineer — Agentic Workflows, RAG, LLMs, Guardrails & Airflow"
 description: "Senior Applied AI Engineer and Apache Airflow Champion. Agentic workflows, RAG systems, LLM evaluation, guardrails and security, orchestrated on Airflow. Alpharetta, GA. Available immediately for full-time and freelance work."
-last_modified_at: 2026-11-24
+last_modified_at: 2026-12-30
 ---
 
 <div class="toggle-bar" id="toggle-bar" style="display:none">
@@ -196,14 +196,14 @@ last_modified_at: 2026-11-24
         <div class="sh">Featured Projects</div>
         <div class="proj-grid">
           {% for project in site.data.projects %}{% if project.hide_in_dag %}{% continue %}{% endif %}
-          <div class="pcard"><span class="ptag">{{ project.tag }}</span><div class="ptitle">{{ project.title }}</div><div class="pdesc">{{ project.description | truncate: 120 }}</div><div class="pstack">{{ project.stack }}</div><a class="plink" href="{{ project.link }}" target="_blank" rel="noopener noreferrer">{{ project.link_label }}</a></div>
+          <div class="pcard"><span class="ptag">{{ project.tag }}</span><div class="ptitle">{{ project.title }}</div><div class="pdesc">{{ project.description | truncate: 120 }}</div><div class="pstack">{{ project.stack }}</div><a class="plink" href="{{ project.link }}" target="_blank" rel="noopener noreferrer" data-goatcounter-click="project-{{ project.title | slugify }}">{{ project.link_label }}</a></div>
           {% endfor %}
         </div>
         <div class="sh">Conference & Speaking</div>
         <div class="speak-card">
           <div style="font-family:'JetBrains Mono',monospace;font-size:0.72rem;color:#e8f4ff;margin-bottom:0.3rem;">Topics: Apache Airflow · Data Engineering · Generative AI · RAG · Women in Tech</div>
           <div style="font-size:0.72rem;color:#8b949e;margin-bottom:0.6rem;">View full talk history, accepted sessions and proposals on Sessionize.</div>
-          <a class="plink" href="https://sessionize.com/shrividya-hegde" target="_blank" rel="noopener noreferrer">🎤 Sessionize Profile →</a>
+          <a class="plink" href="https://sessionize.com/shrividya-hegde" target="_blank" rel="noopener noreferrer" data-goatcounter-click="dag-sessionize">🎤 Sessionize Profile →</a>
         </div>
       </div>
 
@@ -225,21 +225,21 @@ last_modified_at: 2026-11-24
         <div class="sh">Technical Writing — Medium &amp; Substack</div>
         <div class="art-grid">
           {% for article in site.data.articles limit:6 %}
-          <div class="acard"><span class="atag">{{ article.tag }}</span><div class="atitle">{{ article.title }}</div><div class="apub">{{ article.publication | split: " · " | first }}</div><a class="alink" href="{{ article.link }}" target="_blank" rel="noopener noreferrer">Read →</a></div>
+          <div class="acard"><span class="atag">{{ article.tag }}</span><div class="atitle">{{ article.title }}</div><div class="apub">{{ article.publication | split: " · " | first }}</div><a class="alink" href="{{ article.link }}" target="_blank" rel="noopener noreferrer" data-goatcounter-click="article-{{ article.title | slugify }}">Read →</a></div>
           {% endfor %}
         </div>
         <div style="margin-top:1rem;display:flex;gap:0.75rem;flex-wrap:wrap;">
-          <a class="n-social-btn" href="https://medium.com/{{ site.author.medium }}" target="_blank" rel="noopener noreferrer" style="display:inline-flex;"><svg class="ic" aria-hidden="true"><use href="#i-pen"/></svg> More on Medium</a>
-          <a class="n-social-btn" href="https://substack.com/{{ site.author.substack }}" target="_blank" rel="noopener noreferrer" style="display:inline-flex;">More on Substack</a>
+          <a class="n-social-btn" href="https://medium.com/{{ site.author.medium }}" target="_blank" rel="noopener noreferrer" style="display:inline-flex;" data-goatcounter-click="dag-more-medium"><svg class="ic" aria-hidden="true"><use href="#i-pen"/></svg> More on Medium</a>
+          <a class="n-social-btn" href="https://substack.com/{{ site.author.substack }}" target="_blank" rel="noopener noreferrer" style="display:inline-flex;" data-goatcounter-click="dag-more-substack">More on Substack</a>
         </div>
         <div class="sh">Find Me Online</div>
         <div class="serve-grid">
-          <div class="scard feat"><div class="sc-plat"><svg class="ic" aria-hidden="true"><use href="#i-linkedin"/></svg> LinkedIn</div><div class="sc-handle">{{ site.author.name }}</div><div class="sc-desc">Career history, posts on Data Engineering & AI.</div><a class="sc-link" href="https://www.linkedin.com/in/{{ site.author.linkedin }}/" target="_blank" rel="noopener noreferrer">Connect →</a></div>
-          <div class="scard"><div class="sc-plat"><svg class="ic" aria-hidden="true"><use href="#i-github"/></svg> GitHub</div><div class="sc-handle">@{{ site.author.github }}</div><div class="sc-desc">25+ repos — Airflow, NLP, RAG, OSS contributions.</div><a class="sc-link" href="https://github.com/{{ site.author.github }}" target="_blank" rel="noopener noreferrer">View →</a></div>
-          <div class="scard"><div class="sc-plat"><svg class="ic" aria-hidden="true"><use href="#i-pen"/></svg> Medium</div><div class="sc-handle">{{ site.author.medium }}</div><div class="sc-desc">30+ articles on AI, Data Engineering, Python.</div><a class="sc-link" href="https://medium.com/{{ site.author.medium }}" target="_blank" rel="noopener noreferrer">Read →</a></div>
-          <div class="scard"><div class="sc-plat"><svg class="ic ic-fill" aria-hidden="true" viewBox="0 0 24 24"><path d="M22.539 8.242H1.46V5.406h21.08v2.836zM1.46 10.812V24L12 18.11 22.54 24V10.812H1.46zM22.54 0H1.46v2.836h21.08V0z"/></svg> Substack</div><div class="sc-handle">{{ site.author.substack }}</div><div class="sc-desc">Newsletter — GenAI, Airflow, modern data stack.</div><a class="sc-link" href="https://substack.com/{{ site.author.substack }}" target="_blank" rel="noopener noreferrer">Subscribe →</a></div>
-          <div class="scard"><div class="sc-plat"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg> Email</div><div class="sc-handle">{{ site.author.email }}</div><div class="sc-desc">Roles, collaboration, speaking, mentoring.</div><a class="sc-link" href="mailto:{{ site.author.email }}">Email →</a></div>
-          <div class="scard feat"><div class="sc-plat"><svg class="ic" aria-hidden="true"><use href="#i-calendar"/></svg> Topmate</div><div class="sc-handle">Book a meeting</div><div class="sc-desc">1:1s, mentorship, collaboration, or just a chat.</div><a class="sc-link" href="https://topmate.io/shrividya_hegde" target="_blank" rel="noopener noreferrer">Book time →</a></div>
+          <div class="scard feat"><div class="sc-plat"><svg class="ic" aria-hidden="true"><use href="#i-linkedin"/></svg> LinkedIn</div><div class="sc-handle">{{ site.author.name }}</div><div class="sc-desc">Career history, posts on Data Engineering & AI.</div><a class="sc-link" href="https://www.linkedin.com/in/{{ site.author.linkedin }}/" target="_blank" rel="noopener noreferrer" data-goatcounter-click="dag-linkedin">Connect →</a></div>
+          <div class="scard"><div class="sc-plat"><svg class="ic" aria-hidden="true"><use href="#i-github"/></svg> GitHub</div><div class="sc-handle">@{{ site.author.github }}</div><div class="sc-desc">25+ repos — Airflow, NLP, RAG, OSS contributions.</div><a class="sc-link" href="https://github.com/{{ site.author.github }}" target="_blank" rel="noopener noreferrer" data-goatcounter-click="dag-github">View →</a></div>
+          <div class="scard"><div class="sc-plat"><svg class="ic" aria-hidden="true"><use href="#i-pen"/></svg> Medium</div><div class="sc-handle">{{ site.author.medium }}</div><div class="sc-desc">30+ articles on AI, Data Engineering, Python.</div><a class="sc-link" href="https://medium.com/{{ site.author.medium }}" target="_blank" rel="noopener noreferrer" data-goatcounter-click="dag-medium">Read →</a></div>
+          <div class="scard"><div class="sc-plat"><svg class="ic ic-fill" aria-hidden="true" viewBox="0 0 24 24"><path d="M22.539 8.242H1.46V5.406h21.08v2.836zM1.46 10.812V24L12 18.11 22.54 24V10.812H1.46zM22.54 0H1.46v2.836h21.08V0z"/></svg> Substack</div><div class="sc-handle">{{ site.author.substack }}</div><div class="sc-desc">Newsletter — GenAI, Airflow, modern data stack.</div><a class="sc-link" href="https://substack.com/{{ site.author.substack }}" target="_blank" rel="noopener noreferrer" data-goatcounter-click="dag-substack">Subscribe →</a></div>
+          <div class="scard"><div class="sc-plat"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg> Email</div><div class="sc-handle">{{ site.author.email }}</div><div class="sc-desc">Roles, collaboration, speaking, mentoring.</div><a class="sc-link" href="mailto:{{ site.author.email }}" data-goatcounter-click="dag-email">Email →</a></div>
+          <div class="scard feat"><div class="sc-plat"><svg class="ic" aria-hidden="true"><use href="#i-calendar"/></svg> Topmate</div><div class="sc-handle">Book a meeting</div><div class="sc-desc">1:1s, mentorship, collaboration, or just a chat.</div><a class="sc-link" href="https://topmate.io/shrividya_hegde" target="_blank" rel="noopener noreferrer" data-goatcounter-click="dag-topmate">Book time →</a></div>
         </div>
         <div class="sh">Open For</div>
         <div class="tag-row">
@@ -262,11 +262,11 @@ last_modified_at: 2026-11-24
         </div>
         <div class="sh">Media &amp; Appearances</div>
         <div class="gallery-grid">
-          <a class="gcard" href="https://sessionize.com/shrividya-hegde" target="_blank" rel="noopener noreferrer">
+          <a class="gcard" href="https://sessionize.com/shrividya-hegde" target="_blank" rel="noopener noreferrer" data-goatcounter-click="dag-gallery-sessionize">
             <div class="gcard-thumb gt-conf">🎤</div>
             <div class="gcard-body"><div class="gcard-cat">Speaking</div><div class="gcard-title">Conference &amp; Talk History</div><div class="gcard-sub">All accepted sessions and proposals — Airflow, Data Eng, Gen AI</div><span class="gcard-link">View on Sessionize →</span></div>
           </a>
-          <a class="gcard" href="https://youtube.com/playlist?list=PLWBnUPKFNrLvN9gQPHKd4PjR-Ne5D3hAt&si=Sa0xO6YPfFXs9gH3" target="_blank" rel="noopener noreferrer">
+          <a class="gcard" href="https://youtube.com/playlist?list=PLWBnUPKFNrLvN9gQPHKd4PjR-Ne5D3hAt&si=Sa0xO6YPfFXs9gH3" target="_blank" rel="noopener noreferrer" data-goatcounter-click="dag-gallery-youtube">
             <div class="gcard-thumb gt-yt">🎙️</div>
             <div class="gcard-body"><div class="gcard-cat">Podcasts</div><div class="gcard-title">Featured Podcast Appearances</div><div class="gcard-sub">Podcasts and panel discussions featuring Shrividya</div><span class="gcard-link">Watch Playlist →</span></div>
           </a>
@@ -286,7 +286,7 @@ last_modified_at: 2026-11-24
       </div>
     </main>
   </div>
-  <footer class="af-footer">From <a href="https://github.com/{{ site.author.github }}">{{ site.author.name }}</a> with care &nbsp;·&nbsp; {{ site.url | remove: 'https://' }} &nbsp;·&nbsp; {% include copyright.html %}</footer>
+  <footer class="af-footer">From <a href="https://github.com/{{ site.author.github }}" data-goatcounter-click="footer-github">{{ site.author.name }}</a> with care &nbsp;·&nbsp; {{ site.url | remove: 'https://' }} &nbsp;·&nbsp; {% include copyright.html %}</footer>
 </div>
 
 <div id="view-normal">
@@ -313,7 +313,8 @@ last_modified_at: 2026-11-24
           </span>
         </div>
         <div class="n-hero-ctas">
-          <a class="n-cta-primary" href="{{ site.author.quick_chat }}" target="_blank" rel="noopener noreferrer" data-goatcounter-click="hero-book-call"><svg class="ic" aria-hidden="true"><use href="#i-calendar"/></svg> Book a 15-min call</a>
+          <a class="n-cta-primary" href="/assets/resume.pdf" download="Shrividya_Hegde_Resume.pdf" data-goatcounter-click="hero-resume"><svg class="ic" aria-hidden="true"><use href="#i-file"/></svg> Download resume</a>
+          <a class="n-cta-secondary" href="{{ site.author.quick_chat }}" target="_blank" rel="noopener noreferrer" data-goatcounter-click="hero-book-call"><svg class="ic" aria-hidden="true"><use href="#i-calendar"/></svg> Book a 15-min call</a>
           <a class="n-cta-secondary" href="mailto:{{ site.author.email }}" data-goatcounter-click="hero-email"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg> Email me</a>
         </div>
       </div>
@@ -352,7 +353,7 @@ last_modified_at: 2026-11-24
       <div class="n-match">
         <div class="n-match-row">
           <div class="n-match-k">Agentic workflows</div>
-          <div class="n-match-v"><strong>Agentic Pipeline Reliability:</strong> a self-healing Airflow 3 pipeline where an LLM agent triages data-contract failures and proposes SQL fixes, verified by deterministic code. <a href="https://github.com/Shrividya/Agentic-Pipeline-Reliability" target="_blank" rel="noopener noreferrer">GitHub →</a> Also <strong>Proactive POS Fraud Detection</strong> (simulated data): two Claude agents on a Kafka stream block compromised cards before the cash-out, within capped limits. <a href="https://github.com/Shrividya/ProactiveFraudDetection" target="_blank" rel="noopener noreferrer">GitHub →</a> Claude Agent SDK, MCP and tool-calling gateways.</div>
+          <div class="n-match-v"><strong>Agentic Pipeline Reliability:</strong> a self-healing Airflow 3 pipeline where an LLM agent triages data-contract failures and proposes SQL fixes, verified by deterministic code. <a href="https://github.com/Shrividya/Agentic-Pipeline-Reliability" target="_blank" rel="noopener noreferrer" data-goatcounter-click="home-build-agentic-github">GitHub →</a> Also <strong>Proactive POS Fraud Detection</strong> (simulated data): two Claude agents on a Kafka stream block compromised cards before the cash-out, within capped limits. <a href="https://github.com/Shrividya/ProactiveFraudDetection" target="_blank" rel="noopener noreferrer" data-goatcounter-click="home-build-fraud-github">GitHub →</a> Claude Agent SDK, MCP and tool-calling gateways.</div>
         </div>
         <div class="n-match-row">
           <div class="n-match-k">RAG systems</div>
@@ -364,11 +365,11 @@ last_modified_at: 2026-11-24
         </div>
         <div class="n-match-row">
           <div class="n-match-k">Guardrails &amp; security</div>
-          <div class="n-match-v"><strong>In Agentic Pipeline Reliability:</strong> PII redaction before the model sees data, an agent in a locked-down Kubernetes pod with network policies and read-only SQL, fixes re-verified on the full batch, a risk-based human approval gate, and a daily spend budget. Also NeMo Guardrails and data governance. <a href="https://github.com/Shrividya/Agentic-Pipeline-Reliability" target="_blank" rel="noopener noreferrer">GitHub →</a></div>
+          <div class="n-match-v"><strong>In Agentic Pipeline Reliability:</strong> PII redaction before the model sees data, an agent in a locked-down Kubernetes pod with network policies and read-only SQL, fixes re-verified on the full batch, a risk-based human approval gate, and a daily spend budget. Also NeMo Guardrails and data governance. <a href="https://github.com/Shrividya/Agentic-Pipeline-Reliability" target="_blank" rel="noopener noreferrer" data-goatcounter-click="home-build-guardrails-github">GitHub →</a></div>
         </div>
         <div class="n-match-row">
           <div class="n-match-k">Airflow</div>
-          <div class="n-match-v">Apache Airflow Champion, 7 merged PRs, Airflow 3 regression testing and release gating for Astro Observe. Airflow 3 deferred triage DAGs and MLflow logging in Agentic Pipeline Reliability. Built a <strong>DAG anti-pattern checker</strong> for the command line and CI. <a href="https://github.com/Shrividya/airflow-dag-anti-pattern-checker" target="_blank" rel="noopener noreferrer">GitHub →</a> Talks on orchestrating and testing RAG pipelines, and self-healing pipelines.</div>
+          <div class="n-match-v">Apache Airflow Champion, 7 merged PRs, Airflow 3 regression testing and release gating for Astro Observe. Airflow 3 deferred triage DAGs and MLflow logging in Agentic Pipeline Reliability. Built a <strong>DAG anti-pattern checker</strong> for the command line and CI. <a href="https://github.com/Shrividya/airflow-dag-anti-pattern-checker" target="_blank" rel="noopener noreferrer" data-goatcounter-click="home-build-dag-checker-github">GitHub →</a> Talks on orchestrating and testing RAG pipelines, and self-healing pipelines.</div>
         </div>
       </div>
     </section>
@@ -495,7 +496,7 @@ last_modified_at: 2026-11-24
           <span class="n-atag">{{ article.tag }}</span>
           <div class="n-atitle">{{ article.title }}</div>
           <div class="n-apub">{{ article.publication | split: " · " | first }}</div>
-          <a class="n-alink" href="{{ article.link }}" target="_blank" rel="noopener noreferrer">Read →</a>
+          <a class="n-alink" href="{{ article.link }}" target="_blank" rel="noopener noreferrer" data-goatcounter-click="article-{{ article.title | slugify }}">Read →</a>
         </div>
         {% endfor %}
       </div>
@@ -534,7 +535,7 @@ last_modified_at: 2026-11-24
             <div class="n-comm-title">Apache Airflow OSS Contributor</div>
             <div class="n-comm-period">Jan 2026 – present · 7 PRs Merged</div>
             <div class="n-comm-desc">Docs and typo fixes, a SparkKubernetesOperator improvement, a UI rendering fix and issue-template improvements.</div>
-            <a class="n-comm-link" href="https://github.com/{{ site.author.github }}" target="_blank" rel="noopener noreferrer">GitHub →</a>
+            <a class="n-comm-link" href="https://github.com/{{ site.author.github }}" target="_blank" rel="noopener noreferrer" data-goatcounter-click="home-community-github">GitHub →</a>
           </div>
         </div>
       </div>
@@ -544,7 +545,7 @@ last_modified_at: 2026-11-24
     <section class="n-section" id="ns-mentoring">
       <div class="n-section-hd">
         <h2 class="n-section-title">Mentoring</h2>
-        <a class="n-section-cta" href="https://topmate.io/shrividya_hegde" target="_blank" rel="noopener noreferrer">Book a Session <span>→</span></a>
+        <a class="n-section-cta" href="https://topmate.io/shrividya_hegde" target="_blank" rel="noopener noreferrer" data-goatcounter-click="home-mentoring-topmate">Book a Session <span>→</span></a>
       </div>
       <div class="n-mentor-intro">I mentor engineers on Topmate — career pivots into data, Airflow/pipeline design reviews, and general data engineering &amp; AI career guidance. Here's what a few mentees have said after our sessions.</div>
       <div class="n-testi-grid">
@@ -559,7 +560,7 @@ last_modified_at: 2026-11-24
           <div class="n-testi-foot"><span class="n-testi-name">Supriya Kamatagi</span><span class="n-testi-tag">Mentorship session</span></div>
         </div>
       </div>
-      <p class="n-mentor-cta-note">Free 15-min quick chats also available on <a href="{{ site.author.quick_chat }}" target="_blank" rel="noopener noreferrer">Topmate</a>.</p>
+      <p class="n-mentor-cta-note">Free 15-min quick chats also available on <a href="{{ site.author.quick_chat }}" target="_blank" rel="noopener noreferrer" data-goatcounter-click="home-mentoring-topmate-note">Topmate</a>.</p>
     </section>
 
     <section class="n-section n-connect-band" id="ns-connect">
@@ -573,7 +574,7 @@ last_modified_at: 2026-11-24
     </section>
 
   </div>
-  <footer class="n-footer">From <a href="https://github.com/{{ site.author.github }}">{{ site.author.name }}</a> with care &nbsp;·&nbsp; {{ site.url | remove: 'https://' }} &nbsp;·&nbsp; {% include copyright.html %}</footer>
+  <footer class="n-footer">From <a href="https://github.com/{{ site.author.github }}" data-goatcounter-click="footer-github">{{ site.author.name }}</a> with care &nbsp;·&nbsp; {{ site.url | remove: 'https://' }} &nbsp;·&nbsp; {% include copyright.html %}</footer>
 </div>
 
 <div id="cert-modal" class="cert-modal" style="display:none;" onclick="closeCertModal()">

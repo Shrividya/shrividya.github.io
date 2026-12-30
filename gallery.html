@@ -3,7 +3,7 @@ layout: null
 permalink: /gallery/
 title: "Gallery — Conference Talks, Podcasts & Community Events"
 description: "Photos and videos of Shrividya Hegde speaking at Airflow Summit, Airflow NYC Meetup, podcasts and Women in Data events."
-last_modified_at: 2026-12-27
+last_modified_at: 2026-12-30
 ---
 <!DOCTYPE html>
 <html lang="en" data-theme="dark">
@@ -381,7 +381,8 @@ function renderCard() {
   } else if (photo.type === 'embed') {
     front.innerHTML = '<div class="pg-embed-wrap"><iframe src="https://www.youtube.com/embed/' + photo.youtube + '?autoplay=1" allow="autoplay; encrypted-media" title="' + photo.title + '" allowfullscreen></iframe></div>';
     back.innerHTML = backHTML(photo, photo.title, photo.sub) +
-      '<a class="pg-watch" href="https://www.youtube.com/watch?v=' + photo.youtube + '" target="_blank" rel="noopener">Watch on YouTube ↗</a>';
+      '<a class="pg-watch" href="https://www.youtube.com/watch?v=' + photo.youtube + '" target="_blank" rel="noopener" data-goatcounter-click="gallery-youtube-' + photo.youtube + '">Watch on YouTube ↗</a>';
+    if (window.goatcounter && window.goatcounter.bind_events) window.goatcounter.bind_events();
     front.onclick = null;
   } else {
     front.innerHTML = '<img src="' + IMG_BASE + photo.file + '" alt="' + (photo.alt || photo.title) + '">';

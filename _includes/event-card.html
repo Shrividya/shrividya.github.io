@@ -12,6 +12,6 @@
       <div class="n-pstack">📍 {{ event.venue | escape }} · {{ event.location | escape }}</div>
       <div class="n-pdesc">{{ event.description | escape }}</div>
       {% if event.tags.size > 0 %}<div class="ev-tags">{% for t in event.tags %}<span class="ev-tag">{{ t | escape }}</span>{% endfor %}</div>{% endif %}
-      {% if event.recap and event.recap != "" %}<a class="n-plink" href="{{ event.recap }}" target="_blank" rel="noopener noreferrer">Watch recap →</a>{% endif %}
-      {% if event.link and event.link != "" %}<a class="n-plink ev-link" href="{{ event.link }}" target="_blank" rel="noopener noreferrer">{% if event.recap or include.past %}Event page →{% else %}Learn more →{% endif %}</a>{% endif %}
+      {% if event.recap and event.recap != "" %}<a class="n-plink" href="{{ event.recap }}" target="_blank" rel="noopener noreferrer" data-goatcounter-click="event-recap-{{ event.title | slugify }}">Watch recap →</a>{% endif %}
+      {% if event.link and event.link != "" %}<a class="n-plink ev-link" href="{{ event.link }}" target="_blank" rel="noopener noreferrer" data-goatcounter-click="event-{{ event.title | slugify }}">{% if event.recap or include.past %}Event page →{% else %}Learn more →{% endif %}</a>{% endif %}
     </div>

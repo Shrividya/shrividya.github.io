@@ -3,7 +3,7 @@ layout: null
 permalink: /writing/
 title: "Articles on Apache Airflow, RAG, AI Agents & Data Engineering"
 description: "Technical articles by Shrividya Hegde on Apache Airflow, RAG, AI agents, Kubernetes cost and data engineering, published on Medium and Substack."
-last_modified_at: 2026-11-24
+last_modified_at: 2026-12-30
 ---
 <!DOCTYPE html>
 <html lang="en" data-theme="dark">
@@ -68,8 +68,8 @@ last_modified_at: 2026-11-24
     <h1 class="page-hero-title">Technical Writing</h1>
     <div class="page-hero-sub">30+ articles on AI, Apache Airflow, Data Engineering, and Python across Medium &amp; Substack. Selected articles below; the full archives are on Medium and Substack.</div>
     <div style="display:flex;gap:0.6rem;flex-wrap:wrap;margin-top:1rem;">
-      <a class="n-cta-primary" href="https://shrividyahegde.substack.com/subscribe" target="_blank" rel="noopener noreferrer">Subscribe on Substack</a>
-      <a class="n-cta-secondary" href="https://medium.com/{{ site.author.medium }}" target="_blank" rel="noopener noreferrer">Follow on Medium</a>
+      <a class="n-cta-primary" href="https://shrividyahegde.substack.com/subscribe" target="_blank" rel="noopener noreferrer" data-goatcounter-click="writing-substack-subscribe">Subscribe on Substack</a>
+      <a class="n-cta-secondary" href="https://medium.com/{{ site.author.medium }}" target="_blank" rel="noopener noreferrer" data-goatcounter-click="writing-medium">Follow on Medium</a>
     </div>
   </div>
 
@@ -114,7 +114,7 @@ last_modified_at: 2026-11-24
       <div class="wr-title">{{ article.title }}</div>
       <div class="wr-pub">{{ article.publication }}</div>
       <div class="wr-desc">{{ article.description }}</div>
-      <a class="wr-link" href="{{ article.link }}" target="_blank" rel="noopener noreferrer">Read →</a>
+      <a class="wr-link" href="{{ article.link }}" target="_blank" rel="noopener noreferrer" data-goatcounter-click="article-{{ article.title | slugify }}">Read →</a>
     </div>
     {% endfor %}
   </div>
@@ -130,7 +130,7 @@ last_modified_at: 2026-11-24
       <div class="wr-title">{{ article.title }}</div>
       <div class="wr-pub">{{ article.publication }}</div>
       <div class="wr-desc">{{ article.description }}</div>
-      <a class="wr-link" href="{{ article.link }}" target="_blank" rel="noopener noreferrer">Read →</a>
+      <a class="wr-link" href="{{ article.link }}" target="_blank" rel="noopener noreferrer" data-goatcounter-click="article-{{ article.title | slugify }}">Read →</a>
     </div>
     {% endfor %}
   </div>
@@ -146,7 +146,7 @@ last_modified_at: 2026-11-24
       <div class="wr-title">{{ article.title }}</div>
       <div class="wr-pub">{{ article.publication }}</div>
       <div class="wr-desc">{{ article.description }}</div>
-      <a class="wr-link" href="{{ article.link }}" target="_blank" rel="noopener noreferrer">Read →</a>
+      <a class="wr-link" href="{{ article.link }}" target="_blank" rel="noopener noreferrer" data-goatcounter-click="article-{{ article.title | slugify }}">Read →</a>
     </div>
     {% endfor %}
   </div>
@@ -162,21 +162,21 @@ last_modified_at: 2026-11-24
       <div class="wr-title">{{ article.title }}</div>
       <div class="wr-pub">{{ article.publication }}</div>
       <div class="wr-desc">{{ article.description }}</div>
-      <a class="wr-link" href="{{ article.link }}" target="_blank" rel="noopener noreferrer">Read →</a>
+      <a class="wr-link" href="{{ article.link }}" target="_blank" rel="noopener noreferrer" data-goatcounter-click="article-{{ article.title | slugify }}">Read →</a>
     </div>
     {% endfor %}
   </div>
   {% endif %}
 
   <div style="margin-top:2rem;text-align:center;">
-    <a class="n-social-btn" href="https://medium.com/{{ site.author.medium }}" target="_blank" rel="noopener noreferrer" style="display:inline-flex;">✍️ Follow on Medium</a>
+    <a class="n-social-btn" href="https://medium.com/{{ site.author.medium }}" target="_blank" rel="noopener noreferrer" style="display:inline-flex;" data-goatcounter-click="writing-medium-footer">✍️ Follow on Medium</a>
     &nbsp;
-    <a class="n-social-btn" href="https://substack.com/{{ site.author.substack }}" target="_blank" rel="noopener noreferrer" style="display:inline-flex;">Subscribe on Substack</a>
+    <a class="n-social-btn" href="https://substack.com/{{ site.author.substack }}" target="_blank" rel="noopener noreferrer" style="display:inline-flex;" data-goatcounter-click="writing-substack-footer">Subscribe on Substack</a>
   </div>
 {% include explore-next.html %}
 </main>
 
-<footer class="n-footer">⭐ From <a href="https://github.com/{{ site.author.github }}">{{ site.author.name }}</a> with ❤️ &nbsp;·&nbsp; {{ site.url | remove: 'https://' }} &nbsp;·&nbsp; {% include copyright.html %}</footer>
+<footer class="n-footer">⭐ From <a href="https://github.com/{{ site.author.github }}" data-goatcounter-click="footer-github">{{ site.author.name }}</a> with ❤️ &nbsp;·&nbsp; {{ site.url | remove: 'https://' }} &nbsp;·&nbsp; {% include copyright.html %}</footer>
 
 {% include site-extras.html %}
 </body>

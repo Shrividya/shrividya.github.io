@@ -3,7 +3,7 @@ layout: null
 permalink: /community/
 title: "Women in Data Atlanta Chapter Lead & Community Work"
 description: "Shrividya Hegde leads the Women in Data Atlanta chapter, is Chapter Director of Women in Big Data Atlanta, and is the former Chapter Lead of Women in Data NJ."
-last_modified_at: 2026-11-24
+last_modified_at: 2026-12-30
 ---
 <!DOCTYPE html>
 <html lang="en" data-theme="dark">
@@ -61,7 +61,7 @@ last_modified_at: 2026-11-24
       <div class="n-ptitle">{{ event.title }}</div>
       <div class="n-pdesc">{{ event.description }}</div>
       <div class="n-pstack">{{ event.location }} · Women in Data™</div>
-      {% if event.link %}<a class="n-plink" href="{{ event.link }}" target="_blank" rel="noopener noreferrer">View event →</a>{% endif %}
+      {% if event.link %}<a class="n-plink" href="{{ event.link }}" target="_blank" rel="noopener noreferrer" data-goatcounter-click="event-{{ event.title | slugify }}">View event →</a>{% endif %}
     </div>
     {% endfor %}
   </div>
@@ -79,13 +79,13 @@ last_modified_at: 2026-11-24
       <div class="n-sc-plat">🎤 Speaking</div>
       <div class="n-sc-handle">Conferences &amp; Meetups</div>
       <div class="n-sc-desc">Speaker at Airflow NYC MeetUp (Jun 2026) — "Airflow + AI: Orchestrating the Intelligent Stack". Full speaking history on Sessionize.</div>
-      <a class="n-sc-link" href="https://sessionize.com/shrividya-hegde" target="_blank" rel="noopener noreferrer">View Sessionize →</a>
+      <a class="n-sc-link" href="https://sessionize.com/shrividya-hegde" target="_blank" rel="noopener noreferrer" data-goatcounter-click="community-sessionize">View Sessionize →</a>
     </div>
     <div class="n-scard">
       <div class="n-sc-plat">🎙️ Podcasts</div>
       <div class="n-sc-handle">Featured Appearances</div>
       <div class="n-sc-desc">Guest on multiple data and AI podcasts discussing Airflow, RAG, and the evolving data engineering landscape.</div>
-      <a class="n-sc-link" href="https://youtube.com/playlist?list=PLWBnUPKFNrLvN9gQPHKd4PjR-Ne5D3hAt&si=Sa0xO6YPfFXs9gH3" target="_blank" rel="noopener noreferrer">Watch playlist →</a>
+      <a class="n-sc-link" href="https://youtube.com/playlist?list=PLWBnUPKFNrLvN9gQPHKd4PjR-Ne5D3hAt&si=Sa0xO6YPfFXs9gH3" target="_blank" rel="noopener noreferrer" data-goatcounter-click="community-youtube">Watch playlist →</a>
     </div>
     <div class="n-scard">
       <div class="n-sc-plat">🏆 Apache Airflow Champion</div>
@@ -118,7 +118,7 @@ last_modified_at: 2026-11-24
 {% include explore-next.html %}
 </main>
 
-<footer class="n-footer">⭐ From <a href="https://github.com/{{ site.author.github }}">{{ site.author.name }}</a> with ❤️ &nbsp;·&nbsp; {{ site.url | remove: 'https://' }} &nbsp;·&nbsp; {% include copyright.html %}</footer>
+<footer class="n-footer">⭐ From <a href="https://github.com/{{ site.author.github }}" data-goatcounter-click="footer-github">{{ site.author.name }}</a> with ❤️ &nbsp;·&nbsp; {{ site.url | remove: 'https://' }} &nbsp;·&nbsp; {% include copyright.html %}</footer>
 
 {% include site-extras.html %}
 </body>

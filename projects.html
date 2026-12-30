@@ -3,7 +3,7 @@ layout: null
 permalink: /projects/
 title: "Generative AI, RAG & Data Engineering Projects"
 description: "Open-source and portfolio projects by Shrividya Hegde: RAG pipelines, Airflow DAGs, LLM tooling, MLOps and data engineering."
-last_modified_at: 2026-12-27
+last_modified_at: 2026-12-30
 ---
 <!DOCTYPE html>
 <html lang="en" data-theme="dark">
@@ -31,7 +31,7 @@ last_modified_at: 2026-12-27
       <div class="n-pdesc">{{ project.description }}</div>
       <div class="n-pstack">{{ project.stack }}</div>
       {% if project.case_study %}<a class="n-plink" href="{{ project.case_study }}" data-goatcounter-click="case-study-{{ project.title | slugify }}">Read the case study →</a>{% endif %}
-      <a class="n-plink" href="{{ project.link }}" target="_blank" rel="noopener noreferrer">{{ project.link_label }}</a>
+      <a class="n-plink" href="{{ project.link }}" target="_blank" rel="noopener noreferrer" data-goatcounter-click="project-{{ project.title | slugify }}">{{ project.link_label }}</a>
     </div>
     {% endfor %}
   </div>
@@ -47,7 +47,7 @@ last_modified_at: 2026-12-27
       <div class="n-ptitle">{{ project.title }}</div>
       <div class="n-pdesc">{{ project.description }}</div>
       <div class="n-pstack">{{ project.stack }}</div>
-      <a class="n-plink" href="{{ project.link }}" target="_blank" rel="noopener noreferrer">{{ project.link_label }}</a>
+      <a class="n-plink" href="{{ project.link }}" target="_blank" rel="noopener noreferrer" data-goatcounter-click="project-{{ project.title | slugify }}">{{ project.link_label }}</a>
     </div>
     {% endfor %}
   </div>
@@ -63,19 +63,19 @@ last_modified_at: 2026-12-27
       <div class="n-ptitle">{{ project.title }}</div>
       <div class="n-pdesc">{{ project.description }}</div>
       <div class="n-pstack">{{ project.stack }}</div>
-      <a class="n-plink" href="{{ project.link }}" target="_blank" rel="noopener noreferrer">{{ project.link_label }}</a>
+      <a class="n-plink" href="{{ project.link }}" target="_blank" rel="noopener noreferrer" data-goatcounter-click="project-{{ project.title | slugify }}">{{ project.link_label }}</a>
     </div>
     {% endfor %}
   </div>
   {% endif %}
 
   <div style="margin-top:2rem;text-align:center;">
-    <a class="n-social-btn" href="https://github.com/{{ site.author.github }}" target="_blank" rel="noopener noreferrer" style="display:inline-flex;">🐙 View all repos on GitHub</a>
+    <a class="n-social-btn" href="https://github.com/{{ site.author.github }}" target="_blank" rel="noopener noreferrer" style="display:inline-flex;" data-goatcounter-click="projects-github">🐙 View all repos on GitHub</a>
   </div>
 {% include explore-next.html %}
 </main>
 
-<footer class="n-footer">⭐ From <a href="https://github.com/{{ site.author.github }}">{{ site.author.name }}</a> with ❤️ &nbsp;·&nbsp; {{ site.url | remove: 'https://' }} &nbsp;·&nbsp; {% include copyright.html %}</footer>
+<footer class="n-footer">⭐ From <a href="https://github.com/{{ site.author.github }}" data-goatcounter-click="footer-github">{{ site.author.name }}</a> with ❤️ &nbsp;·&nbsp; {{ site.url | remove: 'https://' }} &nbsp;·&nbsp; {% include copyright.html %}</footer>
 
 {% include site-extras.html %}
 </body>

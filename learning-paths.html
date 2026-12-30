@@ -3,7 +3,7 @@ layout: null
 permalink: /learning-paths/
 title: "Learning Paths: Data & AI Engineering"
 description: "Data engineering and AI engineering learning paths by Shrividya Hegde, curated with Packt's Expert Edge: SQL to Airflow pipelines, and LLM APIs to agents."
-last_modified_at: 2026-12-10
+last_modified_at: 2026-12-30
 # Remove this line when _data/learning_paths.yml has draft: false.
 sitemap: false
 ---
@@ -168,7 +168,7 @@ sitemap: false
     {% if lp.collab.proof.size > 0 %}
     <div class="lp-subk">Track record</div>
     <div class="n-chips lp-proof">
-      {% for c in lp.collab.proof %}{% if c.url %}<a class="n-chip" href="{{ c.url }}"{% unless c.url contains '://' %}{% else %} target="_blank" rel="noopener noreferrer"{% endunless %}>{{ c.text }}</a>{% else %}<span class="n-chip">{{ c.text }}</span>{% endif %}{% endfor %}
+      {% for c in lp.collab.proof %}{% if c.url %}<a class="n-chip" href="{{ c.url }}"{% unless c.url contains '://' %}{% else %} target="_blank" rel="noopener noreferrer"{% endunless %}{% if c.url contains "topmate.io" %} data-goatcounter-click="lp-proof-topmate"{% endif %}>{{ c.text }}</a>{% else %}<span class="n-chip">{{ c.text }}</span>{% endif %}{% endfor %}
     </div>
     {% endif %}
     {% if lp.collab.process.size > 0 %}
@@ -210,7 +210,7 @@ sitemap: false
 {% include explore-next.html %}
 </main>
 
-<footer class="n-footer">From <a href="https://github.com/{{ site.author.github }}">{{ site.author.name }}</a> with care &nbsp;·&nbsp; {{ site.url | remove: 'https://' }} &nbsp;·&nbsp; {% include copyright.html %}</footer>
+<footer class="n-footer">From <a href="https://github.com/{{ site.author.github }}" data-goatcounter-click="footer-github">{{ site.author.name }}</a> with care &nbsp;·&nbsp; {{ site.url | remove: 'https://' }} &nbsp;·&nbsp; {% include copyright.html %}</footer>
 
 <script src="{{ '/assets/js/learning-paths.js' | relative_url }}" defer></script>
 {% include site-extras.html %}
